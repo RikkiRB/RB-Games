@@ -11,3 +11,7 @@ Serve `dist/` as a static website. For local checks use `python3 -m http.server 
 Editable portal JavaScript is under `portal-source/src/`. To rebuild the fingerprinted JavaScript and update the homepage reference, run `npm ci` and `npm run build` inside `portal-source/` with Node.js 22 or newer. The stylesheet and game exports are in dist. Keep the existing analytics, verification, privacy, redirect and player files in place. The older root-level build scripts target the previous website.
 
 ChatGPT Sites serves rbgames.dev from a separate source repository. Syncing this GitHub branch does not deploy the site.
+
+## VR development
+
+The Meta competition has ended and the VR release freeze is lifted. The current /vr/ build remains live while development continues on its successor.
