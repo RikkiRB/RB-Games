@@ -1,0 +1,13 @@
+# RB Games · Flight portal
+
+Use branch `rbgames-live` of `https://github.com/RikkiRB/RB-Games.git`. The complete website is in **dist/**. The repository root retains the original GitHub Pages project and backend files. Keep them out of the website upload.
+
+## Sync with Release Desk
+Use an independent, clean checkout of this branch. In builds that have **Source Git sync**, set **Destination branch** to `rbgames-live`, choose the repository root and refresh commits. Pull if your local branch is behind. Release Desk checks that updates can fast-forward. If commits have diverged, review the differences before reconciling. The website connector for product cards and devlogs has a separate purpose.
+
+## Site
+Serve `dist/` as a static website. For local checks use `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist`. Check the homepage, analytics choices, flight map, #storydev, #clive, /play/ and /vr/. The homepage links to the interactive scenes through hash routes. Hosted accounts, purchases and WebXR may require their normal production environment.
+
+Editable portal JavaScript is under `portal-source/src/`. To rebuild the fingerprinted JavaScript and update the homepage reference, run `npm ci` and `npm run build` inside `portal-source/` with Node.js 22 or newer. The stylesheet and game exports are in dist. Keep the existing analytics, verification, privacy, redirect and player files in place. The older root-level build scripts target the previous website.
+
+ChatGPT Sites serves rbgames.dev from a separate source repository. Syncing this GitHub branch does not deploy the site.

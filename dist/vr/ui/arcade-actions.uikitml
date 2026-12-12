@@ -1,0 +1,15 @@
+<style>
+.arcade-actions-dock { width: 74; height: 22; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1; background-color: #102036; border-color: #54769a; border-width: .16; border-radius: 2; }
+.arcade-actions-row { width: 70; height: 6.5; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.2; }
+.arcade-actions-control { width: 10.7; height: 6.5; display: flex; align-items: center; justify-content: center; border-width: .14; border-color: #54769a; border-radius: 1.18; background-color: #284567; cursor: pointer; }
+.arcade-actions-arrow { width: 14; }
+.arcade-actions-primary { width: 31; background-color: #ffc373; border-color: #ffde9e; }
+.arcade-actions-label { font-size: 1.6; font-weight: 700; color: #ecf9ff; }
+.arcade-actions-primary-label { font-size: 1.85; color: #273448; }
+.arcade-actions-hint { font-size: 1.35; color: #a1efff; }
+</style>
+<div id="actions-surface" class="arcade-actions-dock">
+  <div class="arcade-actions-row"><button id="lobby-prev" class="arcade-actions-control arcade-actions-arrow"><span class="arcade-actions-label">PREV</span></button><button id="lobby-play" class="arcade-actions-control arcade-actions-primary"><span id="lobby-play-label" class="arcade-actions-label arcade-actions-primary-label">LAUNCH ORBIT</span></button><button id="lobby-next" class="arcade-actions-control arcade-actions-arrow"><span class="arcade-actions-label">NEXT</span></button></div>
+  <div class="arcade-actions-row"><button id="lobby-create" class="arcade-actions-control"><span class="arcade-actions-label">SANDBOX</span></button><button id="lobby-hangar" class="arcade-actions-control"><span class="arcade-actions-label">HANGAR</span></button><button id="lobby-pace" class="arcade-actions-control"><span id="lobby-pace-label" class="arcade-actions-label">ARCADE 1x</span></button><button id="lobby-move" class="arcade-actions-control"><span class="arcade-actions-label">POSITION</span></button><button id="lobby-center" class="arcade-actions-control"><span class="arcade-actions-label">RECENTRE</span></button><button id="lobby-resume" class="arcade-actions-control"><span class="arcade-actions-label">RESUME</span></button></div>
+  <span id="lobby-counter" class="arcade-actions-hint">MISSION 1 / 5</span>
+</div>

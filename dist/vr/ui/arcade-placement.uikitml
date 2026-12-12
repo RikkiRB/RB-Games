@@ -1,0 +1,39 @@
+<style>
+.arcade-placement-placement { width: 96; height: 51; padding-top: 1.5; padding-bottom: 1.5; padding-left: 2; padding-right: 2; display: flex; flex-direction: column; gap: 1; border-width: .20; border-color: #54769a; border-radius: 2; background-color: #102036; }
+.arcade-placement-title { font-size: 3; font-weight: 700; color: #eaf9ff; }
+.arcade-placement-hint { font-size: 1.8; color: #d2ecf5; height: 4; }
+.arcade-placement-row { display: flex; flex-direction: row; gap: 1.8; height: 7.5; }
+.arcade-placement-footer { width: 91.4; justify-content: space-between; }
+.arcade-placement-control { width: 21.5; height: 7.5; display: flex; align-items: center; justify-content: center; background-color: #284567; border-color: #54769a; border-width: .15; border-radius: 1.18; cursor: pointer; }
+.arcade-placement-label { font-size: 1.8; font-weight: 700; color: #eaf9ff; }
+.arcade-placement-done { background-color: #ffc373; border-color: #ffde9e; }
+.arcade-placement-done-text { color: #273448; }
+.arcade-placement-status { font-size: 1.8; color: #8de9fa; }
+</style>
+<div id="placement-surface" class="arcade-placement-placement">
+  <span class="arcade-placement-title">POSITION THE ARCADE</span>
+  <span class="arcade-placement-hint">Point and hold the left pinch to move the arcade.</span>
+  <div class="arcade-placement-row">
+    <button id="move-closer" class="arcade-placement-control"><span class="arcade-placement-label">CLOSER</span></button>
+    <button id="move-farther" class="arcade-placement-control"><span class="arcade-placement-label">FARTHER</span></button>
+    <button id="move-up" class="arcade-placement-control"><span class="arcade-placement-label">RAISE</span></button>
+    <button id="move-down" class="arcade-placement-control"><span class="arcade-placement-label">LOWER</span></button>
+  </div>
+  <div class="arcade-placement-row">
+    <button id="move-left" class="arcade-placement-control"><span class="arcade-placement-label">TURN LEFT</span></button>
+    <button id="move-right" class="arcade-placement-control"><span class="arcade-placement-label">TURN RIGHT</span></button>
+    <button id="move-flatter" class="arcade-placement-control"><span class="arcade-placement-label">FLATTER</span></button>
+    <button id="move-steeper" class="arcade-placement-control"><span class="arcade-placement-label">STEEPER</span></button>
+  </div>
+  <div class="arcade-placement-row">
+    <button id="move-small" class="arcade-placement-control"><span class="arcade-placement-label">SMALLER</span></button>
+    <button id="move-large" class="arcade-placement-control"><span class="arcade-placement-label">LARGER</span></button>
+    <button id="move-center" class="arcade-placement-control"><span class="arcade-placement-label">IN FRONT</span></button>
+    <button id="move-surface" class="arcade-placement-control"><span class="arcade-placement-label">ON SURFACE</span></button>
+  </div>
+  <div class="arcade-placement-row arcade-placement-footer">
+    <button id="move-reset" class="arcade-placement-control"><span class="arcade-placement-label">RESET</span></button>
+    <button id="move-done" class="arcade-placement-control arcade-placement-done"><span class="arcade-placement-label arcade-placement-done-text">DONE</span></button>
+  </div>
+  <span id="placement-status" class="arcade-placement-status">TILT 22° FROM FLAT</span>
+</div>

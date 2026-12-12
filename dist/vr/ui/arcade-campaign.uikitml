@@ -1,0 +1,11 @@
+<style>
+.arcade-campaign-card { width: 36; height: 25; display: flex; flex-direction: column; align-items: center; gap: .5; padding-top: .9; padding-bottom: .7; padding-left: 1.3; padding-right: 1.3; background-color: #102036; border-color: #54769a; border-width: .22; border-radius: 2.25; cursor: pointer; }
+.arcade-campaign-icon-space { height: 7.5; width: 32; display: flex; align-items: flex-start; }
+.arcade-campaign-badge { font-size: 1.3; font-weight: 700; color: #a1efff; }
+.arcade-campaign-title { font-size: 3.35; font-weight: 700; color: #edfaff; }
+.arcade-campaign-description { height: 4.1; font-size: 1.55; color: #d5eef8; text-align: center; line-height: 1.12; }
+.arcade-campaign-play { width: 30; height: 5.1; display: flex; justify-content: center; align-items: center; background-color: #ffc373; border-color: #ffde9e; border-width: .13; border-radius: 1.38; }
+.arcade-campaign-play-text { font-size: 1.85; font-weight: 700; color: #273448; }
+.arcade-campaign-card:hover { background-color: #1a3856; border-color: #7ccefb; }
+</style>
+<button id="play-campaign" class="arcade-campaign-card"><div class="arcade-campaign-icon-space"><span class="arcade-campaign-badge">TWO STAGES</span></div><span class="arcade-campaign-title">CAMPAIGN</span><span class="arcade-campaign-description">Clear each encounter in Orbit Watch and Pirate Raid.</span><div id="mode-ticket" class="arcade-campaign-play"><span id="mode-ticket-label" class="arcade-campaign-play-text">LAUNCH CAMPAIGN</span></div></button>

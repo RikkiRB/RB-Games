@@ -1,0 +1,1 @@
+Original PERIGEE PANIC 2D artwork, RB Games. Copied from the existing shipped 2D web build, build-e57aa501fe88091d. Item names and animation mappings checked against PERIGEE_PANIC_Trails_and_Hangar.json, 2026-11-11. Used as source references and Hangar thumbnails; gameplay models are volumetric geometry. VR prototype selections are local and do not read or alter 2D purchases.

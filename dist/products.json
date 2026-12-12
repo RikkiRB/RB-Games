@@ -1,0 +1,190 @@
+{
+  "studio": "RB Games",
+  "updated": "2026-12-03",
+  "products": [
+    {
+      "id": "perigee-panic",
+      "title": "PERIGEE PANIC: Stay In Your Orbit",
+      "category": "Game",
+      "platform": "Browser · Android",
+      "status": "Playable",
+      "icon": "play/icons/icon-512.png",
+      "image": "assets/home-arcade/orbit.webp",
+      "description": "Defend Earth while its gravity pulls you towards it. Control your orbit, fight off asteroids and survive another run.",
+      "features": [
+        "Orbital arcade combat",
+        "Shields and Hangar upgrades",
+        "Browser play"
+      ],
+      "story": "The original orbital arcade game is the starting point for the VR and Reddit experiments. Playtesting shaped the controls, shields and Hangar.",
+      "action": "Play in the cabinet",
+      "url": "#orbit",
+      "store": "https://rb-games.itch.io/perigee-panic",
+      "trailer": "https://www.youtube.com/shorts/rH5FpS8OwCA",
+      "mediaLabel": "Watch gameplay",
+      "source": "https://rb-games.itch.io/perigee-panic",
+      "feedback": "https://rb-games.itch.io/perigee-panic#post-17252878",
+      "verifiedOn": "2026-11-30",
+      "capture": "assets/products/perigee-comment.jpg",
+      "captureAlt": "Original itch.io player comment by Warp Game Studio"
+    },
+    {
+      "id": "mechanic-panic",
+      "title": "Mechanic Panic: Keep PIP Alive!",
+      "category": "Game",
+      "platform": "Browser · Mouse and keyboard",
+      "status": "Playable jam build",
+      "icon": "games/mechanic-panic/f4a0967ff3ce72da7527a342c7cc8150ded5f300c88afbfabd6498502f2380fb-Mechanic_Panic_Logo.png",
+      "image": "assets/home-arcade/mechanic.webp",
+      "description": "Find the objects lodged inside your robot patient, turn them carefully and extract them without touching the sides. Watch PIP’s power and recharge him when his battery runs low.",
+      "features": [
+        "Robot surgery and MRI scans",
+        "Rotate and extract objects",
+        "Defibrillator rescue"
+      ],
+      "story": "Created in GDevelop for BIG Game Jam #10, themed Keep IT Alive. Player feedback asks for more stages, additional operations and clearer guidance. The game credits its asset contributors and AI-assisted work.",
+      "action": "Play in the cabinet",
+      "url": "#mechanic",
+      "store": "https://rb-games.itch.io/mechanic-panic-big-game-jam-10",
+      "video": "games/mechanic-panic/5ec00faf28ab4e0563319dda1afdf0061d1dbc9561665a3944c89d7d25aa7c33-PIP_gameplay_cut2.mp4",
+      "mediaLabel": "Gameplay clip",
+      "source": "https://itch.io/jam/gdevelop-big-game-jam-10/rate/5349185",
+      "feedback": "https://itch.io/jam/gdevelop-big-game-jam-10/rate/5349185#post-17956877",
+      "capture": "assets/products/mechanic-comment.jpg",
+      "verifiedOn": "2026-11-30",
+      "captureAlt": "Original itch.io comment by Riffel: This game is on a pro level!"
+    },
+    {
+      "id": "perigee-vr",
+      "title": "PERIGEE PANIC VR",
+      "category": "Game",
+      "platform": "Meta Quest · WebXR",
+      "status": "Hackathon prototype",
+      "icon": "vr/brand/perigee-logo.png",
+      "image": "assets/home-arcade/vr.webp",
+      "description": "Defend a miniature Earth in VR. Open the experience in your Quest browser and use hand interactions to steer and fight.",
+      "features": [
+        "Immersive WebXR",
+        "Hand interaction",
+        "Orbital defence"
+      ],
+      "story": "The PERIGEE PANIC idea moves into an immersive space. This is the existing Meta VR hackathon build. The VR badge on this catalogue artwork identifies the edition; it does not change the game’s title screen.",
+      "action": "Open VR in the cabinet",
+      "url": "#vr",
+      "source": "https://rbgames.dev/vr/",
+      "mediaLabel": "Original VR game title with edition badge in the cabinet",
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "one-burn",
+      "title": "PERIGEE PANIC: One Burn",
+      "category": "Game",
+      "platform": "Reddit · Devvit",
+      "status": "Playable hackathon demo",
+      "icon": "assets/products/one-burn-icon.png",
+      "image": "assets/home-arcade/one-burn.png",
+      "description": "Aim a burn, swing around Earth and rescue a stranded pod. Use four steering nudges, attempt a safe return and answer other pilots’ distress beacons.",
+      "features": [
+        "Daily orbital rescue",
+        "Four Near/Far steering nudges",
+        "Player rescue beacons"
+      ],
+      "story": "The Reddit hackathon entry is listed on Devpost under the original One Shot URL. Its current game title is One Burn. Reddit provides the daily mission, player identity and shared rescue features, so play opens on Reddit.",
+      "action": "Play on Reddit",
+      "url": "https://www.reddit.com/r/perigee_one_burn_dev/comments/1y3j089/perigee_panic_one_burn_daily_orbital_rescue/",
+      "store": "https://devpost.com/software/perigee-panic-one-shot",
+      "trailer": "https://www.youtube.com/watch?v=_OjKmcEK1Ak",
+      "mediaLabel": "Watch demo",
+      "source": "https://devpost.com/software/perigee-panic-one-shot",
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "clive-coot",
+      "title": "Clive Coot: A Bald-Faced Lie",
+      "category": "Story",
+      "platform": "Browser · Mouse and touch",
+      "status": "Playable StoryDev mystery",
+      "icon": "games/clive/desktop-icon-512.png.png",
+      "image": "assets/stills/clive.webp",
+      "description": "A missing mallard. A stolen toupee. Follow the clues with Clive Coot.",
+      "features": [
+        "Branching choices",
+        "Interactive hotspots",
+        "Clue tracker"
+      ],
+      "story": "Explore the tools behind Clive Coot in the StoryDev feature tour.",
+      "action": "Play Clive Coot",
+      "url": "#clive",
+      "source": "https://rbgames.dev/#clive",
+      "mediaLabel": "Clive Coot at the boathouse",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "storydev",
+      "title": "StoryDev — Story & Training Creator",
+      "category": "Tool",
+      "platform": "Windows x64 · Ubuntu ARM64 · macOS · iPhone and iPad",
+      "status": "Available now",
+      "icon": "assets/home-arcade/icon-storydev.webp",
+      "image": "assets/home-arcade/storydev-storyboard.webp",
+      "description": "Build branching stories and scenario training in one editor. Map scenes on the Storyboard, switch to Script or JSON, then preview and export a playable HTML experience. US$19.99 once per person: your own devices, unlimited commercial projects, no annual renewal. Store purchases remain separate.",
+      "features": [
+        "Visual Storyboard, Script and JSON editing",
+        "Twee 3 import and standalone HTML export",
+        "Scored choices, reference mapping and trainer reports",
+        "One-time standalone app purchase; no per-project fees"
+      ],
+      "story": "Visual Storyboard, Script and JSON share one story. Build ISO-informed training with pinned references, assessment criteria, evidence and reviewer reports; course completion is not certification. Optional AI drafts, reusable looks and readability controls support authoring. Screenshot: Creator 1.1.8 on macOS; public versions vary by platform.",
+      "action": "Explore StoryDev",
+      "url": "https://storydev.rbgames.dev/",
+      "store": "https://rb-games.itch.io/storydev-vn",
+      "mediaLabel": "StoryDev Creator · Storyboard and scene inspector",
+      "source": "https://storydev.rbgames.dev/",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "id": "release-desk",
+      "title": "Release Desk",
+      "category": "Tool",
+      "platform": "Desktop workflow",
+      "status": "Private beta",
+      "icon": "assets/products/release-desk-icon.png",
+      "image": "assets/home-arcade/release-desk.png",
+      "description": "Keep product information, artwork, store-copy drafts and release details in one workspace. Reuse the material you prepare across the destinations you support.",
+      "features": [
+        "Product and store listing drafts",
+        "Managed asset library",
+        "Release preparation and tracking"
+      ],
+      "story": "Created from the administration around games and software releases. The screenshot shows the actual test edition. Release Desk is in private beta; supported routes and availability are detailed on its product site.",
+      "action": "Explore Release Desk",
+      "url": "https://desk.rbgames.dev/",
+      "source": "https://desk.rbgames.dev/",
+      "mediaLabel": "Actual test-edition screenshot",
+      "verifiedOn": "2026-11-30"
+    },
+    {
+      "id": "focuslens-xr",
+      "title": "FocusLens XR",
+      "category": "XR experiment",
+      "platform": "Snap SPECS · Lens Studio",
+      "status": "Hackathon prototype",
+      "icon": "assets/products/focuslens-icon.png",
+      "image": "assets/products/focuslens-screen.png",
+      "description": "Explore a clearer way to read small print. Select a line and view it on a larger reading card with adjustable size and contrast.",
+      "features": [
+        "Printed-line recognition",
+        "Large, XL and XXL reading text",
+        "Original image retained for comparison"
+      ],
+      "story": "Entered in Learn AR with SPECS. The native Lens explores local printed-text recognition; this recorded desktop demo shows a simulated menu. Physical-glasses camera accuracy and readability still need hardware testing. It is a prototype, not a prescription aid.",
+      "action": "See the hackathon entry",
+      "url": "https://devpost.com/software/focuslens-xr",
+      "store": "https://github.com/RikkiRB/FocusLens-XR",
+      "video": "assets/products/focuslens-demo.mp4",
+      "mediaLabel": "Desktop demo · simulated menu",
+      "source": "https://devpost.com/software/focuslens-xr",
+      "verifiedOn": "2026-11-30"
+    }
+  ]
+}

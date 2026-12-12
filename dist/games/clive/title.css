@@ -1,0 +1,244 @@
+#storydev-player-welcome.case-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: auto;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 0;
+  color: #fff4db;
+  text-align: left;
+  background: #130f15;
+  font:
+    16px/1.5 Georgia,
+    serif;
+  backdrop-filter: none;
+}
+.case-title::before,
+.case-title::after,
+.case-art,
+.case-art::before,
+.case-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.case-title::before {
+  background:
+    linear-gradient(90deg, #120f16ec, #18121aaa 40%, transparent 73%),
+    linear-gradient(0deg, #0f0b1bd6, transparent 58%),
+    url(BG_Boathouse_CoatOnCrate.png) center 51% / cover;
+  z-index: -3;
+}
+.case-art {
+  overflow: hidden;
+  z-index: -2;
+}
+.case-art::before {
+  inset: 6% -3% -9% 46%;
+  background: url(Coot_glare.png) center bottom/contain no-repeat;
+  filter: drop-shadow(0 1.5vh 2vh #150e14ab);
+  animation: appear-coot 1.6s ease-out both;
+}
+.case-art::after {
+  background: linear-gradient(0deg, #130e17bf, transparent 19%);
+}
+.case-title::after {
+  background: repeating-linear-gradient(110deg, transparent 0 59px, #ffe1ae52 60px, transparent 61px 102px);
+  background-size: 145px 136px;
+  mask-image: repeating-linear-gradient(0deg, transparent 0 80px, #000 123px, transparent 133px);
+  opacity: 0.32;
+  animation: case-rain 1.9s linear infinite;
+  z-index: -1;
+}
+@keyframes case-rain {
+  to {
+    background-position: -145px 136px;
+    mask-position: 0 266px;
+  }
+}
+@keyframes appear-coot {
+  from {
+    transform: translate(5%, 5%) scale(0.91);
+    opacity: 0;
+  }
+}
+#storydev-player-welcome.case-title form {
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible;
+  margin: auto 0 auto 7%;
+  width: 48%;
+  max-width: none;
+  max-height: none;
+  background: none;
+  color: #fff4db;
+  padding: 5vh 0;
+  border: none;
+  box-shadow: none;
+  font: inherit;
+  text-shadow: 0 0.2em 0.8em #0d0a11;
+}
+#storydev-player-welcome.case-title .sd-kicker,
+.case-credit {
+  color: #f6cb90;
+  font:
+    700 clamp(10px, 1.15vw, 18px)/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+#storydev-player-welcome.case-title h1 {
+  font:
+    italic bold min(8.7vw, 15vh)/0.94 Georgia,
+    serif;
+  letter-spacing: -0.069em;
+  margin: 3vh 0 4vh;
+  color: #fff4db;
+  white-space: nowrap;
+  text-shadow:
+    0 0.045em 0 #7b3921,
+    0 0.12em 0.3em #110c14;
+}
+.case-title h1 span {
+  display: block;
+  color: #ffca76;
+  font-size: 0.55em;
+  letter-spacing: -0.04em;
+  margin-top: 0.18em;
+}
+#storydev-player-welcome.case-title p {
+  font:
+    italic clamp(15px, min(2vw, 3.7vh), 28px)/1.4 Georgia,
+    serif;
+  max-width: 24em;
+  margin: 0 0 4vh;
+}
+.case-actions {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  position: relative;
+}
+#storydev-player-welcome.case-title button {
+  width: auto;
+  min-width: 12ch;
+  min-height: 44px;
+  padding: 0.83em 1.8em;
+  background: #ffc36a;
+  color: #261626;
+  border: 1px solid #ffe4ad;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 #a35829,
+    0 8px 26px #25122150;
+  font:
+    bold clamp(14px, 1.7vw, 24px)/1.2 Georgia,
+    serif;
+  cursor: pointer;
+}
+#storydev-player-welcome.case-title button:hover {
+  background: #ffdf98;
+  transform: translateY(-2px);
+}
+#storydev-player-welcome.case-title :focus-visible {
+  outline: 2px solid #fff4d2;
+  outline-offset: 6px;
+}
+.case-title summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75em 0;
+  border-bottom: 1px solid #f5ca9180;
+  font:
+    bold clamp(14px, 1.3vw, 20px) Georgia,
+    serif;
+}
+.case-title summary::-webkit-details-marker {
+  display: none;
+}
+#storydev-player-welcome.case-title ol {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  max-height: 49vh;
+  overflow: auto;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 1em 1.5em 1em 2.7em;
+  background: #160f19f7;
+  border: 1px solid #ffc36a77;
+  border-radius: 8px;
+  font:
+    clamp(14px, 1.47vw, 21px)/1.45 system-ui,
+    sans-serif;
+}
+.case-credit {
+  margin-top: 5vh;
+  font-size: clamp(10px, 1vw, 15px);
+  color: #fff3dd;
+  letter-spacing: 0.18em;
+}
+@media (max-aspect-ratio: 1/1) {
+  #storydev-player-welcome.case-title {
+    align-items: flex-end;
+    text-align: center;
+  }
+  .case-title::before {
+    background:
+      linear-gradient(0deg, #130e17 13%, #130e1722 70%),
+      url(BG_Boathouse_CoatOnCrate.png) center top/cover;
+  }
+  .case-art::before {
+    inset: 1% 0 44%;
+  }
+  .case-art::after {
+    background: linear-gradient(0deg, #130e17 43%, transparent 67%);
+  }
+  #storydev-player-welcome.case-title form {
+    width: 100%;
+    margin: auto 0 0;
+    padding: 1vh 7vw 5vh;
+  }
+  #storydev-player-welcome.case-title h1 {
+    font-size: min(16.4vw, 10vh);
+    margin: 1vh 0 2.3vh;
+  }
+  #storydev-player-welcome.case-title p {
+    margin: 0 auto 3vh;
+    font-size: clamp(14px, 4.3vw, 21px);
+  }
+  .case-actions {
+    justify-content: center;
+    gap: 6vw;
+  }
+  .case-credit {
+    margin-top: 3.3vh;
+  }
+  .case-title ol {
+    text-align: left;
+  }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  #storydev-player-welcome.case-title form {
+    width: 55%;
+    padding: 12px 0;
+  }
+  #storydev-player-welcome.case-title h1 {
+    margin: 2vh 0;
+  }
+  #storydev-player-welcome.case-title p {
+    font-size: 14px;
+    margin-bottom: 2vh;
+  }
+  .case-credit {
+    margin-top: 3vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-title::after,
+  .case-art::before {
+    animation: none;
+  }
+}

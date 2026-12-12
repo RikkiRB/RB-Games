@@ -1,0 +1,28 @@
+.services-list a,
+.commercial a,
+.guide-header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.services-list a { color: #a7d2ff; }
+.commercial .intro { font-size: clamp(1.15rem, 2.5vw, 1.4rem); }
+.commercial .action a {
+  display: inline-block;
+  padding: .7rem 1rem;
+  background: #dcecff;
+  color: #10233b;
+  border-radius: .25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.commercial .action a:hover { background: white; }
+.commercial figure { margin: 2rem 0; }
+.commercial figure img { width: 100%; height: auto; }
+.commercial h3 { font: 700 1.15rem/1.4 var(--font); margin-top: 1.75rem; }
+.commercial h3 + p { margin-top: .5rem; }
+.commercial .related { border-top: 1px solid #3c4558; padding-top: 1.25rem; }
+@media (max-width: 40rem) {
+  #top { flex-wrap: wrap; }
+  #top nav { gap: .25rem .8rem; }
+  .guide-header nav { display: flex; }
+}
