@@ -1,13 +1,20 @@
 import { asset, portable } from './assets.js'
-import { catalog, sectors } from './catalog.js'
+import { catalog, sectors, games } from './catalog.js'
 import { createSpace } from './space.js'
 import { flight, controls } from './flight.js'
 import { features, featurePage, mountStory, storyPages, storyTheme } from './story.js'
 import { chapter } from './chapters.js'
+import { createEvolution, isEvolution } from './evolution.js'
+import { createArcade } from './arcade.js'
 const $ = (id) => document.getElementById(id)
 if (portable)
   document.documentElement.style.setProperty('--scene', 'url(' + asset('assets/art/orbit-sky.webp') + ')')
 const shapes = {
+  pause: '<path fill="currentColor" d="M5 4h4v16H5zM15 4h4v16h-4z"/>',
+  retro: 'M3 4h18v13H3zM7 20h10M8 9v1m8-1v1M9 13h6',
+  cube: 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',
+  arcade: 'M4 3h16v3l-2 8 2 3v4H4v-4l2-3-2-8zM4 6h16M6 14h12M4 17h16M8 11V9m5 2h.5m2-2h.5',
+  evolution: '<circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4z" fill="currentColor"/>',
   play: '<path d="M5 3v18l15-9z" fill="currentColor"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.5"/>',
   expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
@@ -50,13 +57,22 @@ const panel = $('panel'),
 if (/^#(storydev\/node-\d+|train|midnight)(\/.*)?$/.test(location.hash))
   history.replaceState(null, '', '#storydev')
 const redirects = {
+  '#orbit': '#perigee',
+  '#one-burn': '#perigee/one-burn',
   '#contact': '#studio/contact',
   '#games-select': '#perigee',
   '#games': '#perigee',
   '#software': '#storydev',
   '#about': '#studio/about',
 }
-if (Object.hasOwn(redirects, location.hash)) history.replaceState(null, '', redirects[location.hash])
+function normaliseLink() {
+  const hash = location.hash
+  const destination =
+    redirects[hash] ||
+    (/^#vr(?:\/|$)/.test(hash) ? '#perigee/vr' : /^#burn(?:\/|$)/.test(hash) ? '#perigee/one-burn' : null)
+  if (destination) history.replaceState(null, '', destination)
+}
+normaliseLink()
 const preferences = $('flightPreferences')
 const current = () =>
   Math.max(
@@ -71,6 +87,25 @@ let index = current(),
   gain,
   sound = false,
   space
+const arcade = createArcade({
+  $,
+  icon,
+  reduced,
+  play: () => launch(),
+  isBusy: () => lock || player.open || panel.open,
+})
+const evolution = createEvolution({
+  pane,
+  panel,
+  icon,
+  reduced,
+  onBeat(id, advance) {
+    if (id === 'arcade') {
+      arcade.select('perigee')
+      travel(catalog.findIndex((p) => p.id === 'arcade'))
+    } else details(id, false, advance)
+  },
+})
 const two = (n) => String(n).padStart(2, '0')
 function listenAudio() {
   if (!audio) {
@@ -161,12 +196,16 @@ function render() {
     $('inspect').innerHTML = icon('play') + 'Play Clive'
     $('toolsLink').hidden = false
   } else $('toolsLink').hidden = true
+  $('family').hidden = item.id !== 'perigee'
+  if (item.id === 'perigee') $('inspect').innerHTML = icon('evolution') + 'Watch evolution'
+  arcade.display(item.id === 'arcade')
+  space?.pause(item.id === 'arcade')
   $('storyLinks').hidden = item.id !== 'storydev'
   storyTheme(item.id === 'storydev', space)
   $('index').textContent = two(index + 1)
   $('total').textContent = two(catalog.length)
   ;[...$('dock').children].forEach((el, k) => el.setAttribute('aria-current', String(item.sector === k)))
-  if (!space) {
+  if (!space && item.id !== 'arcade') {
     $('sky').style.backgroundImage = 'url(' + asset('assets/stills/' + item.id + '.webp') + ')'
   }
 }
@@ -184,11 +223,12 @@ let route = '',
   returnTo = '',
   direction = 1
 const locationPage = () => location.hash.split('/')[1] || ''
-function address(id = '') {
+function address(id = '', replace = false) {
   const hash = '#' + catalog[index].id + (id ? '/' + id : '')
   if (location.hash === hash) return
   try {
-    history.pushState(null, '', hash)
+    if (replace) history.replaceState(null, '', hash)
+    else history.pushState(null, '', hash)
   } catch {
     location.hash = hash
   }
@@ -207,6 +247,7 @@ function arrive() {
   render()
   requestAnimationFrame(alignArrows)
   if (route) details(route, true)
+  if (catalog[index].id === 'arcade') auto = false
   schedule()
 }
 addEventListener('pointermove', (e) => {
@@ -223,6 +264,7 @@ function travel(i, touring = false, pop = false, page = '') {
     route = ''
     flightPath.finish()
   }
+  endEvolution()
   auto = touring
   route = page
   panel.close()
@@ -238,6 +280,7 @@ function travel(i, touring = false, pop = false, page = '') {
   }
   lock = true
   schedule()
+  space?.pause(false)
   space?.change(i, false, direction)
   whoosh()
   flightPath.start(catalog[i], direction, false)
@@ -303,10 +346,30 @@ function map() {
   $('autofly').onclick = tour
   openPane(true)
 }
-function details(id = 'info', pop = false) {
+function endEvolution() {
+  if (!evolution.active()) return
+  evolution.stop()
+  space?.edition('perigee')
+  if (!space) $('sky').style.backgroundImage = 'url(' + asset('assets/stills/perigee.webp') + ')'
+}
+function details(id = 'info', pop = false, advance = false) {
   if (lock || player.open) return
   route = id
-  if (!pop) address(id)
+  if (!pop) address(id, advance && evolution.active())
+  if (catalog[index].id === 'perigee' && isEvolution(id)) {
+    auto = false
+    schedule()
+    openPane(false)
+    space?.inspect(false)
+    const scene = id === 'one-burn' ? 'burn' : id === 'vr' ? 'vr' : 'perigee'
+    space?.edition(scene)
+    space?.pause(scene === 'perigee')
+    if (!space) $('sky').style.backgroundImage = 'url(' + asset('assets/stills/' + scene + '.webp') + ')'
+    evolution.show(id, advance)
+    volume()
+    return
+  }
+  endEvolution()
   const node = storyPages.findIndex((f) => f.id === id)
   if (catalog[index].id === 'storydev' && node >= 0) {
     pane.innerHTML = featurePage(node)
@@ -318,7 +381,7 @@ function details(id = 'info', pop = false) {
     volume()
     return
   }
-  space?.pause(false)
+  space?.pause(catalog[index].id === 'arcade')
   const data = chapter(catalog[index], id)
   pane.innerHTML = data.html
   if ($('go')) $('go').innerHTML = $('launch').innerHTML
@@ -350,14 +413,20 @@ pane.onclick = (e) => {
       page,
     )
   } else if (dest.startsWith('!')) launch(dest.slice(1))
-  else details(dest)
+  else details(dest, false, dest === 'evolution' && !reduced.matches)
 }
 function launch(mode = 'launch') {
   if (lock || player.open) return
   auto = false
   schedule()
-  const p = catalog[index]
+  const home = catalog[index]
+  const p = mode === 'vr' ? games.vr : home.id === 'arcade' && mode === 'launch' ? arcade.current() : home
+  if (p.external) {
+    window.open(p.external, '_blank', 'noopener,noreferrer')
+    return
+  }
   const extras = {
+    quest: [games.vr.capture, 'Perigee Panic · Meta Quest gameplay', 'img'],
     movie: [p.movie, 'Ten worlds. One StoryDev.', 'video'],
     image: [pane.querySelector('.media, .study')?.src, $('panelTitle')?.textContent, 'img'],
     clive: ['games/clive/', 'Clive Coot: A Bald-Faced Lie', 'iframe'],
@@ -369,7 +438,6 @@ function launch(mode = 'launch') {
   ]
   if (!url) {
     const page = {
-      burn: 'mission',
       services: 'info',
       studio: 'contact',
       desk: 'desk-tour',
@@ -384,8 +452,10 @@ function launch(mode = 'launch') {
   }
   returnTo = panel.open ? route : ''
   const src = asset(url)
+  endEvolution()
   panel.close()
   player.showModal()
+  if (home.id === 'arcade' && mode === 'launch') arcade.enter(player)
   volume()
   space?.pause(true)
   $('mount').classList.add('starting')
@@ -447,10 +517,17 @@ $('home').onclick = () => travel(0)
 $('scroll').onclick = () => travel(index + 1)
 $('menu').onclick = map
 $('sound').onclick = listenAudio
-$('inspect').onclick = () =>
-  catalog[index].id === 'storydev'
-    ? launch('clive')
-    : details(catalog[index].id === 'services' ? 'contact' : 'info')
+$('inspect').onclick = () => {
+  const id = catalog[index].id
+  if (id === 'perigee') details('evolution', false, !reduced.matches)
+  else if (id === 'storydev') launch('clive')
+  else if (id === 'arcade') arcade.next()
+  else details(id === 'services' ? 'contact' : 'info')
+}
+$('family').onclick = (e) => {
+  const chapter = e.target.closest('button')?.dataset.chapter
+  if (chapter) details(chapter)
+}
 $('looksLink').onclick = () => details('looks')
 $('toolsLink').onclick = () => details()
 $('launch').onclick = () => launch()
@@ -466,8 +543,9 @@ panel.onclick = (e) => {
 }
 panel.onclose = () => {
   if (panel.open) return
+  endEvolution()
   pane.replaceChildren()
-  if (!player.open) space?.pause(false)
+  if (!player.open) space?.pause(!lock && catalog[index].id === 'arcade')
   space?.inspect(false)
   if (!player.open && !lock && route) {
     route = ''
@@ -479,13 +557,15 @@ panel.onclose = () => {
 $('exit').onclick = () => player.close()
 player.onclose = () => {
   if (document.fullscreenElement === player) document.exitFullscreen()
+  arcade.exit(player)
   $('mount').replaceChildren()
   $('account').hidden = true
-  space?.pause(false)
+  space?.pause(!lock && catalog[index].id === 'arcade')
   volume()
   if (returnTo && returnTo === locationPage()) details(returnTo, true)
   else $('launch').focus()
   returnTo = ''
+  schedule()
 }
 $('account').querySelector('button').onclick = () => ($('account').hidden = true)
 addEventListener('message', (e) => {
@@ -499,6 +579,7 @@ addEventListener('message', (e) => {
   if (['RB_WEB_RESTORE', 'RB_WEB_BUY'].includes(e.data?.type)) $('account').hidden = false
 })
 addEventListener('popstate', () => {
+  normaliseLink()
   if (player.open) {
     returnTo = ''
     player.close()
@@ -509,7 +590,12 @@ addEventListener('popstate', () => {
 document.addEventListener('visibilitychange', () => {
   schedule()
   volume()
-  space?.pause(player.open || document.hidden || (panel.open && panel.classList.contains('branch')))
+  space?.pause(
+    player.open ||
+      document.hidden ||
+      (!lock && catalog[index].id === 'arcade') ||
+      (panel.open && (panel.classList.contains('branch') || ['evolution', 'models'].includes(route))),
+  )
 })
 
 controls({
@@ -529,7 +615,7 @@ addEventListener('keydown', (e) => {
 render()
 schedule()
 space?.change(index, true)
-if (locationPage()) details(locationPage(), true)
+if (locationPage()) details(locationPage(), true, locationPage() === 'evolution' && !reduced.matches)
 else if (!location.hash && !reduced.matches) {
   lock = true
   flightPath.start(catalog[index], 1, true)

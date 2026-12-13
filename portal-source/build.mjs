@@ -15,7 +15,12 @@ const retired = []
 let html = await readFile('../dist/index.html', 'utf8')
 for (const [type, data] of [
   ['js', outputFiles[0].contents],
-  ['css', await readFile('style.css')],
+  [
+    'css',
+    Buffer.concat(
+      await Promise.all(['style.css', 'evolution.css', 'arcade.css'].map((file) => readFile(file))),
+    ),
+  ],
 ]) {
   const file = 'flight-' + createHash('sha256').update(data).digest('hex').slice(0, 12) + '.' + type
   const old = html.match(new RegExp('flight-[0-9a-f]{12}\\.' + type))?.[0]

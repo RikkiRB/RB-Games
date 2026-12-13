@@ -3,11 +3,12 @@ const itch = 'https://rb-games.itch.io/'
 const pipClip =
   'games/mechanic-panic/5ec00faf28ab4e0563319dda1afdf0061d1dbc9561665a3944c89d7d25aa7c33-PIP_gameplay_cut2.mp4'
 export const sectors = ['Games', 'Software', 'Services', 'Studio']
-export const catalog = [
+const titles = [
   {
     id: 'perigee',
     sector: 0,
     genre: 'Orbital shooter',
+    action: 'Play in 2D',
     title: ['Perigee', 'Panic'],
     name: 'Perigee Panic',
     colour: '#ff4938',
@@ -51,7 +52,9 @@ export const catalog = [
     object: 'rescue',
     art: 'one-burn.png',
     desc: 'One burn. Four nudges. Slingshot around Earth and bring the stranded pod home.',
-    action: 'Daily mission',
+    action: 'Play on Reddit',
+    external:
+      'https://www.reddit.com/r/perigee_one_burn_dev/comments/1y3j089/perigee_panic_one_burn_daily_orbital_rescue/',
     copy: 'A new rescue every day in the Perigee Panic universe. Reddit hosts the game, shared distress beacons and pilot identities. Open it in a new tab to join the mission.',
     links: [
       ['Watch demo', 'https://www.youtube.com/watch?v=_OjKmcEK1Ak'],
@@ -68,6 +71,7 @@ export const catalog = [
     sky: 6,
     object: 'globe',
     art: 'perigee-vr-action.jpg',
+    capture: 'assets/perigee-quest-clean.png',
     desc: 'Hold Earth in your hands. Steer with a pinch and defend a miniature world in VR.',
     action: 'Launch VR',
     game: 'vr/',
@@ -171,4 +175,22 @@ export const catalog = [
       ['Patreon', 'https://www.patreon.com/c/Rbgames'],
     ],
   },
+  {
+    id: 'arcade',
+    sector: 0,
+    genre: 'RB Arcade',
+    title: ['RB', 'Arcade'],
+    name: 'RB Arcade',
+    colour: '#5cd7ff',
+    sky: 0,
+    object: 'cabinet',
+    desc: 'Choose a game and press start.',
+    action: 'Start game',
+    more: 'Next game',
+  },
 ]
+// Perigee has one flight-map address. Its alternate builds also power the arcade.
+export const games = Object.fromEntries(
+  titles.filter((t) => t.sector === 0 && t.id !== 'arcade').map((t) => [t.id, t]),
+)
+export const catalog = titles.filter((t) => !['burn', 'vr'].includes(t.id))

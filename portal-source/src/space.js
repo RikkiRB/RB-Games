@@ -5,7 +5,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { storyboard } from './story-space.js'
 import { features, period } from './story.js'
 import { atmosphere, dress } from './worlds.js'
-import { catalog } from './catalog.js'
+import { orbitEffects } from './orbit-effects.js'
+import { catalog, games } from './catalog.js'
 
 const V = T.Vector3,
   PI = Math.PI,
@@ -295,7 +296,7 @@ function world(g, tick, small = false) {
   tick.push((t, dt, camera) => {
     earth.rotation.y = (small ? -1.85 : -3.1) + t * 0.045
     band.rotation.y = 0.19 * Math.sin(t * 0.27)
-    const angle = t * 0.4 + 0.55
+    const angle = t * 0.4 + 1.18
     craft.position.set(2.4 * Math.sin(angle), -2.4 * Math.cos(angle), 0)
 
     // Steer along the ring in its local frame. Project screen up at the
@@ -316,6 +317,7 @@ function world(g, tick, small = false) {
     craft.quaternion.setFromRotationMatrix(frame.makeBasis(nose, up, side))
     craft.rotateX(0.12 * Math.sin(angle))
   })
+  orbitEffects({ id: small ? 'burn' : 'vr', g, tick, band, craft, group, mesh, basic, flare, ball, ring })
 }
 function spectacles(g, tick) {
   const black = new T.MeshStandardMaterial({ color: 0x172037, metalness: 0.65, roughness: 0.21 })
@@ -758,7 +760,7 @@ export function createSpace(canvas, open) {
     hover = false,
     zoom = 0
   function prepare(i) {
-    if (!cache.has(i)) cache.set(i, makeArtifact(catalog[i]))
+    if (!cache.has(i)) cache.set(i, makeArtifact(catalog[i] ?? games[i]))
     return cache.get(i)
   }
   function activate(i) {
@@ -769,8 +771,9 @@ export function createSpace(canvas, open) {
       if (active.graph) scene.remove(active.graph.root)
     }
     active = prepare(i)
+    active.entered = t
     scene.add(active.root)
-    sky(catalog[i].sky)
+    sky(active.item.sky)
     u.theme.value =
       {
         mechanic: 1,
@@ -781,7 +784,7 @@ export function createSpace(canvas, open) {
         focus: 9,
         services: 10,
         studio: 11,
-      }[catalog[i].id] ?? 0
+      }[active.item.id] ?? 0
     if (active.graph) {
       scene.add(active.graph.root)
       active.graph.reset()
@@ -877,7 +880,9 @@ export function createSpace(canvas, open) {
     root.scale.setScalar(scale * (1 + 0.045 * zoom))
     g.rotation.y = pos.x * 0.17
     g.rotation.x = -pos.y * 0.11
-    for (const f of tick) f(t, still ? 0 : dt, camera)
+    // Start the rescue pass with the ship in view on every visit.
+    const sceneTime = kind === 'rescue' || kind === 'globe' ? t - active.entered : t
+    for (const f of tick) f(sceneTime, still ? 0 : dt, camera)
     if (active.graph) {
       active.graph.root.position.z = startZ
       active.graph.update({ now, t, dt, progress, mobile, a, focus, still, pos })
@@ -919,6 +924,12 @@ export function createSpace(canvas, open) {
     },
     fly(p) {
       progress = p
+    },
+    edition(id) {
+      if (active?.item.id !== id && !progress) {
+        activate(id === 'perigee' ? target : id)
+        focus = inspect = 0
+      }
     },
     artDirection,
     updateStoryboard() {

@@ -15,18 +15,22 @@ const contact = ['Project enquiry', 'contact']
 const desktop = ['Desktop · itch.io', 'https://rb-games.itch.io/storydev-vn']
 const ios = ['iPhone & iPad · App Store', 'https://apps.apple.com/app/id6840199727']
 const choices = {
+  arcade: [
+    ['Play in the arcade', '#arcade'],
+    ['Perigee Panic', '#perigee'],
+    ['Mechanic Panic', '#mechanic'],
+    ['Clive Coot', '#clive'],
+  ],
   perigee: [
+    ['Watch the evolution', 'evolution'],
+    ['Meta Quest', 'vr'],
+    ['One Burn', 'one-burn'],
     ['Player guides', 'guides'],
     ['Game support', 'perigee-panic-support-privacy'],
     ['Privacy', 'perigee-panic-privacy'],
   ],
   mechanic: [['Meet the developer', '#studio/about']],
   clive: [inside, looks, story],
-  burn: [
-    ['Daily mission', 'mission'],
-    ['Fly Perigee Panic', '#perigee'],
-  ],
-  vr: [['Fly Perigee Panic', '#perigee']],
   storydev: [
     ['Tour the creator', 'creator'],
     inside,
@@ -154,7 +158,11 @@ const pages = {
   ],
   'storydev.reports_workplace-safety': [
     'Workplace safety report',
-    [['Training example', 'training'], ['View the script', '#storydev/script'], ['Course design', 'reports']],
+    [
+      ['Training example', 'training'],
+      ['View the script', '#storydev/script'],
+      ['Course design', 'reports'],
+    ],
   ],
   'desk-tour': [
     'Product profile',
@@ -202,7 +210,10 @@ const pages = {
     'About the author',
     [['Player guides', '#perigee/guides'], ['Updates', 'updates'], inside, clive, contact],
   ],
-  updates: ['Studio updates', [story, looks, clive, ['Player guides', '#perigee/guides'], ['Explore VR', '#vr']]],
+  updates: [
+    'Studio updates',
+    [story, looks, clive, ['Player guides', '#perigee/guides'], ['Explore VR', '#perigee/vr']],
+  ],
   griddle: [
     'Griddle Me This',
     [
