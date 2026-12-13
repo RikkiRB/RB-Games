@@ -31,7 +31,6 @@ export const atmosphere = `
        base+=tone*.26*streak(fract(d*6.-t*.16)-.5,26.)*streak(d-.42,8.);
      }
    }
-   if(theme==6.)base*=vec3(.78,1.08,.7);
    if(theme==7.){
      base*=vec3(.19,.13,.35);
      float r=length(q);
@@ -136,26 +135,6 @@ export function dress(id, root, tick, { texture, gltf, flare, mesh, group, ring,
         dot.position.set(r * Math.cos(i * 2 + t * 0.28), r * Math.sin(i * 2 + t * 0.28), 0),
       )
     })
-  }
-  if (id === 'envy') {
-    const planet = group(root)
-    planet.position.set(1.3, 0.25, -6)
-    const face = new T.ShaderMaterial({
-      vertexShader:
-        'varying vec3 n; varying vec3 v; void main(){n=normalMatrix*normal;v=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 n; varying vec3 v;
-     void main(){vec3 normal=normalize(n);float d=max(0.,dot(normal,normalize(vec3(-.92,.56,-.44))));
-     float y=v.y+.03*sin(v.x*8.+v.z*3.)+.012*sin(16.*v.z+sin(7.*v.x));
-     float b=sin(y*89.+sin(24.*y)+sin(v.z*8.))*.11+.08*sin(y*190.)+.55+.13*sin(y*48.);
-     vec3 col=mix(vec3(.091,.018,.12),vec3(1.,.51,.08),b)*(.12+d);
-     col+=vec3(1.,.6,.24)*pow(1.-abs(normal.z),3.);
-     gl_FragColor=vec4(col,1.);}`,
-    })
-    const globe = ball(planet, 5.25, face)
-    const band = ring(planet, 6.45, 0.055, basic(0xffda73))
-    band.rotation.set(1.11, 0, 0.43, 'ZXY')
-    flare(planet, 0, 0, -5, 32, 28, 0xffac20)
-    tick.push((t) => (globe.rotation.y = t * 0.088))
   }
   if (id === 'desk' || id === 'services') {
     const lanes = group(root)

@@ -69,7 +69,7 @@ function flare(g, x, y, z, w, h, color) {
 }
 const shaderVertex =
   'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'
-function ship(g, tick) {
+function ship(g, tick, pose = 'hero') {
   const p = group(g)
   // Rebuild the orange ship from the game's side-on sprite as a revolved hull.
   const metal = (color, metalness = 0.47, roughness = 0.29) =>
@@ -174,7 +174,8 @@ function ship(g, tick) {
     const trim = mesh(pivot, finGeo, gold, -0.034, 0.055, -0.0225)
     trim.scale.set(0.9, 0.91, 1.1)
   }
-  const windowGroup = group(p)
+  const face = group(p)
+  const windowGroup = group(face)
   windowGroup.position.set(0.085, 0.136, 0.521)
   windowGroup.rotation.set(-0.25, 0.1, 0)
   const base = ball(windowGroup, 0.351, rubber)
@@ -201,7 +202,7 @@ function ship(g, tick) {
     const a = (j * TAU) / 12
     ball(windowGroup, 0.01, rubber, 0.32 * Math.cos(a), 0.32 * Math.sin(a), 0.075)
   }
-  const hatch = group(p)
+  const hatch = group(face)
   hatch.position.set(-0.28, -0.123, 0.526)
   ball(hatch, 0.06, rubber)
   ball(hatch, 0.046, gold, 0, 0, 0.03)
@@ -211,7 +212,13 @@ function ship(g, tick) {
     new V(0.3, -0.252, 0.467),
     new V(0.38, -0.206, 0.452),
   ])
-  mesh(p, new T.TubeGeometry(smile, 28, 0.011, 8), rubber)
+  mesh(face, new T.TubeGeometry(smile, 28, 0.011, 8), rubber)
+  if (pose === 'orbit') {
+    // See the same upright face on the return leg, without rolling the hull over.
+    const farSide = face.clone()
+    farSide.scale.z = -1
+    p.add(farSide)
+  }
   const f = flare(p, -1.065, 0, 0, 2.4, 2.4, 0x21cfff)
   flare(p, -1.14, 0, 0.08, 1.1, 0.93, 0x88ffff)
   flare(p, -1.05, 0, 0, 1.5, 0.19, 0xffffff)
@@ -242,6 +249,7 @@ function ship(g, tick) {
   tick.push((t) => {
     fire.material.uniforms.time.value = t
     f.material.opacity = 0.88 + 0.1 * Math.sin(t * 23)
+    if (pose !== 'hero') return
     p.rotation.set(
       0.035 + 0.085 * Math.sin(t * 0.8),
       0.37 + 0.08 * Math.sin(t * 0.53),
@@ -276,13 +284,37 @@ function world(g, tick, small = false) {
   band.rotation.set(1.17, 0, small ? -0.48 : 0.4, 'ZXY')
   ring(band, 2.4, 0.013, basic(small ? 0xff7c28 : 0x63eeff))
   ring(band, 2.46, 0.004, basic(0xffdead))
-  const craft = ship(band, tick)
+  const craft = ship(band, tick, 'orbit')
   craft.scale.setScalar(0.45)
-  tick.push((t) => {
+  const inverse = new T.Quaternion(),
+    frame = new T.Matrix4()
+  const up = new V(),
+    eye = new V(),
+    nose = new V(),
+    side = new V()
+  tick.push((t, dt, camera) => {
     earth.rotation.y = (small ? -1.85 : -3.1) + t * 0.045
     band.rotation.y = 0.19 * Math.sin(t * 0.27)
-    craft.position.set(2.4 * Math.sin(t * 0.4 + 0.55), -2.4 * Math.cos(t * 0.4 + 0.55), 0)
-    craft.rotation.z = t * 0.4 + 0.55
+    const angle = t * 0.4 + 0.55
+    craft.position.set(2.4 * Math.sin(angle), -2.4 * Math.cos(angle), 0)
+
+    // Steer along the ring in its local frame. Project screen up at the
+    // craft's position so the inclined orbit never turns into a barrel roll.
+    band.getWorldQuaternion(inverse).invert()
+    craft.getWorldPosition(eye).sub(camera.position).applyQuaternion(inverse).normalize()
+    up.set(0, 1, 0).applyQuaternion(camera.quaternion).applyQuaternion(inverse)
+    up.projectOnPlane(eye).normalize()
+    nose.set(Math.cos(angle), Math.sin(angle), 0)
+    const pitch = nose.dot(up)
+    nose
+      .addScaledVector(up, -pitch)
+      .normalize()
+      .addScaledVector(up, 0.38 * Math.tanh(2 * pitch))
+      .normalize()
+    side.crossVectors(nose, up).normalize()
+    up.crossVectors(side, nose)
+    craft.quaternion.setFromRotationMatrix(frame.makeBasis(nose, up, side))
+    craft.rotateX(0.12 * Math.sin(angle))
   })
 }
 function spectacles(g, tick) {
@@ -414,35 +446,6 @@ function screen(parent, tick, item) {
     if (item.id !== 'desk') g.rotation.x = 0.06 * Math.cos(t * 0.7)
   })
 }
-function puzzle(g, tick) {
-  const tiles = group(g),
-    map = texture('games/envy/envy.png')
-  const face = basic('white', { map }),
-    sides = new T.MeshStandardMaterial({ color: 0xfd8903, roughness: 0.5 })
-  for (let i = 0; i < 16; i++) {
-    const x = i % 4,
-      y = Math.floor(i / 4)
-    const tile = mesh(
-      tiles,
-      new RoundedBoxGeometry(1.09, 0.812, 0.14, 3, 0.042),
-      [sides, sides, sides, sides, face, sides],
-      (x - 1.5) * 1.114,
-      (y - 1.5) * 0.84,
-      0,
-    )
-    const uv = tile.geometry.attributes.uv
-    for (let j = 0; j < uv.count; j++) uv.setXY(j, (x + uv.getX(j)) / 4, (y + uv.getY(j)) / 4)
-    tick.push((t) => {
-      const d = Math.pow(Math.max(0, Math.sin(0.85 * t - i * 0.16 - 1.8)), 5)
-      tile.position.z = 0.42 * d
-      tile.rotation.y = 0.27 * d
-    })
-  }
-  tick.push((t) => {
-    tiles.rotation.y = -0.28 + 0.18 * Math.sin(t * 0.72)
-    tiles.rotation.z = 0.085
-  })
-}
 function weather(g, tick, item) {
   const isRain = item.id === 'clive'
   const count = isRain ? 440 : 100
@@ -485,7 +488,6 @@ function makeArtifact(item) {
     tick = []
   const kind = item.object
   if (['mechanic', 'clive'].includes(item.id)) weather(root, tick, item)
-  if (kind === 'puzzle') puzzle(g, tick)
   if (kind === 'ship') ship(g, tick)
   if (kind === 'pip') {
     gltf.load(asset(model), ({ scene, animations }) => {
@@ -585,7 +587,7 @@ function makeArtifact(item) {
   }
   dress(item.id, root, tick, { texture, gltf, flare, mesh, group, ring, basic, ball })
   const graph = item.id === 'storydev' ? storyboard({ texture, flare }) : null
-  return { root, g, tick, kind, graph }
+  return { root, g, tick, kind, graph, item }
 }
 function belt(scene) {
   const rocks = new T.Group()
@@ -677,10 +679,12 @@ export function createSpace(canvas, open) {
         offset: { value: new T.Vector2() },
         warp: { value: 0 },
         theme: { value: 0 },
+        frame: { value: new T.Vector4() },
+        ink: { value: new T.Color() },
         clock: { value: 0 },
       },
       vertexShader: 'varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position.xy,.9999,1.);}',
-      fragmentShader: `uniform sampler2D sky; uniform float part,wide,warp; uniform vec2 offset;
+      fragmentShader: `uniform sampler2D sky; uniform vec4 frame; uniform vec3 ink; uniform float part,wide,warp; uniform vec2 offset;
   varying vec2 vUv;
   ${atmosphere}
   void main(){
@@ -691,10 +695,12 @@ export function createSpace(canvas, open) {
    vec2 uv=clamp(xy+.5,.004,.996);
    if(part>=1.&&part<=4.)uv=uv*.5+vec2(mod(part-1.,2.)*.5,part<3.?.5:0.);
    if(part==5.||part==6.)uv=uv*.43+vec2(.02,.34);
+   if(part==9.)uv=frame.xy+vec2(uv.x,uv.y)*frame.zw;
    vec3 col=texture2D(sky,uv).rgb;
    if(part==5.)col=col.bgr*vec3(1.,.51,.3);
    if(part==6.)col=col*vec3(.4,1.,1.4);
-   col=horizon(col,xy);
+   if(part==9.)col=col*.32+ink*(.042+.025*sin(clock*.5+xy.y*7.));
+   else col=horizon(col,xy);
    col=mix(col,vec3(.001,.003,.022),smoothstep(.05,.85,warp));
    gl_FragColor=vec4(col,1.);
    #include <colorspace_fragment>
@@ -714,6 +720,21 @@ export function createSpace(canvas, open) {
     if (preload) return
     u.sky.value = skies[k]
     u.part.value = n
+  }
+  const looks = new Map()
+  function artDirection(look) {
+    if (!active?.graph) return
+    active.graph.tint(look?.accent)
+    if (!look) {
+      sky(active.item.sky)
+      return
+    }
+    if (!looks.has(look.id)) looks.set(look.id, texture(look.path))
+    u.sky.value = looks.get(look.id)
+    u.part.value = 9
+    const [x, y, w, h] = look.frame
+    u.frame.value.set(x, 1 - y - h, w, h)
+    u.ink.value.set(look.accent)
   }
   const sun = new T.DirectionalLight(0xffe6c6, 3.8)
   sun.position.set(-5, 6, 2)
@@ -755,7 +776,6 @@ export function createSpace(canvas, open) {
         mechanic: 1,
         burn: 3,
         vr: 4,
-        envy: 6,
         storydev: 7,
         desk: 8,
         focus: 9,
@@ -839,7 +859,6 @@ export function createSpace(canvas, open) {
       rescue: 1.69,
       screen: 1.56,
       lens: 1.6,
-      puzzle: 1.68,
       network: 1.65,
       badge: 1.72,
       coot: 1.75,
@@ -858,7 +877,7 @@ export function createSpace(canvas, open) {
     root.scale.setScalar(scale * (1 + 0.045 * zoom))
     g.rotation.y = pos.x * 0.17
     g.rotation.x = -pos.y * 0.11
-    for (const f of tick) f(t, still ? 0 : dt)
+    for (const f of tick) f(t, still ? 0 : dt, camera)
     if (active.graph) {
       active.graph.root.position.z = startZ
       active.graph.update({ now, t, dt, progress, mobile, a, focus, still, pos })
@@ -901,12 +920,9 @@ export function createSpace(canvas, open) {
     fly(p) {
       progress = p
     },
-    hitNode(x, y) {
-      raycaster.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), camera)
-      return active?.graph?.hit(raycaster)
-    },
-    node(i, variant = false) {
-      active?.graph?.select(i, variant)
+    artDirection,
+    updateStoryboard() {
+      active?.graph?.arrange()
     },
     inspect(v, art) {
       inspect = Number(v)

@@ -8,7 +8,7 @@ Use an independent, clean checkout of this branch. In builds that have **Source 
 ## Site
 Serve `dist/` as a static website. For local checks use `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist`. Check the homepage, analytics choices, flight map, #storydev, #clive, /play/ and /vr/. The homepage links to the interactive scenes through hash routes. Hosted accounts, purchases and WebXR may require their normal production environment.
 
-Editable portal JavaScript is under `portal-source/src/`. To rebuild the fingerprinted JavaScript and update the homepage reference, run `npm ci` and `npm run build` inside `portal-source/` with Node.js 22 or newer. The stylesheet and game exports are in dist. Keep the existing analytics, verification, privacy, redirect and player files in place. The older root-level build scripts target the previous website.
+Edit portal JavaScript under `portal-source/src/` and CSS in `portal-source/style.css`. With Node.js 22 or newer, run `npm ci`, `node --test` and `npm run build` inside `portal-source/`. The build fingerprints both files and updates the homepage references. Game exports and the six StoryDev art studies are in `dist/`. Check `#storydev/looks` and `#storydev/backgrounds` after rebuilding. Keep the existing analytics, verification, privacy, redirect and player files in place. The older root-level build scripts target the previous website.
 
 ChatGPT Sites serves rbgames.dev from a separate source repository. Syncing this GitHub branch does not deploy the site.
 

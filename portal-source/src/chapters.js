@@ -8,6 +8,7 @@ const beta = [
 ]
 const clive = ['Play Clive Coot', '!clive']
 const inside = ['Try StoryDev features', '#storydev/choices']
+const looks = ['Six visual styles', '#storydev/looks']
 const story = ['Visit StoryDev', '#storydev']
 const services = ['All services', '#services/info']
 const contact = ['Project enquiry', 'contact']
@@ -20,20 +21,20 @@ const choices = {
     ['Privacy', 'perigee-panic-privacy'],
   ],
   mechanic: [['Meet the developer', '#studio/about']],
-  clive: [inside, story],
+  clive: [inside, looks, story],
   burn: [
     ['Daily mission', 'mission'],
     ['Fly Perigee Panic', '#perigee'],
   ],
   vr: [['Fly Perigee Panic', '#perigee']],
-  envy: [['More games', '#perigee']],
   storydev: [
     ['Tour the creator', 'creator'],
+    inside,
+    looks,
     ['Downloads & pricing', 'platforms'],
     ['Interactive training', 'training'],
     ['Watch the trailer', '!movie'],
     clive,
-    inside,
     ['Licence & support', 'support'],
   ],
   desk: [
@@ -100,6 +101,7 @@ const pages = {
     [
       ['Script editor', 'script'],
       ['Project settings', 'project'],
+      looks,
       clive,
       ['Downloads & pricing', 'platforms'],
     ],
@@ -107,13 +109,14 @@ const pages = {
   ],
   script: [
     'Script editor',
-    [['Project settings', 'project'], ['Storyboard', 'creator'], clive],
+    [['Storyboard', 'creator'], ['Project settings', 'project'], ['Training example', 'training'], clive],
     'script.webp',
   ],
   project: [
     'Project settings',
     [
       ['Storyboard', 'creator'],
+      looks,
       ['Interactive training', 'training'],
       ['Downloads & pricing', 'platforms'],
     ],
@@ -131,19 +134,28 @@ const pages = {
       ['Legal notice', 'storydev.imprint'],
       ['Email support', 'mailto:dev.outpost503@passinbox.com'],
     ],
+    null,
+    'For help with StoryDev, include your device, the app version and what happened when you tried to preview or export your project.',
   ],
   training: [
     'Interactive training',
     [
-      inside,
+      ['View the script', '#storydev/script'],
       ['View sample report', 'storydev.reports_workplace-safety'],
       ['Course design', 'reports'],
       ['Editions', '#storydev/platforms'],
       contact,
     ],
-    'project.webp',
+    'storydev-storyboard.webp',
   ],
-  reports: ['Courses & reports', [inside, ['Sample report', 'storydev.reports_workplace-safety'], contact]],
+  reports: [
+    'Courses & reports',
+    [['Training example', 'training'], ['Sample report', 'storydev.reports_workplace-safety'], contact],
+  ],
+  'storydev.reports_workplace-safety': [
+    'Workplace safety report',
+    [['Training example', 'training'], ['View the script', '#storydev/script'], ['Course design', 'reports']],
+  ],
   'desk-tour': [
     'Product profile',
     [['Asset library', 'library'], ['Release guide', 'release'], ['Pilot', 'pilot'], beta],
@@ -186,8 +198,11 @@ const pages = {
     'Rikki Robertson-Brown',
     [['Author profile', 'author'], ['Explore services', '#services/info'], contact],
   ],
-  author: ['About the author', [['Player guides', '#perigee/guides'], ['Updates', 'updates'], contact]],
-  updates: ['Studio updates', [story, clive, ['Player guides', '#perigee/guides'], ['Explore VR', '#vr']]],
+  author: [
+    'About the author',
+    [['Player guides', '#perigee/guides'], ['Updates', 'updates'], inside, clive, contact],
+  ],
+  updates: ['Studio updates', [story, looks, clive, ['Player guides', '#perigee/guides'], ['Explore VR', '#vr']]],
   griddle: [
     'Griddle Me This',
     [
@@ -210,7 +225,7 @@ const pages = {
       ['Perigee Panic', 'perigee-panic-privacy'],
       ['Web player', 'play_privacy'],
       ['Game support', 'perigee-panic-support-privacy'],
-      ['Sig Folio', 'privacy'],
+      ['Sig Folio privacy policy', 'privacy'],
       ['StoryDev', '#storydev/support'],
       ['Release Desk', '#desk/desk.privacy'],
       email,
@@ -226,7 +241,6 @@ const labels = {
   'storydev.delete-account': 'Delete your account',
   'storydev.imprint': 'Legal notice',
   'storydev.affiliates': 'StoryDev affiliates',
-  'storydev.reports_workplace-safety': 'Workplace safety report',
   'desk.terms': 'Beta terms',
   'desk.privacy': 'Release Desk privacy',
   'perigee-panic-privacy': 'Perigee Panic privacy',
@@ -245,9 +259,6 @@ for (const [id, title] of Object.entries(labels))
         : [email],
   ]
 const bodies = {
-  script: 'software_storydev',
-  project: 'reports',
-  training: 'software_storydev_interactive-training',
   release: 'pilot',
   pilot: 'release-desk',
 }
@@ -311,7 +322,6 @@ export function chapter(p, id) {
       (play ? '<button class="cta" id="go" data-route="!launch"></button>' : '') +
       '<div class="links">' +
       nav +
-      (p.alt && isRoot ? '<button id="alt" data-route="!alt">Play in Newsprint ›</button>' : '') +
       '</div>' +
       body,
   }

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { period, features } from './story.js'
+import { period, features, currentView } from './story.js'
 const V = T.Vector3,
   pi = Math.PI,
   tau = 2 * pi,
@@ -177,10 +177,8 @@ export function storyboard({ texture, flare }) {
   const orb = new T.SphereGeometry(1, 16, 12)
   const invisible = flat(0, { visible: false })
   const plane = new T.PlaneGeometry(1, 1)
-  let selected = -1,
-    begin,
-    warm = false,
-    moving = 0
+  let begin,
+    warm = false
 
   const objects = props()
   const stages = features.map((feature, i) => {
@@ -302,15 +300,14 @@ export function storyboard({ texture, flare }) {
     temp = new V(),
     base = new V()
 
-  let variation = false
   function arrange() {
     for (const item of Object.values(objects)) item.removeFromParent()
     stages.forEach(({ shell, disc, person }, i) => {
-      const [bg, item] = features[i].views[Number(i === selected && variation)]
+      const [bg, item] = currentView(i)
       disc.material.map = art(bg)
       disc.material.needsUpdate = true
       disc.material.color.setScalar(objects[item] ? 0.38 : 1)
-      person.visible = !objects[item] && (features[i].id !== 'backgrounds' || selected === i)
+      person.visible = !objects[item] && features[i].id !== 'backgrounds'
       if (person.visible) {
         person.scale.x = item.startsWith('Milly') ? 1.86 : 2.23
         person.material.map = art(item)
@@ -326,21 +323,20 @@ export function storyboard({ texture, flare }) {
   arrange()
   return {
     root,
+    tint(accent) {
+      threads.material.color.set(accent || 0xb984ff)
+      sparks.material.color.set(accent || 0xffe6ff)
+      for (const { j, line, spark } of edges) {
+        line.material.color.set(accent || features[j].colour)
+        spark.material.color.set(accent || features[j].colour)
+      }
+    },
     reset() {
       begin = undefined
-      selected = -1
       warm = false
-      variation = false
-      moving = 0
       arrange()
     },
-    select(i, v = false) {
-      if (i === selected && v === variation) return
-      selected = i
-      variation = v
-      moving = 1
-      arrange()
-    },
+    arrange,
     hit(raycaster) {
       if (!field.visible || field.scale.x < 0.68) return null
       const candidates = stages.flatMap(({ pick, label }) => (label.visible ? [pick, label] : [pick]))
@@ -348,12 +344,7 @@ export function storyboard({ texture, flare }) {
     },
     update({ now, t, dt, progress, mobile, a, focus, still, pos }) {
       if (begin === undefined && !progress) begin = now
-      const age =
-        still || selected !== -1 || focus > 0.1
-          ? 10
-          : begin === undefined
-            ? 0
-            : Math.max(0, (now - begin) / 1000)
+      const age = still || focus > 0.1 ? 10 : begin === undefined ? 0 : Math.max(0, (now - begin) / 1000)
       const f = smooth(age, 1.04, 4.12)
       const burst = 1 - Math.pow(1 - f, 3)
       const opening = smooth(age, 1.02, 1.72)
@@ -383,29 +374,14 @@ export function storyboard({ texture, flare }) {
       field.position.z += push
       field.position.x -= (x - 0.5) * a * push
       field.position.y -= (0.5 - y) * push
-      moving = still ? 0 : Math.max(0, moving - dt * 1.2)
-      field.position.z += Math.sin(pi * moving) * 0.91
       cluster.rotation.set(0.028 * t, 0.044 * t, 0.022 * t)
       cluster.scale.setScalar(burst)
       cluster.position.set((x - 0.5) * a * 9 + pos.x * 0.42, (0.5 - y) * 8 + pos.y * 0.42, -19 + 12 * f)
       const layout = mobile ? phone : desktop
       const shift = still ? 1 : 1 - Math.exp(-dt * 5.7)
 
-      const order = [selected, ...features.map((_, i) => i).filter((i) => i !== selected)]
       stages.forEach(({ node, shell, pick, person, arc, glint, label }, i) => {
-        const slot = selected < 0 ? i : order.indexOf(i)
-        let [x, y, z, r] = layout[slot]
-        if (selected >= 0) {
-          if (!slot) {
-            x = mobile ? 0.5 : 0.738
-            y = mobile ? 0.211 : 0.464
-            r = mobile ? 0.099 : 0.167
-          } else {
-            x = mobile ? (x < 0.5 ? 0.14 : 0.86) : x < 0.7 ? 0.588 : 0.892
-            y = mobile ? (y < 0.24 ? 0.13 : 0.279) : y < 0.45 ? 0.194 : 0.735
-            r = mobile ? 0.038 : 0.065
-          }
-        }
+        const [x, y, z, r] = layout[i]
         const size = (0.08 + 0.92 * burst) * r * z * Math.min(1, mobile ? a / 0.47 : a / 1.49)
         const sway = still ? 0 : Math.min(1, a) * 0.009
         target.set(
@@ -428,14 +404,14 @@ export function storyboard({ texture, flare }) {
           node.scale.setScalar(T.MathUtils.lerp(node.scale.x, size, shift))
         }
         pick.scale.setScalar(1.14)
-        shell.rotation.y = (0.5 - x) * a * 0.78 + 0.1 * pos.x + Math.sin(moving * pi) * 0.43
+        shell.rotation.y = (0.5 - x) * a * 0.78 + 0.1 * pos.x
         shell.rotation.x = (0.5 - y) * 0.51 - pos.y * 0.053
-        arc.rotation.z = t * 0.29 + slot * 2
+        arc.rotation.z = t * 0.29 + i * 2
         glint.position.set(1.14 * Math.cos(arc.rotation.z), 1.14 * Math.sin(arc.rotation.z), 0.02)
-        person.position.set(pos.x * 0.065, 0.18 + 0.025 * Math.cos(t * 1.3 + slot), 0.17)
+        person.position.set(pos.x * 0.065, 0.18 + 0.025 * Math.cos(t * 1.3 + i), 0.17)
         if (person.userData.portrait === 'Coot_neutral')
           person.material.map = art(!still && t % 4.3 < 0.16 ? 'Coot_blink' : 'Coot_neutral')
-        label.visible = burst > 0.6 && (selected < 0 || !slot)
+        label.visible = burst > 0.6
         const width = Math.min(mobile ? 0.31 : 0.37, (mobile ? 0.316 : 0.178) * a) * -node.position.z
         label.scale.set(width * 1.28, width * 0.2, 1)
         label.position.copy(node.position)
@@ -462,8 +438,8 @@ export function storyboard({ texture, flare }) {
           buf.setXYZ(k, temp.x, temp.y, temp.z)
         }
         buf.needsUpdate = true
-        const live = selected < 0 ? i === 0 : i === selected || j === selected
-        line.material.opacity = live ? 0.82 : selected < 0 ? 0.27 : 0.105
+        const live = i === 0
+        line.material.opacity = live ? 0.82 : 0.27
         const u = (t * 0.31 + i * 0.27 + j * 0.045) % 1
         curve.getPoint(u, spark.position)
         spark.scale.setScalar((live ? 0.6 : 0.24) * Math.sin(pi * u))

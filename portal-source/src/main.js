@@ -2,7 +2,7 @@ import { asset, portable } from './assets.js'
 import { catalog, sectors } from './catalog.js'
 import { createSpace } from './space.js'
 import { flight, controls } from './flight.js'
-import { features, featurePage, period } from './story.js'
+import { features, featurePage, mountStory, storyPages, storyTheme } from './story.js'
 import { chapter } from './chapters.js'
 const $ = (id) => document.getElementById(id)
 if (portable)
@@ -27,7 +27,6 @@ const shapes = {
   clive: 'M3 19h18M5 18l2-12 5 2 5-2 2 12M6 14h12',
   burn: 'M12 2c1 6-7 8-7 14a7 7 0 0014 0c0-3-1-5-3-7l-2 4z',
   vr: 'M3 7q9-2 18 0l1 10q-4 4-10-2-6 6-10 2zM7 11h2m6 0h2',
-  envy: 'M3 4h6a3 3 0 016 0h5v6a3 3 0 010 6v5H3v-6a3 3 0 000-6z',
   storydev: 'M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15',
   desk: 'M3 7h18v13H3zM8 7V4h8v3M3 12h18m-10 0v2h2v-2',
   focus: '<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M7 10h6m-3-3v6"/>',
@@ -50,9 +49,15 @@ const panel = $('panel'),
 // Old bookmarks land on the spoiler-free feature reveal.
 if (/^#(storydev\/node-\d+|train|midnight)(\/.*)?$/.test(location.hash))
   history.replaceState(null, '', '#storydev')
-const redirects={'#contact':'#studio/contact','#games-select':'#perigee','#games':'#perigee','#software':'#storydev','#about':'#studio/about'}
-if(Object.hasOwn(redirects,location.hash))history.replaceState(null,'',redirects[location.hash])
-const preferences=$('flightPreferences')
+const redirects = {
+  '#contact': '#studio/contact',
+  '#games-select': '#perigee',
+  '#games': '#perigee',
+  '#software': '#storydev',
+  '#about': '#studio/about',
+}
+if (Object.hasOwn(redirects, location.hash)) history.replaceState(null, '', redirects[location.hash])
+const preferences = $('flightPreferences')
 const current = () =>
   Math.max(
     0,
@@ -156,6 +161,8 @@ function render() {
     $('inspect').innerHTML = icon('play') + 'Play Clive'
     $('toolsLink').hidden = false
   } else $('toolsLink').hidden = true
+  $('storyLinks').hidden = item.id !== 'storydev'
+  storyTheme(item.id === 'storydev', space)
   $('index').textContent = two(index + 1)
   $('total').textContent = two(catalog.length)
   ;[...$('dock').children].forEach((el, k) => el.setAttribute('aria-current', String(item.sector === k)))
@@ -254,7 +261,7 @@ function openPane(isMap) {
   panel.className = isMap ? 'map' : ''
   if (!panel.open) panel.showModal()
   pane.scrollTop = 0
-  pane.focus({ preventScroll: true })
+  ;(pane.querySelector('.story-show') || pane).focus({ preventScroll: true })
   space?.inspect(!isMap)
 }
 function map() {
@@ -292,41 +299,26 @@ function map() {
   pane.querySelectorAll('[data-stop]').forEach((b) => (b.onclick = () => travel(+b.dataset.stop)))
 
   pane.append(preferences)
-  preferences.hidden=false
+  preferences.hidden = false
   $('autofly').onclick = tour
   openPane(true)
 }
-function fallbackFeature(i, v) {
-  const [bg, item] = features[i].views[v]
-  const el = $('sky')
-  el.style.backgroundImage =
-    (period[item] ? 'url(' + asset(period[item]) + '),' : '') + 'url(' + asset(period[bg]) + ')'
-  el.classList.add('sample-sky')
-  if (!period[item]) el.dataset.symbol = { target: '◎', lens: '⌕', book: '▤', entry: '✓' }[item]
-}
-function restoreSky() {
-  if (!$('sky').classList.contains('sample-sky')) return
-  $('sky').classList.remove('sample-sky')
-  delete $('sky').dataset.symbol
-  $('sky').style.backgroundImage = 'url(' + asset('assets/stills/' + catalog[index].id + '.webp') + ')'
-}
 function details(id = 'info', pop = false) {
   if (lock || player.open) return
-  restoreSky()
   route = id
   if (!pop) address(id)
-  const node = features.findIndex((f) => f.id === id)
+  const node = storyPages.findIndex((f) => f.id === id)
   if (catalog[index].id === 'storydev' && node >= 0) {
     pane.innerHTML = featurePage(node)
     openPane(false)
     panel.className = 'branch'
     space?.inspect(false)
-    space?.node(node)
-    if (!space) fallbackFeature(node, 0)
+    mountStory(pane, node, space, details)
+    space?.pause(true)
     volume()
     return
   }
-  space?.node(-1)
+  space?.pause(false)
   const data = chapter(catalog[index], id)
   pane.innerHTML = data.html
   if ($('go')) $('go').innerHTML = $('launch').innerHTML
@@ -347,15 +339,6 @@ function details(id = 'info', pop = false) {
   volume()
 }
 pane.onclick = (e) => {
-  const variant = e.target.closest('button')?.dataset.variant
-  if (variant != null) {
-    const i = features.findIndex((f) => f.id === route)
-    for (const b of pane.querySelectorAll('[data-variant]'))
-      b.setAttribute('aria-pressed', String(b.dataset.variant === variant))
-    space?.node(i, variant === '1')
-    if (!space) fallbackFeature(i, Number(variant))
-    return
-  }
   const dest = e.target.closest('button')?.dataset.route
   if (!dest) return
   if (dest.startsWith('#')) {
@@ -376,9 +359,8 @@ function launch(mode = 'launch') {
   const p = catalog[index]
   const extras = {
     movie: [p.movie, 'Ten worlds. One StoryDev.', 'video'],
-    image: [pane.querySelector('.media')?.src, $('panelTitle')?.textContent, 'img'],
+    image: [pane.querySelector('.media, .study')?.src, $('panelTitle')?.textContent, 'img'],
     clive: ['games/clive/', 'Clive Coot: A Bald-Faced Lie', 'iframe'],
-    alt: [p.alt, p.name + ' · Newsprint', 'iframe'],
   }
   const [url, title, type] = extras[mode] || [
     p.game || (p.demo && p.video),
@@ -396,7 +378,7 @@ function launch(mode = 'launch') {
     details(page)
     return
   }
-  if (portable && location.protocol === 'file:' && type === 'iframe' && p.id !== 'envy') {
+  if (portable && location.protocol === 'file:' && type === 'iframe') {
     localGame(title)
     return
   }
@@ -417,7 +399,7 @@ function launch(mode = 'launch') {
     child.onclick = () => player.close()
   }
   if (type === 'iframe') {
-    if (p.id==='perigee' && mode==='launch')child.id='game-frame'
+    if (p.id === 'perigee' && mode === 'launch') child.id = 'game-frame'
     child.title = title
     child.allow = 'fullscreen; autoplay; gamepad; xr-spatial-tracking'
   }
@@ -433,7 +415,7 @@ function launch(mode = 'launch') {
 function localGame(title) {
   openPane(false)
   pane.innerHTML =
-    '<div class="map-title">Local game player</div><h2 id="panelTitle"></h2><p>To play this build inside the flight, open <strong>Start RB Games.cmd</strong> on Windows or <strong>Start RB Games.command</strong> on macOS in your full edition. Both use Python 3. You can also run <strong>py start.py</strong> on Windows or <strong>python3 start.py</strong> on Mac or Linux. The full portal opens in your browser.</p><div class="links"><button data-route="info">Back to details</button><button data-route="#envy">Play ENVY offline ›</button></div>'
+    '<div class="map-title">Local game player</div><h2 id="panelTitle"></h2><p>To play this build inside the flight, open <strong>Start RB Games.cmd</strong> on Windows or <strong>Start RB Games.command</strong> on macOS in your full edition. Both use Python 3. You can also run <strong>py start.py</strong> on Windows or <strong>python3 start.py</strong> on Mac or Linux. The full portal opens in your browser.</p><div class="links"><button data-route="info">Back to details</button></div>'
   $('panelTitle').textContent = title
 }
 async function toggleFull(el) {
@@ -469,6 +451,7 @@ $('inspect').onclick = () =>
   catalog[index].id === 'storydev'
     ? launch('clive')
     : details(catalog[index].id === 'services' ? 'contact' : 'info')
+$('looksLink').onclick = () => details('looks')
 $('toolsLink').onclick = () => details()
 $('launch').onclick = () => launch()
 $('fullscreen').onclick = () => toggleFull(document.documentElement)
@@ -479,16 +462,12 @@ panel.querySelector('.close').innerHTML = icon('close')
 panel.querySelector('.close').onclick = () => panel.close()
 panel.onclick = (e) => {
   if (e.target !== panel) return
-  const hit = panel.classList.contains('branch') ? space?.hitNode(e.clientX, e.clientY) : null
-  if (hit == null) panel.close()
-  else if (route !== features[hit].id) details(features[hit].id)
-  else pane.querySelector('[data-variant][aria-pressed=false]')?.click()
+  panel.close()
 }
 panel.onclose = () => {
   if (panel.open) return
-  restoreSky()
   pane.replaceChildren()
-  space?.node(-1)
+  if (!player.open) space?.pause(false)
   space?.inspect(false)
   if (!player.open && !lock && route) {
     route = ''
@@ -530,7 +509,7 @@ addEventListener('popstate', () => {
 document.addEventListener('visibilitychange', () => {
   schedule()
   volume()
-  space?.pause(player.open || document.hidden)
+  space?.pause(player.open || document.hidden || (panel.open && panel.classList.contains('branch')))
 })
 
 controls({

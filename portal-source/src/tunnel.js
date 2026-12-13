@@ -28,7 +28,7 @@ export function makeTunnel(scene, camera, ship) {
   camera.add(pilot)
   scene.add(camera)
   const ticks = []
-  const scout = ship(pilot, ticks)
+  const scout = ship(pilot, ticks, 'tunnel')
   const tunnelPath = new T.Curve()
   tunnelPath.getPoint = (v, out) => path.getPointAt(0.083 + v * 0.834, out)
   const geometry = new T.TubeGeometry(tunnelPath, 200, 4.7, 64, false)
@@ -135,8 +135,8 @@ export function makeTunnel(scene, camera, ship) {
     depthWrite: false,
   })
   tube.add(new T.LineSegments(lines, stars))
-  // The model's nose points down local +X. Its cockpit is on the +Z side.
-  // Build an orthonormal frame in camera space so the cockpit stays on top.
+  // The nose is local +X. Centre the off-axis window on the roof in chase view.
+  const cockpitRoll = Math.atan2(0.136, 0.521)
   const ahead = new V(),
     nose = new V(),
     lateral = new V(),
@@ -161,7 +161,7 @@ export function makeTunnel(scene, camera, ship) {
     path.getPointAt(p, camera.position)
     path.getPointAt(Math.min(p + 0.038, 1), ahead)
     if (p < 1) camera.lookAt(ahead)
-    camera.rotateZ(dir * power * (0.21 * Math.sin(p * 15) + 0.09))
+    camera.rotateZ(dir * power * 0.09 * Math.sin(p * 15))
     pilot.visible = power > 0.01
     pilot.position.set(
       0.56 * Math.cos(p * 13) * Math.min(camera.aspect, 1),
@@ -174,17 +174,23 @@ export function makeTunnel(scene, camera, ship) {
     path.getTangentAt(Math.min(1, p + 0.026), tangent)
     path.getTangentAt(Math.min(1, p + 0.082), bend)
     bend.sub(tangent).applyQuaternion(inverse)
-    nose.copy(tangent).applyQuaternion(inverse)
-    nose.x += 0.45 * bend.x - 0.115 * Math.sin(13 * p)
-    nose.y += 0.21 + 0.23 * bend.y
+    tangent.applyQuaternion(inverse)
+    const bank = Math.tanh(2.4 * bend.x - 0.27 * Math.cos(13 * p))
+    pilot.position.x += 0.29 * bank
+    pilot.position.y += 0.22 * bend.y
+
+    // Measure pitch and yaw from the eye-to-ship ray. The nose stays above
+    // the exhaust even when the pilot drifts low or the tunnel dives.
+    const yaw = tangent.x + 0.45 * bend.x - 0.115 * Math.sin(13 * p)
+    const pitch = tangent.y + 0.23 * bend.y
+    nose.copy(pilot.position).normalize()
+    nose.x += 0.3 * Math.tanh(3 * yaw)
+    nose.y += 0.5 + 0.1 * Math.tanh(4 * pitch)
     nose.normalize()
     lateral.crossVectors(up, nose).normalize()
     roof.crossVectors(nose, lateral)
     frame.makeBasis(nose, lateral, roof)
     scout.quaternion.setFromRotationMatrix(frame)
-    const bank = Math.tanh(2.4 * bend.x - 0.27 * Math.cos(13 * p))
-    scout.rotateX(-Math.atan2(0.136, 0.521) + power * (bank * 0.82 + 0.16 * Math.sin(p * 22) * dir))
-    pilot.position.x += 0.29 * bank
-    pilot.position.y += 0.22 * bend.y
+    scout.rotateX(cockpitRoll + power * (bank * 0.36 + 0.07 * Math.sin(p * 22) * dir))
   }
 }
