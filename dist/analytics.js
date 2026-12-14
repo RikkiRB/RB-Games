@@ -1,9 +1,12 @@
 import { createAnalyticsController, createGa4Controller, privacySignal } from './analytics-privacy.js';
 
-// Re-prompt visitors because the earlier choice covered HeyCatch alone.
-const preferenceKey = 'rb-games:analytics-choice:v2';
+// Earlier opt-ins did not cover Metricool. Keep earlier refusals in force.
+const preferenceKey = 'rb-games:analytics-choice:v3';
 let choice;
-try { choice = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
+try {
+  choice = localStorage.getItem(preferenceKey);
+  if (!choice && localStorage.getItem('rb-games:analytics-choice:v2') === 'rejected') choice = 'rejected';
+} catch { /* Storage is optional. */ }
 const blocked = () => privacySignal(navigator);
 const allowed = () => choice === 'accepted' && !blocked();
 const analytics = createAnalyticsController({
@@ -14,9 +17,31 @@ const analytics = createAnalyticsController({
 const ga4 = createGa4Controller({
   allowed, measurementId: 'G-FK0Y4XL4GN', window, document, location,
 });
+// Send the same page-view pixel as Metricool's be.js, without giving a
+// third-party script access to the full page URL, fragment or referrer.
+let metricoolSent = false;
+function trackMetricoolVisit() {
+  if (metricoolSent || !allowed() || window.self !== window.top) return;
+  if (location.origin !== 'https://rbgames.dev' || /^\/(play|games|vr)(\/|$)/i.test(location.pathname)) return;
+  const url = new URL('https://tracker.metricool.com/c3po.jpg');
+  url.searchParams.set('hash', '2302ee86fc1c92ab4f1a12800e66573a');
+  url.searchParams.set('u', location.origin + location.pathname);
+  url.searchParams.set('bw', window.innerWidth);
+  url.searchParams.set('bh', window.innerHeight);
+  try {
+    const ref = new URL(document.referrer);
+    if (['https:', 'http:'].includes(ref.protocol)) url.searchParams.set('ref', ref.origin);
+  } catch { /* A direct visit has no referrer. */ }
+  const pixel = new Image();
+  pixel.referrerPolicy = 'origin';
+  pixel.src = url.href;
+  metricoolSent = true;
+}
+
 function startAnalytics() {
   void analytics.start().catch(() => { /* An analytics outage never interrupts the site. */ });
   ga4.start();
+  trackMetricoolVisit();
 }
 function stopAnalytics() {
   analytics.stop();
@@ -28,7 +53,7 @@ function stopAnalytics() {
 const panel = document.createElement('section');
 panel.className = 'analytics-choice';
 panel.setAttribute('aria-label', 'Website analytics choice');
-panel.innerHTML = `<div><h2>Help us improve RB Games?</h2><p>Optional HeyCatch and Google Analytics measure visits and how people use our website. HeyCatch also counts gameplay and selected link clicks. Both use browser information; analytics starts only if you allow it. Playing works with either choice. <a href="${new URL('website-privacy.html', import.meta.url).href}">Privacy details</a></p><p class="analytics-status" role="status"></p></div><div class="analytics-actions"><button type="button" data-analytics-reject>Reject analytics</button><button type="button" data-analytics-accept>Allow analytics</button></div>`;
+panel.innerHTML = `<div><h2>Help us improve RB Games?</h2><p>With your permission, Metricool measures visits and referral sources on studio pages. Google Analytics and HeyCatch measure site use, and HeyCatch counts game starts, completed runs and selected clicks. You can play with either choice. <a href="${new URL('website-privacy.html', import.meta.url).href}">Privacy details</a></p><p class="analytics-status" role="status"></p></div><div class="analytics-actions"><button type="button" data-analytics-reject>Reject analytics</button><button type="button" data-analytics-accept>Allow analytics</button></div>`;
 const gamePlayer = document.getElementById('player');
 if (gamePlayer && document.getElementById('game-frame')) {
   gamePlayer.after(panel);
