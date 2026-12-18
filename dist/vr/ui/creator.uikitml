@@ -1,0 +1,109 @@
+<style>
+.builder-panel { width: 47; height: 35; border-radius: 2.2; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #142c3a; }
+.builder-content { width: 44; height: 32.7; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.builder-head { width: 44; height: 4.1; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.builder-title { font-size: 3.0; font-weight: 700; color: #fff1cd; }
+.builder-count { font-size: 1.5; font-weight: 700; color: #a1d4cf; }
+.builder-row { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: .65; }
+.builder-nav { width: 44; height: 4.3; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: .5; }
+.builder-body { width: 44; height: 19.0; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.builder-rail { width: 8.5; height: 19; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.0; }
+.builder-button { width: 10.75; height: 4.3; display: flex; align-items: center; justify-content: center; background-color: #334f5c; border-radius: 1.4; border-width: .09; border-color: #648087; cursor: pointer; }
+.builder-touch { background-color: #376e7a; border-color: #c4ffef; border-width: .20; }
+.builder-button:hover { background-color: #376e7a; border-color: #c4ffef; border-width: .20; }
+.builder-button:active { background-color: #34798a; }
+.builder-tab { width: 8.5; height: 4.8; background-color: #233e4f; border-radius: 1.9; }
+.builder-active { background-color: #126a71; border-color: #99eee4; border-width: .18; }
+.builder-icon { width: 7.6; height: 3.8; }
+.builder-tile { width: 15.55; height: 10.7; justify-content: flex-end; padding-bottom: .55; background-color: #1c3e4c; border-width: 0; border-radius: 2.2; }
+.builder-categories { width: 31.8; height: 3.8; }
+.builder-category-tab { width: 10.24; height: 3.7; }
+.builder-slot { height: 5.4; flex-direction: column; gap: .27; background-color: #24495a; }
+.builder-carry { width: 30; height: 3; font-size: 1.6; text-align: center; color: #cbffec; }
+.builder-page { width: 34.8; height: 19.0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7; background-color: #203c48; border-radius: 1.4; }
+.builder-label { font-size: 1.52; font-weight: 700; color: #f3f4df; }
+.builder-short { font-size: 1.3; }
+.builder-primary { width: 18; height: 4.4; background-color: #ffc467; border-color: #ffde9d; border-width: .14; border-radius: 2.1; }
+.builder-primary:hover { background-color: #ffdb96; }
+.builder-ink { color: #253443; }
+.builder-warning { border-color: #fca38d; }
+.builder-note { width: 32; height: 1.75; font-size: 1.32; text-align: center; color: #b6d8d4; }
+.builder-hint { width: 44; height: 2.4; font-size: 1.46; text-align: center; color: #e1ede6; }
+.builder-launcher { width: 15; height: 5.5; background-color: #215460; border-color: #83e8dd; border-width: .16; }
+</style>
+<div id="creator-surface" class="builder-panel">
+  <button id="creator-deploy" class="builder-button builder-launcher"><span class="builder-label">Open sandbox</span></button>
+  <span id="creator-carry" class="builder-carry">Release to place</span>
+  <div id="creator-content" class="builder-content">
+    <div class="builder-head">
+      <span class="builder-title">Sandbox</span><span id="creator-count" class="builder-count">0 / 18 parts</span>
+      <button id="creator-stow" class="builder-button builder-icon"><span class="builder-label builder-short">Stow</span></button>
+    </div>
+    <div class="builder-body">
+    <div class="builder-rail">
+      <button id="creator-page-parts" class="builder-button builder-tab"><span class="builder-label">Parts</span></button>
+      <button id="creator-page-edit" class="builder-button builder-tab"><span class="builder-label">Tools</span></button>
+      <button id="creator-page-level" class="builder-button builder-tab"><span class="builder-label">Saves</span></button>
+    </div>
+    <div id="creator-sheet-parts" class="builder-page">
+      <div class="builder-nav builder-categories">
+        <button id="creator-category-spawn" class="builder-button builder-tab builder-category-tab"><span class="builder-label">Spawns</span></button>
+        <button id="creator-category-defend" class="builder-button builder-tab builder-category-tab"><span class="builder-label">Defences</span></button>
+        <button id="creator-category-shape" class="builder-button builder-tab builder-category-tab"><span class="builder-label">Terrain</span></button>
+      </div>
+      <div id="creator-group-spawn" class="builder-row">
+        <button id="creator-add-source" class="builder-button builder-tile"><span class="builder-label">Meteor source</span></button>
+        <button id="creator-add-portal" class="builder-button builder-tile"><span class="builder-label">Enemy portal</span></button>
+      </div>
+      <div id="creator-group-defend" class="builder-row">
+        <button id="creator-add-turret" class="builder-button builder-tile"><span class="builder-label">Turret</span></button>
+        <button id="creator-add-bumper" class="builder-button builder-tile"><span class="builder-label">Rebound bumper</span></button>
+      </div>
+      <div id="creator-group-shape" class="builder-row">
+        <button id="creator-add-block" class="builder-button builder-tile"><span class="builder-label">Platform</span></button>
+        <button id="creator-add-beacon" class="builder-button builder-tile"><span class="builder-label">Gravity beacon</span></button>
+      </div>
+      <span id="creator-parts-tip" class="builder-note">Pinch a toy to lift it.</span>
+    </div>
+    <div id="creator-sheet-edit" class="builder-page">
+      <div class="builder-row">
+        <button id="creator-near" class="builder-button"><span class="builder-label">Nearer</span></button>
+        <button id="creator-far" class="builder-button"><span class="builder-label">Farther</span></button>
+        <button id="creator-bring" class="builder-button"><span class="builder-label">Bring close</span></button>
+      </div>
+      <div class="builder-row">
+        <button id="creator-turn" class="builder-button"><span class="builder-label">Rotate</span></button>
+        <button id="creator-smaller" class="builder-button"><span class="builder-label">Scale -</span></button>
+        <button id="creator-larger" class="builder-button"><span class="builder-label">Scale +</span></button>
+      </div>
+      <div class="builder-row">
+        <button id="creator-copy" class="builder-button"><span class="builder-label">Duplicate</span></button>
+        <button id="creator-delete" class="builder-button builder-warning"><span id="creator-delete-label" class="builder-label builder-short">Black hole off</span></button>
+      </div>
+    </div>
+    <div id="creator-sheet-level" class="builder-page">
+      <div class="builder-row">
+        <button id="creator-slot-1" class="builder-button builder-slot"><span class="builder-label">Level 1</span><span id="creator-slot-1-status" class="builder-label builder-short">Open</span></button>
+        <button id="creator-slot-2" class="builder-button builder-slot"><span class="builder-label">Level 2</span><span id="creator-slot-2-status" class="builder-label builder-short">No parts</span></button>
+        <button id="creator-slot-3" class="builder-button builder-slot"><span class="builder-label">Level 3</span><span id="creator-slot-3-status" class="builder-label builder-short">No parts</span></button>
+      </div>
+      <div class="builder-row">
+        <button id="creator-time" class="builder-button"><span id="creator-time-label" class="builder-label">Time 60 s</span></button>
+        <button id="creator-goal" class="builder-button"><span id="creator-goal-label" class="builder-label">Goal 100</span></button>
+        <button id="creator-recenter" class="builder-button"><span class="builder-label">Recall tray</span></button>
+      </div>
+      <div class="builder-row">
+        <button id="creator-save" class="builder-button"><span class="builder-label">Save now</span></button>
+        <button id="creator-clear" class="builder-button builder-warning"><span id="creator-clear-label" class="builder-label">Clear level</span></button>
+      </div>
+      <span class="builder-note">Edits autosave in this browser.</span>
+    </div>
+    </div>
+    <span id="creator-status" class="builder-hint">Poke a control, or point and pinch from your seat.</span>
+    <div class="builder-nav">
+      <button id="creator-back" class="builder-button"><span class="builder-label">Missions</span></button>
+      <button id="creator-undo" class="builder-button"><span class="builder-label">Undo</span></button>
+      <button id="creator-play" class="builder-button builder-primary"><span class="builder-label builder-ink">Test with blaster</span></button>
+    </div>
+  </div>
+</div>

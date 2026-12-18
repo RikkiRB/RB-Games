@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d19">
+  <meta name="apple-mobile-web-app-title" content="PERIGEE PANIC">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh https://in.heycatch.ai; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://in.heycatch.ai; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <title>Play PERIGEE PANIC — Free Arcade Space Shooter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="../analytics.css">
+  <script type="module" src="../analytics.js"></script>
+  <script src="config.js" defer></script>
+  <script type="module" src="app-build-aaa2a3244e4adf7e.js"></script>
+
+<meta name="description" content="Play PERIGEE PANIC free in your browser. Defend Earth from asteroids and UFOs, fight gravity and chase high scores. Optional cosmetics add your style.">
+<link rel="canonical" href="https://rbgames.dev/play/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RB Games">
+<meta property="og:title" content="Play PERIGEE PANIC — Free Arcade Space Shooter">
+<meta property="og:description" content="Play PERIGEE PANIC free in your browser. Defend Earth from asteroids and UFOs, fight gravity and chase high scores. Optional cosmetics add your style.">
+<meta property="og:url" content="https://rbgames.dev/play/">
+<meta property="og:image" content="https://rbgames.dev/assets/perigee-gameplay-1280.webp">
+<meta property="og:image:alt" content="PERIGEE PANIC gameplay — an orange spacecraft protects Earth.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play PERIGEE PANIC — Free Arcade Space Shooter">
+<meta name="twitter:description" content="Play PERIGEE PANIC free in your browser. Defend Earth from asteroids and UFOs, fight gravity and chase high scores. Optional cosmetics add your style.">
+<meta name="twitter:image" content="https://rbgames.dev/assets/perigee-gameplay-1280.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Play PERIGEE PANIC — Free Arcade Space Shooter", "url": "https://rbgames.dev/play/", "description": "Play PERIGEE PANIC free in your browser. Defend Earth from asteroids and UFOs, fight gravity and chase high scores. Optional cosmetics add your style.", "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#play-button">Skip to game</a>
+  <header class="topbar">
+    <a class="studio" href="../" aria-label="RB Games website"><img src="../assets/rb-games-horizontal.svg" alt="RB Games" width="166" height="35"></a>
+    <span class="platform-label">PLAY ANYWHERE</span>
+    <button id="account-button" class="quiet" type="button" hidden>Your add-ons</button>
+  </header>
+  <main>
+    <section class="launch" id="launch" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">EARTH NEEDS YOU. GRAVITY HAS OTHER PLANS.</p>
+        <h1 id="title">PERIGEE<br><span>PANIC.</span></h1>
+        <p class="hook">Protect Earth.<br>Try not to crash into it.</p>
+        <p class="intro-copy">Outfly asteroids and UFOs over Earth.<br>Boost, brake and let gravity bring you back around.</p>
+        <button id="play-button" class="primary" type="button">PLAY NOW <span aria-hidden="true">↗</span></button>
+        <button class="secondary hero-install" data-install type="button">Add to Home Screen</button>
+        <p class="compatibility">Free solo play on phone, tablet or computer.<br><a href="/games/perigee-panic/">Multiplayer on gd.games · Screenshots</a></p>
+      </div>
+      <div class="space-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img class="earth" src="../assets/earth-256.webp" alt="" width="256" height="249"><img class="ship" src="../assets/ship-400.webp" alt="" width="400" height="400"><span class="coordinate">STAY IN ORBIT / 01</span></div>
+    </section>
+    <section id="player" class="player" aria-label="PERIGEE PANIC game" hidden>
+      <div class="player-toolbar"><a href="./" class="quiet">← Game page</a><span id="connection-status" role="status"></span><button id="fullscreen-button" class="quiet" type="button">Full screen</button><button id="exit-fullscreen" class="quiet" type="button" hidden>Exit full screen</button></div>
+      <iframe id="game-frame" title="PERIGEE PANIC" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    </section>
+    <div class="features">
+      <section class="info-card"><p class="eyebrow">YOUR OWN HOME SCREEN ICON</p><h2>One tap to orbit.</h2><p id="install-copy">Keep a game icon on your device. Open it straight from your Home Screen.</p><button id="install-button" data-install class="secondary" type="button">Add to Home Screen</button></section>
+      <section class="info-card"><p class="eyebrow">TAKE THE GAME WITH YOU</p><h2>Save for offline play.</h2><p id="download-copy">Save the game on this device before travelling. Leaderboards and purchases need an internet connection.</p><button id="offline-button" class="secondary" type="button" disabled>Preparing offline support…</button><progress id="offline-progress" max="100" value="0" aria-label="Offline game download" hidden></progress><p id="offline-status" role="status"></p><button id="offline-install" data-install class="secondary" type="button" hidden>Add a Home Screen icon</button></section>
+      <section class="info-card"><p class="eyebrow">THE ADD-ONS WORKSHOP</p><h2>Your ship. Your style.</h2><p>Cosmetics only. No gameplay advantage. Weapon skins apply to weapons collected during play.</p><p id="pack-status" role="status">Browser add-on purchases are not available yet. The free game is ready to play.</p><button id="pack-button" class="secondary" type="button" hidden>Open your add-ons</button></section>
+    </div>
+    <section class="controls"><h2>Keep your orbit.</h2><p><strong>Touch:</strong> use the on-screen flight and fire controls. Landscape gives you more room.</p><p><strong>Keyboard:</strong> W / ↑ boosts, S / ↓ brakes, A / D moves sideways. Aim with the mouse and click to fire.</p></section>
+  </main>
+  <footer><span>RB GAMES — NO RULES. JUST GAMES.</span><nav aria-label="Support links"><button type="button" data-analytics-settings>Analytics settings</button><a href="privacy.html">Web game privacy</a><a href="../perigee-panic-support-privacy.html">Support</a><a href="https://play.google.com/store/apps/details?id=com.rbgames.perigeepanic" target="_blank" rel="noopener noreferrer">Google Play</a></nav></footer>
+  <button id="app-options-button" type="button" aria-label="App options" hidden>⋯</button>
+  <dialog id="app-options-dialog" aria-labelledby="app-options-title">
+    <h2 id="app-options-title">App options</h2>
+    <p>Pause your run in the game before changing options.</p>
+    <button id="app-resume" class="primary" type="button">Back to game</button>
+    <button id="app-offline" class="secondary" type="button" disabled>Save game for offline play</button>
+    <p id="app-offline-status" role="status"></p>
+    <button id="app-account" class="secondary" type="button">Your purchases</button>
+    <button class="quiet" type="button" data-analytics-settings>Analytics settings</button>
+  </dialog>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <button id="close-install" class="close" type="button" aria-label="Close install guide">×</button>
+    <img class="install-icon" src="icons/icon-192.png" width="64" height="64" alt="">
+    <p class="eyebrow">YOUR NEXT LAUNCH: ONE TAP</p>
+    <h2 id="install-title">Put Panic on your Home Screen.</h2>
+    <p id="install-intro">Keep the game beside your other apps.</p>
+    <ol id="apple-install-steps" class="install-steps">
+      <li><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9H4v12h16V9h-3M12 15V2m-4 4 4-4 4 4"/></svg></span><span>Tap <strong>Share</strong> in your browser. Look for the square with an upward arrow; it may be inside the <strong>…</strong> menu.</span></li>
+      <li><span class="step-icon" aria-hidden="true">＋</span><span>Scroll through the actions and tap <strong>Add to Home Screen</strong>.</span></li>
+      <li><span class="step-icon" aria-hidden="true">✓</span><span>Keep <strong>Open as Web App</strong> on, if shown, then tap <strong>Add</strong>.</span></li>
+    </ol>
+    <p id="other-install-steps" hidden>Open your browser menu and choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>. On Mac Safari, use <strong>File → Add to Dock</strong>. If no install option is available, bookmark this page or open it in Safari or Chrome.</p>
+    <p id="install-browser-help" class="small">If Add to Home Screen is missing, open rbgames.dev/play/ in Safari. If needed, use Edit Actions in the Share menu to add the option.</p>
+    <p class="small">Then launch the PERIGEE PANIC icon. For offline play, open it while online and choose Save game for offline play. Your purchase can be restored with the same email.</p>
+    <button id="install-done" class="primary" type="button">Got it</button>
+  </dialog>
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <button id="close-account" class="close" type="button" aria-label="Close account">×</button><p class="eyebrow">ADD-ONS WORKSHOP</p><h2 id="account-title">A little more you.</h2><p>Sign in to buy or restore your cosmetic pack. Playing the free game never needs an account.</p>
+    <form id="email-form"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><button class="primary" type="submit">Email me a sign-in code</button></form>
+    <div id="link-pending" hidden>
+      <p>Code sent to <strong id="pending-email"></strong>. Read the email, then return to this game and enter the code below. You do not need to open its browser link.</p>
+      <form id="code-form"><label for="signin-code">Email sign-in code</label><input id="signin-code" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9\s]{6,20}" minlength="6" maxlength="20" required><button id="verify-code" class="primary" type="submit">Sign in and restore purchases</button></form>
+      <button id="change-email" class="quiet" type="button">Request another code or change email</button>
+    </div>
+    <div id="signed-in" hidden><p id="account-email"></p><p id="ownership-status"></p><button id="buy-button" class="primary" type="button" disabled>Loading price…</button><button id="restore-button" class="secondary" type="button">Restore purchases</button><button id="signout-button" class="quiet" type="button">Sign out</button><p class="small">An existing Google Play purchase must first be linked from the Android app. Google sign-in alone does not transfer it.</p></div>
+    <p id="account-status" role="status" aria-live="polite"></p><a class="small" href="privacy.html">How your account and purchase data are used</a>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to play this game.</p></noscript>
+</body>
+</html>

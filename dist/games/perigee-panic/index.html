@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERIGEE PANIC: Stay In Orbit | Multiplayer, screenshots and controls | RB Games</title>
+<meta name="description" content="Fly solo or team up over Earth and Mars. See the new 2D game in action, check the controls and play for free on gd.games.">
+<link rel="canonical" href="https://rbgames.dev/games/perigee-panic/">
+<meta property="og:title" content="PERIGEE PANIC: Stay In Orbit"><meta property="og:description" content="Two ships, one orbit. Play free on gd.games with up to four local pilots.">
+<meta property="og:image" content="https://rbgames.dev/games/perigee-panic/mars.webp">
+<link rel="icon" href="/play/icons/icon-512.png"><link rel="stylesheet" href="/image-preview.css">
+<style>
+@font-face{font-family:Orbit;src:url(/assets/fonts/michroma-regular.ttf)}
+@font-face{font-family:Flight;src:url(/assets/fonts/oxanium-semibold.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#ebf9ff;background:#040714 url(/assets/art/orbit-sky.webp) top center/cover fixed;font:1.13rem/1.5 Flight,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#01071898,#030819ed);z-index:-1}
+header,main,footer{width:min(94%,1260px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{padding:1.35rem 0;border-bottom:1px solid #6be6ff69}header img{display:block;width:148px}
+a{color:#86efff;text-underline-offset:.25em}header a,footer a{text-decoration:none}a:hover{color:white}a:focus-visible,button:focus-visible{outline:3px solid orange;outline-offset:3px}
+h1,h2,.play{font:normal clamp(1.3rem,2.1vw,1.95rem)/1.35 Orbit,sans-serif;margin:0}h2{font-size:clamp(1.35rem,2vw,1.7rem);margin-bottom:1rem}
+.hero{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:4%;padding:clamp(2rem,4vw,4rem) 0}
+.logo{display:block;width:100%;margin-bottom:1rem;max-height:165px;object-fit:contain}
+p{margin:.65em 0 1.15em;color:#d4e4f2}.play{display:inline-block;padding:1rem 1.7rem;font-size:1.06rem;color:#ffb03f;text-decoration:none;background:#040915;border:2px solid #ffa334;box-shadow:inset 5px 0 #ffac31,inset -5px 0 #ffac31}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#020610}
+#screen{border:1px solid #73e8ff99;box-shadow:0 12px 50px #01061388}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0;gap:1.2%}
+.thumbs button{background:none;border:2px solid transparent;cursor:pointer;padding:0;opacity:.76}.thumbs button:hover,.thumbs button[aria-pressed=true]{border-color:#ffb442;opacity:1}
+figcaption b{margin-right:.45em}figcaption{font-size:1rem;color:#d4e4f2;min-height:3em}b,strong{color:#84f2ff}
+section.info{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-block:1px solid #6be6ff69;padding:2.4em 0}
+dt{color:#84f2ff}dd{margin:0 0 .7em}footer{padding:2em 0 3em;font-size:1rem}footer span{color:#ffb03f}
+@media(max-width:850px){.hero,.info{display:flex!important;flex-direction:column;gap:1.7rem}.logo{max-width:320px;margin:auto}.intro{text-align:center}.intro p{max-width:35em}header img{width:116px}header{font-size:1rem}.thumbs{grid-template-columns:repeat(3,1fr);gap:8px}section.info{align-items:stretch}}
+</style></head>
+<body><header><a href="/"><img src="/assets/rb-games-horizontal.svg" alt="RB Games"></a><a href="#controls">How to play</a></header>
+<main><section class="hero"><div class="intro">
+<h1><img class="logo" src="/assets/perigee-logo-original.png" alt="PERIGEE PANIC: Stay In Orbit"></h1>
+<h2>Two ships. One orbit.</h2>
+<p>Boost past an asteroid and let gravity swing you back for the next shot. Keep an eye on the green ship. Without a shield, one collision ends the run for both of you.</p>
+<a class="play" href="https://gd.games/rb-games/perigee-panic">Play free on gd.games</a>
+</div>
+<figure><img id="screen" src="mars.webp" alt="Two pilots over Mars" width="1600" height="900">
+<div class="thumbs" role="group" aria-label="Gameplay screenshots"><button type="button" aria-label="Two pilots over Mars" data-caption="The orange and green ships cross paths over Mars. Both have shields up." aria-pressed="true"><img src="mars.webp" width="1600" height="900" alt=""></button><button type="button" aria-label="Two ships, two scores" data-caption="In Versus, each pilot earns a separate score while defending Earth." aria-pressed="false"><img src="versus.webp" width="1600" height="900" alt=""></button><button type="button" aria-label="Solo over Earth" data-caption="The orange ship slips between an asteroid and Earth’s shield." aria-pressed="false"><img src="earth.webp" width="1600" height="900" alt=""></button><button type="button" aria-label="Choose your orbit" data-caption="Earth and Mars are free on gd.games. Pick a mode and an optional 90-second objective." aria-pressed="false"><img src="missions.webp" width="1600" height="900" alt=""></button><button type="button" aria-label="Inside the hangar" data-caption="Check your loadout, preview ship styles and spend earned gold on trails." aria-pressed="false"><img src="hangar.webp" width="1600" height="900" alt=""></button><button type="button" aria-label="Stay In Orbit" data-caption="The title screen with Play, Hangar, Leaderboards and Settings." aria-pressed="false"><img src="title.webp" width="1600" height="900" alt=""></button></div>
+<figcaption aria-live="polite"><b>Two pilots over Mars</b> <span>The orange and green ships cross paths over Mars. Both have shields up.</span></figcaption></figure></section>
+<section class="info" id="controls"><div><h2>Choose your flight</h2>
+<p><strong>Earth or Mars?</strong> Start over Earth to find your rhythm. Mars has a gentler pull, but every ten seconds an eruption sends hot rocks into your path.</p>
+<p><strong>Bring a crew.</strong> Fly solo, share a ship in Crew, defend the planet with up to four local pilots or compete in Versus. Online co-op is in beta on gd.games.</p>
+<p><strong>Watch for SOS.</strong> Aim at the pod for one second. When the ring fills, the crew is safe and you score 50 points. Collect gold for engine trails in the hangar.</p>
+</div><div><h2>First flight on gd.games</h2>
+<dl><dt>Pick a mode</dt><dd>Choose Play and use the arrows under the planet. Three pilots need one gamepad and four need two.</dd>
+<dt>Player 1 · Orange</dt><dd>Aim with the mouse. Fire with a click or Space. Press W to boost and S to brake.</dd>
+<dt>Player 2 · Green</dt><dd>Turn with A and D. Fire with F, boost with G and brake with H. Open Controls to change keys or gamepad buttons.</dd>
+<dt>Beat your best</dt><dd>Choose Solo, Co-op, Versus or Weekly on the leaderboards. V1 and V2 scores are still there. Weekly keeps qualifying flights from all weeks.</dd></dl>
+</div></section></main>
+<footer><span>Other editions</span><a href="/play/">Classic browser game</a><a href="https://rb-games.itch.io/perigee-panic">itch.io</a><a href="https://play.google.com/store/apps/details?id=com.rbgames.perigeepanic">Google Play</a><a href="/website-privacy.html">Privacy</a></footer>
+<script>
+const screenShot=document.querySelector('#screen'),thumbs=document.querySelectorAll('.thumbs button');
+thumbs.forEach(button=>button.addEventListener('click',()=>{
+ thumbs.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ screenShot.src=button.querySelector('img').src;
+ screenShot.alt=button.getAttribute('aria-label');screenShot.setAttribute('aria-label','Enlarge '+screenShot.alt);
+ document.querySelector('figcaption b').textContent=screenShot.alt;
+ document.querySelector('figcaption span').textContent=button.dataset.caption;
+}));
+</script><script src="/image-preview.js"></script><script type="module" src="/analytics.js"></script></body></html>

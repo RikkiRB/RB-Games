@@ -1,0 +1,89 @@
+<style>
+.mission-result { display:none; width:104; height:44; flex-direction:column; align-items:center; justify-content:center; gap:3; background-color:#102036; border-color:#54769a; border-width:.16; border-radius:2; }
+.mission-result-title { font-size:6; font-weight:700; color:#ff9b9f; }
+.mission-result-copy { font-size:2; color:#dbedf5; }
+.mission-result-row { display:flex; flex-direction:row; gap:4; }
+.mission-result-button { width:29; height:9; display:flex; justify-content:center; align-items:center; border-radius:1.2; border-width:.2; border-color:#54769a; background-color:#284567; cursor:pointer; }
+.mission-result-home { background-color:#284567; border-color:#54769a; }
+.mission-result-text { font-size:2.6; font-weight:700; color:#ffffff; }
+.mission-mission { background-color:#102036; border-color:#54769a; border-width:.18; border-radius:2; width:108; height:68; display:flex; flex-direction:column; padding-top:2; padding-bottom:2; padding-left:2; padding-right:2; gap:1.2; }
+.mission-details { display:flex; flex-direction:column; gap:1.2; }
+.mission-top-row { height:9; display:flex; flex-direction:row; align-items:center; justify-content:space-between; }
+.mission-title-group { width:80; display:flex; flex-direction:column; gap:.4; }
+.mission-eyebrow { font-size:1.6; font-weight:700; color:#8de9fa; }
+.mission-title { font-size:4.6; font-weight:700; color:#edfaff; }
+.mission-score-group { width:20; height:8; display:flex; flex-direction:column; align-items:center; justify-content:center; background-color:#223955; border-radius:1.2; }
+.mission-caption { font-size:1.25; font-weight:700; color:#c8e7f4; }
+.mission-score-value { font-size:3; font-weight:700; color:#f6b45f; }
+.mission-status { height:5; font-size:1.5; line-height:1.3; color:#d6edf1; }
+.mission-stats-row { width:104; height:5; display:flex; flex-direction:row; gap:1; align-items:center; }
+.mission-stat { width:20; height:4; font-size:1.5; font-weight:700; text-align:center; color:#d2ebff; }
+.mission-earth { color:#79f6ae; } .mission-hull { color:#ff9c73; } .mission-time { color:#fae99b; }
+.mission-deck { width:104; height:37; display:flex; flex-direction:row; gap:4; }
+.mission-column { width:32; height:37; display:flex; flex-direction:column; gap:1; }
+.mission-section-label { height:2.6; font-size:1.4; font-weight:700; color:#8de9fa; }
+.mission-violet-text { color:#8de9fa; } .mission-gold-text { color:#8de9fa; }
+.mission-action { width:32; height:6; display:flex; align-items:center; justify-content:center; border-width:.14; border-color:#54769a; border-radius:1.2; background-color:#284567; cursor:pointer; }
+.mission-launch { height:8; border-radius:1.2; background-color:#ffc373; border-color:#ffde9e; }
+.mission-resume { background-color:#ffc373; border-color:#ffde9e; }
+.mission-missions { background-color:#284567; border-color:#54769a; }
+.mission-move { background-color:#284567; border-color:#54769a; }
+.mission-action-label { font-size:1.7; font-weight:700; color:#f0f9ff; }
+.mission-launch-label { font-size:2.2; color:#273448; }
+.mission-pace { height:7; background-color:#284567; border-color:#54769a; border-radius:1.2; }
+.mission-goal { height:5; background-color:#284567; border-color:#54769a; }
+.mission-setting-text { font-size:1.6; font-weight:700; color:#dbedf5; }
+.mission-run-objective { width:32; height:10; display:flex; flex-direction:column; gap:.5; }
+.mission-run-goal { height:4.5; font-size:1.4; line-height:1.2; color:#ffe296; }
+.mission-gold-status { height:4; font-size:1.2; line-height:1.2; color:#d9caa7; }
+.mission-paints { width:32; height:7; display:flex; flex-direction:row; gap:1; }
+.mission-paint { width:10; height:7; border-width:.14; border-color:#54769a; border-radius:1.2; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.mission-paint-text { font-size:1.15; font-weight:700; text-align:center; color:#eeffff; }
+.mission-neon { background-color:#195f77; border-color:#56f4ff; } .mission-gold { background-color:#725125; border-color:#ffce61; }
+.mission-system-row { width:32; height:5; display:flex; flex-direction:row; gap:2; }
+.mission-system { width:15; height:5; border-width:.1; border-color:#54769a; border-radius:1.2; background-color:#284567; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.mission-system-text { font-size:1.3; font-weight:700; color:#caedff; }
+.mission-view { height:6; border-color:#54769a; background-color:#284567; }
+.mission-exit { background-color:#794151; border-color:#ff9b9f; }
+.mission-warning-label { color:#ffd8d8; }
+.mission-creator { height:5; border-color:#ffde9e; background-color:#ffc373; }
+.mission-recovery { display:none; flex-direction:column; gap:.5; height:6; }
+.mission-recover { width:32; height:5; background-color:#284567; border-color:#54769a; }
+.mission-instructions { width:104; height:6; display:flex; flex-direction:column; gap:.5; }
+.mission-instruction { width:104; height:2.7; font-size:1.3; line-height:1.2; color:#b8d7db; }
+.mission-mode-row { display:none; }
+.mission-flight-hud { display:none; background-color:#102036; border-color:#54769a; border-width:.16; border-radius:1.5; padding-top:.8; padding-bottom:.8; padding-left:2; padding-right:2; flex-direction:column; align-items:center; gap:1; }
+.mission-wings { width:68; height:6; display:flex; flex-direction:row; gap:4; }
+.mission-wing { width:32; height:6; display:flex; flex-direction:row; gap:2; }
+.mission-meter { width:15; height:6; display:flex; flex-direction:column; align-items:center; justify-content:center; border-width:0; }
+.mission-meter-value { font-size:2.3; font-weight:700; color:#b9ffff; }
+.mission-hull-value { color:#ffbc90; } .mission-time-value { color:#8de9fa; }
+.mission-flight-note { width:68; height:2.5; font-size:1.65; font-weight:700; text-align:center; color:#ffdf8c; }
+.mission-flight-row { display:flex; flex-direction:row; gap:2; height:5; align-items:center; }
+.mission-flight-control { width:18; height:5; display:flex; align-items:center; justify-content:center; border-width:.13; border-color:#54769a; border-radius:1.2; background-color:#284567; cursor:pointer; }
+.mission-form-control { width:24; }
+.mission-weapon-control { width:15; }
+.mission-pause-orb { width:12; background-color:#284567; border-color:#54769a; }
+.mission-hidden { display:none; }
+</style>
+<div id="mission-panel-surface" class="mission-mission">
+<div id="gameover-surface" class="mission-result"><span class="mission-result-title">GAME OVER</span><span id="gameover-reason" class="mission-result-copy">Earth needs another defender.</span><div class="mission-result-row"><button id="gameover-retry" class="mission-result-button"><span class="mission-result-text">RETRY</span></button><button id="gameover-hangar" class="mission-result-button mission-result-home"><span class="mission-result-text">HANGAR</span></button><button id="gameover-home" class="mission-result-button mission-result-home"><span class="mission-result-text">MISSIONS</span></button></div></div>
+<div id="flight-hud" class="mission-flight-hud">
+ <span id="flight-summary" class="mission-hidden"></span>
+ <div class="mission-wings"><div class="mission-wing"><div class="mission-meter"><span class="mission-caption">SCORE</span><span id="hud-score" class="mission-meter-value">0000</span></div><div class="mission-meter"><span class="mission-caption">EARTH</span><span id="hud-earth" class="mission-meter-value mission-earth">6/6</span></div></div><div class="mission-wing"><div class="mission-meter"><span id="hud-reserve" class="mission-caption">SHIP · 0 SPARES</span><span id="hud-hull" class="mission-meter-value mission-hull-value">6/6</span></div><div class="mission-meter"><span class="mission-caption">TIME</span><span id="hud-time" class="mission-meter-value mission-time-value">90s</span></div></div></div>
+ <span id="flight-navigation" class="mission-flight-note">LASER / +0G</span>
+ <div class="mission-flight-row"><button id="flight-pause" class="mission-flight-control mission-pause-orb"><span class="mission-system-text">PAUSE</span></button><button id="creator-edit" class="mission-flight-control mission-creator"><span class="mission-action-label mission-launch-label">EDIT SANDBOX</span></button><button id="flight-form" class="mission-flight-control mission-form-control"><span id="flight-form-label" class="mission-action-label">FORM: FLIGHT</span></button><button id="creator-weapon" class="mission-flight-control mission-weapon-control mission-hidden"><span id="creator-weapon-label" class="mission-action-label">LASER</span></button><button id="flight-menu" class="mission-flight-control mission-hidden"><span class="mission-action-label">MISSIONS</span></button></div>
+</div>
+<div id="mission-details" class="mission-details">
+ <div class="mission-top-row"><div class="mission-title-group"><span id="mode-label" class="mission-eyebrow">FLIGHT DECK / ORBIT</span><span class="mission-title">PERIGEE PANIC</span></div><div class="mission-score-group"><span class="mission-caption">SCORE</span><span id="score" class="mission-score-value">0000</span></div></div>
+ <div id="mission-stats" class="mission-stats-row"><span id="earth-health" class="mission-stat mission-earth">EARTH 3/3</span><span id="ship-health" class="mission-stat mission-hull">HULL 6/6</span><span id="wave" class="mission-stat">WAVE 01</span><span id="time" class="mission-stat mission-time">01:30 LEFT</span><span id="equipped-weapon" class="mission-stat">LASER</span></div>
+ <span id="status" class="mission-status">Choose your pace and launch.</span>
+ <div class="mission-deck">
+  <div class="mission-column"><span class="mission-section-label">MISSION</span><button id="pause-button" class="mission-action mission-resume"><span id="pause-label" class="mission-action-label mission-launch-label">RESUME</span></button><button id="launch-button" class="mission-action mission-launch"><span id="launch-label" class="mission-action-label mission-launch-label">START RUN</span></button><button id="levels-button" class="mission-action mission-missions"><span class="mission-action-label">MISSIONS</span></button><button id="hangar-button" class="mission-action" style="height:5"><span class="mission-action-label">HANGAR</span></button><button id="move-button" class="mission-action mission-move" style="height:5"><span class="mission-action-label">POSITION</span></button><button id="creator-edit-paused" class="mission-action mission-creator"><span class="mission-action-label mission-launch-label">EDIT SANDBOX</span></button></div>
+  <div class="mission-column"><span class="mission-section-label mission-violet-text">NEXT RUN</span><button id="pace-button" class="mission-action mission-pace"><span id="pace-label" class="mission-setting-text">PACE: ARCADE &gt;</span></button><button id="goal-button" class="mission-action mission-goal"><span id="goal-label" class="mission-setting-text">GOAL: GOLD 15</span></button><div id="run-objective" class="mission-run-objective"><span id="run-goal" class="mission-run-goal">GOLD DIGGER / Collect 15 gold</span><span id="gold-status" class="mission-gold-status">BANK 0G / CLASSIC</span></div><div class="mission-paints"><button id="paint-classic-button" class="mission-paint"><span class="mission-paint-text">CLASSIC</span></button><button id="paint-neon-button" class="mission-paint mission-neon"><span id="paint-neon" class="mission-paint-text">NEON</span></button><button id="paint-gold-button" class="mission-paint mission-gold"><span id="paint-gold" class="mission-paint-text">GOLD</span></button></div></div>
+  <div class="mission-column"><span class="mission-section-label">SYSTEMS</span><div class="mission-system-row"><button id="music-button" class="mission-system"><span id="music-label" class="mission-system-text">MUSIC: ON</span></button><button id="sound-button" class="mission-system"><span id="sound-label" class="mission-system-text">SOUND: ON</span></button></div><button id="view-button" class="mission-action mission-view"><span id="view-label" class="mission-action-label">VIEW: ROOM</span></button><button id="xr-button" class="mission-action mission-exit"><span id="xr-label" class="mission-action-label mission-warning-label">EXIT TO BROWSER</span></button><div id="nav-recover" class="mission-recovery"><button id="return-orbit-button" class="mission-action mission-recover"><span class="mission-action-label">RETURN TO ORBIT</span></button></div></div>
+ </div>
+ <div class="mission-mode-row"><button id="mode-orbit"><span>ORBIT</span></button><button id="mode-campaign"><span>CAMPAIGN</span></button></div>
+ <div class="mission-instructions"><span id="instruction-one" class="mission-instruction">LEFT pinch to boost. Release to coast.</span><span id="instruction-two" class="mission-instruction">RIGHT aim and pinch to shoot. Raise left wrist for tools.</span></div>
+</div>
+</div>

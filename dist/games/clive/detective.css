@@ -1,0 +1,87 @@
+@font-face{font-family:CaseType;src:url(Nunito-SemiBold.ttf)}
+@font-face{font-family:CaseBold;src:url(Nunito-Black.ttf)}
+#storydev-clue-rollback-hud{max-width:95vw}
+#storydev-clue-rollback-hud .file-btn,#coot-case-complete .file-btn,.coot-file button,.coot-file a {
+  box-sizing:border-box;cursor:pointer;background:#18484b;color:#fff4d9;border:1px solid #efb967;
+  padding:9px 15px;min-height:44px;font:16px/1.2 CaseBold,sans-serif;border-radius:10px;
+}
+#storydev-clue-rollback-hud .file-btn{order:-1;white-space:nowrap;box-shadow:0 3px 8px #0005}
+#coot-case-complete .file-btn{display:block;width:100%;margin-top:12px}
+#coot-case-complete .file-result{border-top:1px dashed #8d5d38;margin:14px 0 0;padding-top:10px;font:16px/1.5 CaseType,sans-serif}
+#coot-case-complete a{color:#134949;text-decoration:underline}
+#coot-case-complete[hidden]{display:none!important}
+.coot-file{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;max-width:96vw;
+ width:min(940px,96vw);max-height:94vh;max-height:94dvh;border:3px solid #efbb6c;outline:2px solid #301710;
+ border-radius:18px;background:#ffedc9;color:#301f24;font:17px/1.38 CaseType,system-ui,sans-serif;
+ box-shadow:0 22px 75px #100a14cf;overflow:auto;overscroll-behavior:contain}
+.coot-file::backdrop{background:#100e18df}
+.coot-file *{box-sizing:border-box}
+.coot-file :focus-visible{outline:3px solid #d35118;outline-offset:2px}
+.coot-file header,.coot-file .foot,.coot-file .controls,.coot-file nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coot-file header{padding:10px 16px;background:#193b3c;color:#ffe4aa;justify-content:space-between;border-bottom:3px solid #bc8845}
+.coot-file header b{font:15px CaseBold,sans-serif;letter-spacing:.08em}
+.coot-file .foot{background:#f8dfaf;padding:12px 16px;border-top:1px solid #c89759;justify-content:space-between}
+.coot-file .foot a{color:#184448;background:none;border:0;text-decoration:underline;display:inline-flex;align-items:center}
+.coot-file nav{gap:6px;padding:12px 16px 0}
+.coot-file nav button{flex:1;background:#fffaed;color:#34211c;border-color:#946334;padding:8px}
+.coot-file nav button[aria-pressed=true]{background:#8c3826;color:#fff5e0;border-color:#622919}
+.coot-file button:hover:not(:disabled),.coot-file a:hover{filter:brightness(1.13)}
+.coot-file button:disabled{opacity:.59;cursor:default}
+.coot-file h2{margin:0;color:#6b2619;font:700 clamp(23px,3vw,34px)/1.08 Georgia,serif}
+.coot-file p{margin:8px 0 12px}
+.coot-file .pane{padding:18px;display:grid;align-items:center;grid-template-columns:1.55fr 1fr;gap:18px}
+.coot-file .photo{position:relative;overflow:hidden;border:4px solid #fff9e4;box-shadow:0 2px 6px #391c1766;background:#301c22;aspect-ratio:16/9;border-radius:6px;isolation:isolate}
+.coot-file .photo img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.coot-file .photo button{position:absolute;transform:translate(-50%,-50%);min-width:40px;min-height:40px;
+ background:transparent;border:0;border-radius:50%;padding:0;touch-action:manipulation}
+.coot-file .photo button.mark,.coot-file .photo button:focus-visible{background:#ffd13d4d;outline:3px dashed #ffed90;box-shadow:0 0 20px #ffa72b,0 0 0 5px #472510}
+.coot-file .photo button.found:after{content:'✓';position:absolute;bottom:0;right:0;
+ background:#155157;color:#fff6e2;border-radius:50%;border:2px solid #fcda8c;font:20px/26px system-ui;width:26px}
+.coot-file .photo button.flash{background:radial-gradient(#fffde1 6%,#ffe47cbb 36%,transparent 70%);box-shadow:0 0 18px #ee9b40}
+.coot-file .note{background:#fff8e4;color:#433027;padding:11px 12px;border-left:4px solid #b96332;min-height:54px;margin:12px 0}
+.coot-file .actions{display:grid;gap:6px;margin-top:8px}
+.coot-file .actions button{text-align:left}
+.coot-file .muted{background:#ffefd0;color:#362427;border-color:#9c7248}
+.coot-file .receipt{padding:14px 10px;background:#fff8e7;text-align:center;border:2px dashed #9a6f41;line-height:1.45;box-shadow:0 2px 3px #44221122}
+.coot-file .stamp{color:#206153;font:16px/1.4 CaseBold,sans-serif;letter-spacing:.08em;margin-bottom:8px}
+.coot-file .foot small{font-size:14px;color:#543f30}
+.coot-file .lampcode{display:flex;gap:8px;flex-wrap:wrap;font:16px CaseBold,sans-serif}
+.coot-file .lampcode span{background:#452a2a;color:#ffdf84;padding:6px 12px;border-radius:5px}
+.coot-file .lampcode span.lit{background:#166358;color:white}
+@media(max-width:700px){
+ .coot-file .pane{grid-template-columns:1fr;padding:12px;gap:14px}
+ .coot-file nav,.coot-file header,.coot-file .foot{padding:9px}
+ .coot-file nav button{font-size:14px;min-width:0;padding:6px 2px}
+ .coot-file header b{font-size:13px;letter-spacing:0}
+ .coot-file{font-size:16px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .coot-file{max-height:98dvh;font-size:15px}
+ .coot-file .pane{grid-template-columns:1.3fr 1fr;padding:10px;gap:12px}
+ .coot-file header,.coot-file .foot,.coot-file nav{padding:5px 10px}
+ .coot-file button,.coot-file a{font-size:14px;min-height:36px}
+ .coot-file .note{padding:6px;margin:5px 0;min-height:0}
+ .coot-file h2{font-size:22px}
+ #storydev-clue-rollback-hud{bottom:5px!important;right:6px!important}
+}
+@media(max-width:480px),(max-height:500px){
+ #storydev-clue-rollback-hud button{font-size:13px!important;min-height:36px!important;padding:5px 8px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .coot-file .mark{animation:cootGlow 1.5s ease-in-out infinite alternate}
+ .coot-file .stamp{animation:cootStamp .3s ease-out}
+ @keyframes cootGlow{to{opacity:.56}}
+ @keyframes cootStamp{from{transform:translateY(-4px) scale(.93);opacity:0}}
+}
+#coot-case-complete>div{box-sizing:border-box;max-width:100%}
+@media(max-height:520px) and (orientation:landscape){
+ #coot-case-complete>div{padding:14px 20px!important;font:15px/1.3 CaseType,sans-serif!important}
+ #coot-case-complete h2,#coot-case-complete p,#coot-case-complete>div>div{margin:8px 0!important}
+ .coot-file .pane.quiz{align-items:start}
+ .coot-file .quiz .photo{display:none}
+ .coot-file .quiz>div:last-child{display:grid;grid-template-columns:1fr 1fr;grid-column:span 2;column-gap:12px}
+ .coot-file .quiz .actions{grid-column:2;grid-row:1/5}
+ .coot-file .quiz .stamp{margin-bottom:3px}
+ .coot-file .quiz p{margin:4px 0}
+ .coot-file .quiz .controls{grid-column:2;align-self:start;margin-top:5px}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Mechanic Panic",
+  "short_name": "Mechanic Panic",
+  "id": "com.rbgames.mechanicpanic",
+  "description": "Keep PIP alive in Mechanic Panic, a frantic 3D robot-surgery game from RB Games!\n\nFind the odd objects lodged inside your robot patient, turn them carefully, and extract them without touching the sides. Watch PIP’s power, charge the defibrillator when his battery runs low, and steady your aim to bring him back. Complete three levels of extractions and MRI scans to save PIP.\n\nCONTROLS\nClick an object to zoom in. Hold and drag to extract; use the arrow keys to turn it. Click DEFIB or press Space to recharge PIP. Follow the on-screen scanner and defibrillator prompts.\n\nLATEST UPDATE\nA new RB Games loading screen with a live progress bar; an updated title logo with falling nuts, sparks and a subtle shake; continuous Spaceship music and room ambience; louder metallic clunks and rolling nuts; arcade button feedback and stronger defibrillator sounds; right-side Credits and Sound On/Off controls; full credits after completing every level; clearer instructions and corrected MRI placement.\n\nAI DISCLOSURE\nThe creator developed the idea and directed the game in GDevelop 5, with ChatGPT/Codex assisting with code, troubleshooting and refinements. Cover art, title logo and loading art were created with AI assistance. Contributor credits are included in the game.",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": []
+}

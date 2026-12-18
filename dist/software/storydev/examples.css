@@ -1,0 +1,20 @@
+.sd-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1.25rem }
+.sd-pair figure { margin:0 }
+.sd-pair img { display:block; aspect-ratio:16/9; object-fit:contain; background:#101216; border-radius:.6rem }
+.sd-pair figcaption,.sd-caption { margin-top:.65rem; line-height:1.5; color:#dcecff }
+.sd-choice { margin:.75rem 0; border:1px solid #546479; border-radius:.6rem; background:#191c23; color:#f2f3e9 }
+.sd-choice summary { padding:1rem; line-height:1.5; cursor:pointer; font-weight:bold }
+.sd-choice summary:hover,.sd-choice[open] summary { color:#a7d2ff }
+.sd-choice[open] { border-color:#278af4 }
+.sd-choice p { margin:0 1rem 1rem }
+.sd-film { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr); gap:clamp(1rem,4vw,2.4rem); align-items:center; margin:2rem 0 }
+.sd-film video { display:block; width:100%; max-height:72vh; border-radius:1rem; background:#101216 }
+.sd-film h2 { margin-top:0 }
+.sd-film button { display:block; text-align:left; font:inherit; font-weight:bold; background:none; color:#dcecff; border:0; border-top:1px solid #546479; padding:.8rem 0; width:100%; cursor:pointer }
+.sd-film button:hover { color:#ffb16a }
+.sd-film button span { font-variant-numeric:tabular-nums; color:#ffb16a; margin-right:.6rem }
+.sd-story figure img { border-radius:.6rem; display:block }
+.sd-story figcaption { margin-top:.75rem; line-height:1.55; color:#dcecff }
+.sd-story figure { margin:1.5rem 0 }
+.sd-story .action a { margin:0 .4rem .5rem 0 }
+@media(max-width:600px){.sd-film{grid-template-columns:1fr}.sd-film video{max-width:min(100%,40vh);margin:auto}}

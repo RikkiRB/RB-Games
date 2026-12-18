@@ -1,0 +1,9 @@
+#rb-story-privacy{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(92vw,450px);max-height:90dvh;overflow:auto;padding:20px;border:2px solid #ecbb71;border-radius:20px;background:#19262d;color:#fff4db;font:16px/1.45 system-ui,sans-serif;text-align:left}
+#rb-story-privacy:not([open]){display:none}
+#rb-story-privacy::backdrop{background:#0b0b14a8}
+#rb-story-privacy h2{color:inherit;font:700 22px/1.15 Georgia,serif;margin:0}
+#rb-story-privacy p{color:inherit;font:inherit;margin:12px 0}
+#rb-story-privacy a{color:#ffdc91;text-decoration:underline}
+#rb-story-privacy div{display:flex;gap:8px}
+#rb-story-privacy button{color:#fff4db;background:#22494a;flex:1;padding:8px;min-height:44px;border:1px solid #ecbb71;border-radius:10px;font:600 15px/1.2 system-ui;cursor:pointer}
+#rb-story-privacy button:disabled{opacity:.5}

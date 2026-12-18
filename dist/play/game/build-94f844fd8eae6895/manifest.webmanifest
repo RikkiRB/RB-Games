@@ -1,0 +1,84 @@
+{
+  "name": "PERIGEE PANIC: Stay In Orbit",
+  "short_name": "PERIGEE PANIC: Stay In Orbit",
+  "id": "com.rbgames.perigeepanic",
+  "description": "**PERIGEE PANIC: Stay In Orbit**\n\nProtect Earth, blast incoming asteroids and keep your ship in orbit! Balance thrust, braking and momentum while gravity tries to turn you into Earth’s next crater.\n\nThe latest update brings:\n\n- **Ship and Earth shields**, with a recovery bounce when you hit a shielded Earth.\n- **Keyboard/mouse, gamepad and touch joystick controls**, with improved aiming, boosting and firing.\n- **A clearer icon-based HUD**, graphical pause/fire buttons and updated commander messages.\n- **Music and SFX settings** accessible from the title screen and in-game pause menu.\n- **Smoother music transitions**, with an intensified soundtrack when your hull becomes critical.\n- **A refreshed title sequence**, animated warp effects and layered scrolling space backgrounds.\n- **Redrawn artwork and a cohesive cartoon style**, with no AI-generated assets.\n- **Corrected asteroid spawning** for more consistent incoming threats.\n\n**RB Games — No Rules. Just Games.**",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "black",
+  "categories": ["games", "entertainment"],
+  "icons": [{
+        "src": "bbe7b09007780a56ac49a8383f33d6a9582b24a854abecfeec5a8510806f3f1f-ios-icon-20.png",
+        "sizes": "20x20"
+      },{
+        "src": "4df0f37a0c1d9339ac0f84c5a646af51c46677aeadcea96f0c01d0db487f156c-ios-icon-29.png",
+        "sizes": "29x29"
+      },{
+        "src": "f8ce5556345ae248433ad13cd48427f8e294695b5ac0473c062d4a7a915d4c99-android-icon-36.png",
+        "sizes": "36x36"
+      },{
+        "src": "c43928d085249f0f67a00d727d0344e510a95ca032f06a08e231a72c52dc45cd-ios-icon-40.png",
+        "sizes": "40x40"
+      },{
+        "src": "b82467a992a5ce03e9ee34f9e9a93e93b45cc94910ef9f221c938baf676e256f-android-icon-48.png",
+        "sizes": "48x48"
+      },{
+        "src": "4c0dab7b194fdc953eb67fc2286d604fef90c936565e05d8609cf1fe01f2ce34-ios-icon-50.png",
+        "sizes": "50x50"
+      },{
+        "src": "aca59f4bb862de015f22a5fa13fdfe20548ac8c51431b909be212628b9e47de1-ios-icon-57.png",
+        "sizes": "57x57"
+      },{
+        "src": "0fd38880cd536ff0af5fb3c4d3ed03897aff7ab13f77a763d14b38c7ee1bc937-ios-icon-58.png",
+        "sizes": "58x58"
+      },{
+        "src": "f2e0f81000db8053f828d09ade250b6fc025f1602fa18ef0ff14c81593f7d912-ios-icon-60.png",
+        "sizes": "60x60"
+      },{
+        "src": "317557f7e461a8f424c7c5317d3eb8e38ece823095d32e2429388ba9e41188a1-android-icon-72.png",
+        "sizes": "72x72"
+      },{
+        "src": "7959f7085db4769f8978b1fffcac7961f1b489f467219b59e44bf5f5abf33e52-ios-icon-76.png",
+        "sizes": "76x76"
+      },{
+        "src": "2b2c6a79bcca56cac91b49d261c93414ee528dd2f9dcd6e9dde721aae10995de-ios-icon-80.png",
+        "sizes": "80x80"
+      },{
+        "src": "199aae1c69d384067f9fea3ba00ffec1e9d8c24a931c3b1c3607c3813f7370e5-ios-icon-87.png",
+        "sizes": "87x87"
+      },{
+        "src": "ae977facde273d24e0704053d04e3e94d6a355adfbb575e4a1fa2e7274c9fa0f-android-icon-96.png",
+        "sizes": "96x96"
+      },{
+        "src": "a86b752655ef9a0f11ce055880868af737e4ec43476d556a49dafa491e17b2a3-ios-icon-100.png",
+        "sizes": "100x100"
+      },{
+        "src": "3869700fb92116a1209bc0c1ac21f298d46184c3e654997bbadc94beb7d322ff-ios-icon-114.png",
+        "sizes": "114x114"
+      },{
+        "src": "06c827bd3b99c6e45bf3bc2e72f522b659eb577c6e838207011ee3959996957e-ios-icon-120.png",
+        "sizes": "120x120"
+      },{
+        "src": "8309c53447f320896090b4075c331f5bd86e0f14075ea0b14f70dfeb24e8924c-android-icon-144.png",
+        "sizes": "144x144"
+      },{
+        "src": "ddb2b78212e7defa653f95e4fe459d8e8349bebf5618a6695c6051cc2e00b074-ios-icon-152.png",
+        "sizes": "152x152"
+      },{
+        "src": "69e73ea88252b634aad68455474eb27f11b1e3eafd1a172e9a228d231abdf9bd-ios-icon-167.png",
+        "sizes": "167x167"
+      },{
+        "src": "7a62c2d352659316ddfe164928f783164a272e1902e7d10743e97a01683a3591-ios-icon-180.png",
+        "sizes": "180x180"
+      },{
+        "src": "7489f6bc96bada91d6d25326a03c09a9bdc469a5c06406a0ffd7ac3ca06c39a2-android-icon-192.png",
+        "sizes": "192x192"
+      },{
+        "src": "506161ecae476803158d0892a8bd3714567a460d5d9fe84f994448d053694ca5-desktop-icon-512.png",
+        "sizes": "512x512"
+      },{
+        "src": "1f8823db7bab2cf053b190e769ec283c957ea2360245444086e1efde108624e9-ios-icon-1024.png",
+        "sizes": "1024x1024"
+      }]
+}

@@ -1,0 +1,6 @@
+<style>
+.arcade-title-title-panel { width: 72; height: 12.5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4; background-color: #102036; border-color: #54769a; border-width: .1; border-radius: 2.1; }
+.arcade-title-logo { width: 34; height: 9.6; }
+.arcade-title-hint { color: #cbf7ff; font-size: 1.42; font-weight: 700; }
+</style>
+<div id="title-surface" class="arcade-title-title-panel"><img class="arcade-title-logo" src="./brand/perigee-logo.png" /><span class="arcade-title-hint">SELECT A MISSION</span></div>

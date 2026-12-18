@@ -1,0 +1,14 @@
+# RB Games website v109 (prepared 18 December 2026 from live v108)
+
+Game names made consistent. No layout, gameplay or URL changes.
+
+- PERIGEE PANIC 3D -> PERIGEE PANIC: Entrega (studio page heading, video label and meta description; Skycoat footer; about, author, beginner's guide and updates FAQ; flight portal text).
+- "a separate prototype in development" -> "a separate game in development" for Entrega.
+- /vr/ heading and tab title -> PERIGEE PANIC VR (web); products.json and portal names "Perigee Panic VR" -> PERIGEE PANIC VR (web).
+- Mixed-case "Perigee Panic" -> PERIGEE PANIC in visible text, labels and meta descriptions on the homepage and in the flight portal. URLs unchanged.
+- "Perigee Panic · One Burn" -> PERIGEE PANIC: One Burn.
+- Browser tab title now leads with the studio: "RB Games — <stop name>" instead of "Perigee Panic — RB Games".
+- Flight bundle renamed flight-7d2ffc079dc3.js -> flight-a86eba188893.js (index.html updated); old bundle kept for open tabs.
+
+Checks: node --check passed on the new bundle; products.json parses; node --test tests/*.test.mjs 16/16 passed.
+Not yet done: product entries for PERIGEE PANIC: Entrega and Glass Half Full (need icons and stills).

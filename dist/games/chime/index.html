@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Thirteenth Chime · Bellwick II</title>
+<link rel="canonical" href="https://rbgames.dev/games/chime/"><meta name="description" content="Play Bellwick II free. Help Nell and Pip find three missing notes before midnight in this narrated New Year’s Eve adventure made with StoryDev."><meta property="og:image" content="https://storydev.rbgames.dev/assets/bellwick/BG_Midnight.png"><link rel="stylesheet" href="../story-metrics.css"><script type="module" src="../story-metrics.js"></script><style>
+@font-face{font-family:W;src:url(../bellwick/Winter.ttf)}@font-face{font-family:N;src:url(Nunito.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#ffefd1;background:radial-gradient(ellipse at 50% 20%,#193659,#060d20 85%);font:17px/1.36 N,system-ui;min-height:100svh;display:grid;place-items:center;overflow-x:hidden}
+:root{--gold:#ffda8b;--blue:#101c35;--rim:linear-gradient(120deg,#ad6629,#ffeeb9 19%,#cd9044 30%,#925322 46%,#ffde87 55%,#fff5cc 72%,#cc8b38 84%,#fce5a2)}
+[hidden]{display:none!important}button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a.btn{border:1px solid #d5ab61;border-radius:22px;background:linear-gradient(#2c4566,#13233e);box-shadow:0 2px 3px #0006,inset 0 0 0 2px #121e33;padding:.54em 1em;min-height:44px;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #85ffed;outline-offset:2px}
+button:active{transform:translateY(2px)}
+button.gold,.actions button:first-child{background:linear-gradient(#fff0bd,#ffce76 57%,#d99849);color:#28162a;box-shadow:inset 0 0 0 2px #fff3bb,0 3px 0 #905025,0 4px 14px #0006;font-weight:bold}
+h1,h2,p{margin:0}h1,h2{font-family:W,Georgia;font-weight:400;line-height:1.04;text-wrap:balance}h1{font-size:clamp(44px,6.6vw,92px);color:#fff4d9;text-shadow:0 4px #652c19,0 6px 22px #000}h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(24px,3vw,40px);color:var(--gold)}
+small,.cap{font:14px N;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+main{position:relative;width:min(97vw,118svh,1170px);margin:10px auto}
+#cover{isolation:isolate;position:relative;min-height:min(90svh,850px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:7%}
+.frame{border:4px solid transparent;border-radius:32px;background:linear-gradient(#0b1730,#121833) padding-box,var(--rim) border-box;box-shadow:0 12px 50px #010619b0,inset 0 0 0 4px #121528;position:relative;overflow:hidden}
+.frame:after{content:'';position:absolute;inset:7px;pointer-events:none;border:1px solid #edc576ba;border-radius:22px;z-index:6}
+#vista{position:absolute;inset:0;z-index:-3;background-size:cover;background-position:68% center}
+#cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030d24ef,#09152dbb 41%,transparent 80%),linear-gradient(0deg,#020b24a1,transparent 58%)}
+#cover p{max-width:29ch;font-size:clamp(17px,2vw,24px);text-shadow:0 1px 5px #000}
+#cover .cap{font-size:clamp(13px,1.7vw,18px);letter-spacing:.22em}
+#cover .gold{font-size:20px;padding:13px 30px}
+#buttons,.actions,.tools{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+#buttons{justify-content:flex-start}
+.tools{margin:10px auto;font-size:15px;gap:7px}.tools button{padding:7px 15px}
+.corner{position:absolute;pointer-events:none;z-index:7;color:#ffe098;width:clamp(52px,8vw,96px);filter:drop-shadow(0 1px 2px #411b04)}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 1.4% 8px}
+#place{font:clamp(18px,2.2vw,28px) W;color:#fff4da}
+#clock{display:flex;align-items:center;gap:12px;padding:3px 18px 3px 5px;border:2px solid #ffc96e;border-radius:50px;background:#0b1528;box-shadow:inset 0 0 12px #020415}
+#dial{width:63px;height:63px;position:relative;border-radius:50%;background:repeating-conic-gradient(#603821 0 1.5deg,transparent 1.5deg 30deg),radial-gradient(#ffeebe,#e7b46a);border:4px double #6d3716;outline:2px solid #efbf60}
+#dial:before{content:'';position:absolute;inset:5px;border-radius:50%;background:#ffdf9a}
+#hands{position:absolute;inset:0}
+#hands:before,#hands:after{content:'';position:absolute;bottom:50%;left:48%;height:43%;width:4%;background:#33192c;transform-origin:50% 100%;transform:rotate(var(--minute))}
+#hands:after{width:7%;height:31%;transform:rotate(var(--hour))}
+#hand{position:absolute;inset:5% 49% 45%;background:#af1c22;transform-origin:50% 90%}
+#digits{font:28px W;color:var(--gold)}#clock small{display:block;font-size:10px}
+#bag{text-align:right}#tokens{display:flex;justify-content:end;gap:6px}
+.token{font-size:24px;width:42px;height:42px;display:grid;place-items:center;border:2px solid #79664a;color:#786950;border-radius:50%;background:#09142d}
+.token.on{color:#fffadc;border-color:var(--gold);background:var(--shade);box-shadow:inset 0 0 7px #180d25,0 0 13px #f4bc4d55}
+#board{position:relative;margin:10px;isolation:isolate;overflow:hidden;border-radius:17px;aspect-ratio:16/9;background:#080e21}
+#world,#scene,#spark,#sky,#spots{position:absolute;inset:0;width:100%;height:100%}#scene{object-fit:fill}canvas{pointer-events:none}#sky{z-index:-2}
+.hot{position:absolute;border:0;min-height:0;padding:0;border-radius:22%;background:none;box-shadow:none}
+.hot:focus-visible,.hot.hint{box-shadow:0 0 20px #ffec92,inset 0 0 20px #ffec92;border:3px dashed #fff3b1}
+.pin,.tip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(12px,1.7vw,19px);border:2px solid #ffdc91;color:#fff9de;background:#12243c;padding:6px 11px;border-radius:20px;box-shadow:0 3px 9px #0008}
+.tip{pointer-events:none;top:15%;max-width:94%;white-space:normal;text-align:center;z-index:5}
+#dialogue{padding:18px 4.5% 23px;position:relative;background:radial-gradient(ellipse at top,#203553,#091a32);border-top:3px double #dab56e}
+#speaker{color:var(--gold);font:23px W;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+#speaker:after{content:'✧';font-size:17px}#speech{font-size:clamp(17px,1.7vw,22px);line-height:1.36;min-height:2.72em}
+.actions:not(:empty){margin-top:11px}.actions{gap:7px}.actions button,.actions a{font-size:16px}
+#secret{position:absolute;background:transparent;border:0;box-shadow:none;padding:0;width:44px;height:44px;transform:translate(-50%,-50%);color:#f5fcff;filter:drop-shadow(0 0 4px #00bfff);font:23px Georgia;text-shadow:0 1px 3px #243665;animation:twinkle 2.6s infinite}
+@keyframes twinkle{50%{opacity:.5;text-shadow:0 0 10px white}}
+.arrive{animation:appear .38s ease-out}@keyframes appear{from{opacity:.4;scale:1.04}}
+#count{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(#080e2999,transparent);color:#fff0ab;text-shadow:0 3px 20px #321200,0 2px 4px #111;font:clamp(58px,11vw,135px) W;pointer-events:none}
+#count span{font-size:clamp(23px,5.5vw,62px)}
+#count:empty{display:none}
+dialog{background:linear-gradient(145deg,#172e4a,#081329);color:inherit;border:3px double #edc778;border-radius:23px;padding:24px;max-width:min(92vw,480px);max-height:88svh;text-align:center}
+dialog::backdrop{background:#010920cd}dialog p{margin:14px 0}dialog button{margin:5px}#badges{line-height:2}
+@media(min-width:761px) and (max-height:870px){main{width:min(96vw,104svh)}#board{margin:9px}#dialogue{padding:11px 5% 18px}#speech{font-size:17px}#dial{width:49px;height:49px}.tools{margin:6px auto}}
+@media(max-width:760px) and (orientation:portrait){
+main{width:98vw;margin:4px auto}#cover{min-height:82svh;padding:8% 7%;justify-content:end;gap:14px}#cover:before{background:linear-gradient(0deg,#04132b 0%,#06142edf 40%,transparent 84%)}#vista{background-position:82% 40%;background-size:auto 78%;background-repeat:no-repeat;background-position:86% top}#cover .gold{font-size:17px;padding:10px 15px}#cover p{font-size:17px}h1{font-size:clamp(37px,10.8vw,62px)}header{gap:4px;padding:4px 5px 10px}#dial{width:37px;height:37px;border-width:2px}#digits{font-size:21px}#clock{gap:6px;padding:3px 8px 3px 4px}#clock small{font-size:8px;letter-spacing:1px}header small{font-size:10px}#tokens{gap:2px}.token{width:29px;height:29px;font-size:18px}#place{font-size:16px}#board{margin:5px;border-radius:16px}.frame{border-width:3px;border-radius:22px}.frame:after{inset:3px;border-radius:16px}#dialogue{padding:16px 21px 23px}#speech{font-size:17px;min-height:5.44em}.tools button,.actions button,.actions a{font-size:14px;padding:7px 11px}.tools{gap:5px}.pin{padding:3px 5px;font-size:11px;border-width:1px}.hot{min-height:36px}.corner{width:39px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ main{width:98vw;margin:3px}#cover{min-height:89svh;gap:9px;padding:4% 6%}#cover h1{font-size:clamp(32px,6vw,54px)}#cover p{font-size:15px;max-width:40ch}#cover .gold{padding:6px 18px;font-size:16px}#panel{display:grid;grid-template-columns:58fr 42fr;align-items:center}#board{margin:7px}#dialogue{border:0;padding:13px 18px 13px 9px;background:none}#speech{font-size:15px;min-height:0}#speaker{font-size:17px}#dial{width:35px;height:35px}#digits{font-size:18px}#place{font-size:19px}header small{font-size:10px}#bag{display:flex;align-items:center;justify-content:end;gap:6px}.token{height:30px;width:30px;font-size:17px}.tools{margin:4px}.tools button,.actions button,.actions a{font-size:14px;padding:5px 10px;min-height:37px}.corner{width:36px}.pin{padding:4px;font-size:12px}header{padding-bottom:4px}.actions{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#panel .corner{width:clamp(28px,5vw,53px)}
+#screen{position:absolute}
+#spots .hot.map{width:24%!important;height:24%!important;transform:translate(-50%,-50%);border-radius:50%}
+.pin{box-shadow:0 0 11px #ffd478,0 3px 8px #000b;border-color:#ffe8a3}
+.pin:after{content:"";position:absolute;top:100%;left:44%;border:5px solid transparent;border-top-color:#ffe8a3}
+#board .tip{width:max-content;max-width:92%;font-size:clamp(14px,2vw,18px)}
+#board .tip,#secret{z-index:3}
+#board .tip{z-index:4}
+#board .tip.low{top:83%}
+#pocket{color:#a7eceb;font:15px N;letter-spacing:0;text-transform:none}
+#pocket:not(:empty){border-radius:14px;padding:3px 9px;background:#082339;border:1px solid #53899a}
+.still *{animation:none!important}
+#scene.pulse{animation:thrum .55s}
+@keyframes thrum{30%{scale:1.04;filter:brightness(1.18)}}
+#board .hot.hint{background:#ffdf692a}
+@media(min-width:761px){#dialogue{padding-inline:6%}}
+@media(max-width:410px) and (orientation:portrait){#clock{gap:4px}#dial{width:31px;height:31px}.tools button{padding:7px 8px}#bag small{font-size:9px}#cover small{font-size:10px}#tokens .token{width:25px;height:25px}#speaker{font-size:20px}#clockTitle{font-size:7px}#digits{font-size:19px}}
+@media(max-width:355px){.tools{gap:3px}.tools button{font-size:12px;padding:6px}#place{font-size:14px}#dialogue{padding:12px 16px 21px}#speech{font-size:16px}}
+dialog a{color:#ffdc91}</style>
+<main>
+<section class="frame" id="cover"><div id="vista"></div><canvas id="sky"></canvas>
+<div class="cap">✦ &nbsp; Bellwick &nbsp;·&nbsp; Chapter II</div>
+<h1>The Thirteenth<br><em>Chime</em></h1>
+<p>Three missing notes. Five minutes to midnight. Can you help Nell and Pip ring in the new year?</p>
+<div id="buttons"><button class="gold" id="begin">Begin the adventure</button><button id="resume" hidden>Continue</button></div>
+<small>RB Games · Made with StoryDev<br><a style="color:inherit" href="https://storydev.rbgames.dev/#downloads">Get StoryDev</a></small></section>
+<section id="play" hidden><header><div><small>Bellwick · II</small><div id="place"></div></div>
+<div id="clock"><div id="dial"><i id="hands"></i><i id="hand"></i></div><div><small id="clockTitle">To midnight</small><div id="digits">05:00</div></div></div>
+<div id="bag"><div id="tokens"><span class="token" style="--shade:#a62943">♫</span><span class="token" style="--shade:#07715d">♢</span><span class="token" style="--shade:#b97b13">★</span></div><small id="score">0 / 3 notes</small></div></header>
+<section class="frame" id="panel"><div id="board"><div id="world"><img id="scene" alt="" draggable="false"><canvas id="spark"></canvas><div id="spots"></div></div><div class="tip" id="tip" hidden></div><div id="count"></div></div>
+<div id="dialogue"><div id="speaker"></div><div id="speech" aria-live="polite"></div><div class="actions" id="actions"></div></div></section>
+</section>
+<nav class="tools"><button id="hint" hidden>✧ Hint</button><button id="sound">♫ Music</button><button id="voice">Narrator</button><button id="menu">☰ Menu</button></nav>
+<dialog id="modal"><h2>Bellwick almanac</h2><p id="how">Tap Voice to hear Alba tell the story, or switch her off. Music includes sound effects. Search the picture for each clue. Find a note in all three shops and ring the tower bells. The last ten seconds wait for you.</p><div id="badges"></div><button id="listen">Read again</button><button id="calm">Motion</button><button id="home">Title screen</button><button id="close" class="gold">Back</button><p><a href="/games/bellwick/">Play the first Bellwick story</a> · <a href="https://storydev.rbgames.dev/#downloads">Get StoryDev</a> · <a target="_blank" rel="noopener" href="https://storydev.rbgames.dev/assets/bellwick/credits.txt">Credits</a></p><button data-story-privacy onclick="document.getElementById('modal').close()">Analytics settings</button></dialog>
+</main><script>
+const DB={"rooms": {"START": {"id": "START", "bg": "BG_Village", "speaker": "Nell", "words": "Thirteen chimes? That can't be right! It's only five to midnight. Pip, why is the red postbox ticking?", "spots": [[12, 49, 15, 44, "Open the red postbox", "LETTER"]], "links": [], "sound": "knock", "items": ["@takeitem Star", "@takeitem Drum", "@takeitem Light", "@takeitem Coin", "@takeitem Sail", "@takeitem Oar", "@takeitem Letter"], "title": "Bellwick Square"}, "LETTER": {"id": "LETTER", "bg": "BG_Pip", "speaker": "Pip", "words": "A letter for you, Nell! \"Find three missing notes before midnight. Then claim a minute of your very own.\"", "spots": [], "links": [["Unfold the map", "MAP0"]], "sound": "paper", "items": ["@giveitem Letter"], "title": "The last delivery"}, "MAP0": {"id": "MAP0", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[24, 44, 11, 45, "Bakery", "Bakery0_0"], [35, 45, 13, 43, "Toyshop", "Toys0_0"], [49, 55, 18, 33, "Market", "Market0_0"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Bakery0_0": {"id": "Bakery0_0", "bg": "BG_Bakery", "speaker": "Nell", "words": "A house small enough to eat. Try knocking on its little red door.", "spots": [[17, 66, 13, 27, "Gingerbread door", "Bakery1_0"]], "links": [["Back to square", "MAP0"]], "sound": "door", "items": [], "title": "Starling Bakery"}, "Bakery1_0": {"id": "Bakery1_0", "bg": "BG_Bakery", "speaker": "Baker", "words": "A silver coin! Pop it into the brass till to pay for the last bun.", "spots": [[73, 44, 26, 47, "Brass till", "Bakery2_0"]], "links": [["Back to square", "MAP0"]], "sound": "door", "items": ["@giveitem Coin"], "title": "Starling Bakery"}, "Bakery2_0": {"id": "Bakery2_0", "bg": "BG_Bakery", "speaker": "Pip", "words": "Did you hear the till chime? Find the three gingerbread stars on the top shelf.", "spots": [[74, 4, 25, 21, "Three star biscuits", "Bakery3_0"]], "links": [["Back to square", "MAP0"]], "sound": "metal", "items": [], "title": "Starling Bakery"}, "Bakery3_0": {"id": "Bakery3_0", "bg": "BG_BakeryReady", "speaker": "Nell", "words": "A golden star! The baker saved the last bun for someone still working tonight. I wonder who.", "spots": [], "links": [["Keep the note", "MAP1"]], "sound": "crunch", "items": ["@giveitem Star"], "title": "Gold · high note"}, "Toys0_0": {"id": "Toys0_0", "bg": "BG_Toys", "speaker": "Pip", "words": "The toys are lining up for a parade. Find the ship with white sails.", "spots": [[52, 12, 22, 32, "Model sailing ship", "Toys1_0"]], "links": [["Back to square", "MAP0"]], "sound": "door", "items": [], "title": "The toyshop"}, "Toys1_0": {"id": "Toys1_0", "bg": "BG_Toys", "speaker": "Nell", "words": "A tiny sail. Who could carry it? Look for a horse that runs without going anywhere.", "spots": [[79, 4, 20, 35, "Rocking horse", "Toys2_0"]], "links": [["Back to square", "MAP0"]], "sound": "spring", "items": ["@giveitem Sail"], "title": "The toyshop"}, "Toys2_0": {"id": "Toys2_0", "bg": "BG_Toys", "speaker": "Pip", "words": "The horse rocks to a beat. Tap the round red drum below it.", "spots": [[67, 44, 19, 21, "Red drum", "Toys3_0"]], "links": [["Back to square", "MAP0"]], "sound": "wings", "items": [], "title": "The toyshop"}, "Toys3_0": {"id": "Toys3_0", "bg": "BG_ToysRun", "speaker": "Nell", "words": "A scarlet drum! The toys were practising a song for someone who always misses the party.", "spots": [], "links": [["Keep the note", "MAP2"]], "sound": "drum", "items": ["@giveitem Drum"], "title": "Red · low note"}, "Market0_0": {"id": "Market0_0", "bg": "BG_Market", "speaker": "Nell", "words": "The boat's missing an oar. Here's a riddle in its place. \"I give the flowers a drink. What am I?\"", "spots": [[1, 70, 19, 28, "Watering can", "Market1_0"]], "links": [["Back to square", "MAP0"]], "sound": "door", "items": [], "title": "The night market"}, "Market1_0": {"id": "Market1_0", "bg": "BG_Market", "speaker": "Pip", "words": "An oar in the watering can! Put it back in the little red boat.", "spots": [[72, 63, 23, 25, "Red boat", "Market2_0"]], "links": [["Back to square", "MAP0"]], "sound": "ice", "items": ["@giveitem Oar"], "title": "The night market"}, "Market2_0": {"id": "Market2_0", "bg": "BG_Market", "speaker": "Nell", "words": "I can hear a tune beneath that stone arch. Tap the bridge to hear the lanterns sing.", "spots": [[56, 30, 31, 26, "Bridge", "Market3_0"]], "links": [["Back to square", "MAP0"]], "sound": "light", "items": [], "title": "The night market"}, "Market3_0": {"id": "Market3_0", "bg": "BG_MarketGlow", "speaker": "Nell", "words": "A green light! The boat carries invitations. Every name in Bellwick is here. Except mine.", "spots": [], "links": [["Keep the note", "MAP4"]], "sound": "lights", "items": ["@giveitem Light"], "title": "Green · middle note"}, "MAP1": {"id": "MAP1", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[35, 45, 13, 43, "Toyshop", "Toys0_1"], [49, 55, 18, 33, "Market", "Market0_1"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Toys0_1": {"id": "Toys0_1", "bg": "BG_Toys", "speaker": "Pip", "words": "The toys are lining up for a parade. Find the ship with white sails.", "spots": [[52, 12, 22, 32, "Model sailing ship", "Toys1_1"]], "links": [["Back to square", "MAP1"]], "sound": "door", "items": [], "title": "The toyshop"}, "Toys1_1": {"id": "Toys1_1", "bg": "BG_Toys", "speaker": "Nell", "words": "A tiny sail. Who could carry it? Look for a horse that runs without going anywhere.", "spots": [[79, 4, 20, 35, "Rocking horse", "Toys2_1"]], "links": [["Back to square", "MAP1"]], "sound": "spring", "items": ["@giveitem Sail"], "title": "The toyshop"}, "Toys2_1": {"id": "Toys2_1", "bg": "BG_Toys", "speaker": "Pip", "words": "The horse rocks to a beat. Tap the round red drum below it.", "spots": [[67, 44, 19, 21, "Red drum", "Toys3_1"]], "links": [["Back to square", "MAP1"]], "sound": "wings", "items": [], "title": "The toyshop"}, "Toys3_1": {"id": "Toys3_1", "bg": "BG_ToysRun", "speaker": "Nell", "words": "A scarlet drum! The toys were practising a song for someone who always misses the party.", "spots": [], "links": [["Keep the note", "MAP3"]], "sound": "drum", "items": ["@giveitem Drum"], "title": "Red · low note"}, "Market0_1": {"id": "Market0_1", "bg": "BG_Market", "speaker": "Nell", "words": "The boat's missing an oar. Here's a riddle in its place. \"I give the flowers a drink. What am I?\"", "spots": [[1, 70, 19, 28, "Watering can", "Market1_1"]], "links": [["Back to square", "MAP1"]], "sound": "door", "items": [], "title": "The night market"}, "Market1_1": {"id": "Market1_1", "bg": "BG_Market", "speaker": "Pip", "words": "An oar in the watering can! Put it back in the little red boat.", "spots": [[72, 63, 23, 25, "Red boat", "Market2_1"]], "links": [["Back to square", "MAP1"]], "sound": "ice", "items": ["@giveitem Oar"], "title": "The night market"}, "Market2_1": {"id": "Market2_1", "bg": "BG_Market", "speaker": "Nell", "words": "I can hear a tune beneath that stone arch. Tap the bridge to hear the lanterns sing.", "spots": [[56, 30, 31, 26, "Bridge", "Market3_1"]], "links": [["Back to square", "MAP1"]], "sound": "light", "items": [], "title": "The night market"}, "Market3_1": {"id": "Market3_1", "bg": "BG_MarketGlow", "speaker": "Nell", "words": "A green light! The boat carries invitations. Every name in Bellwick is here. Except mine.", "spots": [], "links": [["Keep the note", "MAP5"]], "sound": "lights", "items": ["@giveitem Light"], "title": "Green · middle note"}, "MAP2": {"id": "MAP2", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[24, 44, 11, 45, "Bakery", "Bakery0_2"], [49, 55, 18, 33, "Market", "Market0_2"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Bakery0_2": {"id": "Bakery0_2", "bg": "BG_Bakery", "speaker": "Nell", "words": "A house small enough to eat. Try knocking on its little red door.", "spots": [[17, 66, 13, 27, "Gingerbread door", "Bakery1_2"]], "links": [["Back to square", "MAP2"]], "sound": "door", "items": [], "title": "Starling Bakery"}, "Bakery1_2": {"id": "Bakery1_2", "bg": "BG_Bakery", "speaker": "Baker", "words": "A silver coin! Pop it into the brass till to pay for the last bun.", "spots": [[73, 44, 26, 47, "Brass till", "Bakery2_2"]], "links": [["Back to square", "MAP2"]], "sound": "door", "items": ["@giveitem Coin"], "title": "Starling Bakery"}, "Bakery2_2": {"id": "Bakery2_2", "bg": "BG_Bakery", "speaker": "Pip", "words": "Did you hear the till chime? Find the three gingerbread stars on the top shelf.", "spots": [[74, 4, 25, 21, "Three star biscuits", "Bakery3_2"]], "links": [["Back to square", "MAP2"]], "sound": "metal", "items": [], "title": "Starling Bakery"}, "Bakery3_2": {"id": "Bakery3_2", "bg": "BG_BakeryReady", "speaker": "Nell", "words": "A golden star! The baker saved the last bun for someone still working tonight. I wonder who.", "spots": [], "links": [["Keep the note", "MAP3"]], "sound": "crunch", "items": ["@giveitem Star"], "title": "Gold · high note"}, "Market0_2": {"id": "Market0_2", "bg": "BG_Market", "speaker": "Nell", "words": "The boat's missing an oar. Here's a riddle in its place. \"I give the flowers a drink. What am I?\"", "spots": [[1, 70, 19, 28, "Watering can", "Market1_2"]], "links": [["Back to square", "MAP2"]], "sound": "door", "items": [], "title": "The night market"}, "Market1_2": {"id": "Market1_2", "bg": "BG_Market", "speaker": "Pip", "words": "An oar in the watering can! Put it back in the little red boat.", "spots": [[72, 63, 23, 25, "Red boat", "Market2_2"]], "links": [["Back to square", "MAP2"]], "sound": "ice", "items": ["@giveitem Oar"], "title": "The night market"}, "Market2_2": {"id": "Market2_2", "bg": "BG_Market", "speaker": "Nell", "words": "I can hear a tune beneath that stone arch. Tap the bridge to hear the lanterns sing.", "spots": [[56, 30, 31, 26, "Bridge", "Market3_2"]], "links": [["Back to square", "MAP2"]], "sound": "light", "items": [], "title": "The night market"}, "Market3_2": {"id": "Market3_2", "bg": "BG_MarketGlow", "speaker": "Nell", "words": "A green light! The boat carries invitations. Every name in Bellwick is here. Except mine.", "spots": [], "links": [["Keep the note", "MAP6"]], "sound": "lights", "items": ["@giveitem Light"], "title": "Green · middle note"}, "MAP3": {"id": "MAP3", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[49, 55, 18, 33, "Market", "Market0_3"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Market0_3": {"id": "Market0_3", "bg": "BG_Market", "speaker": "Nell", "words": "The boat's missing an oar. Here's a riddle in its place. \"I give the flowers a drink. What am I?\"", "spots": [[1, 70, 19, 28, "Watering can", "Market1_3"]], "links": [["Back to square", "MAP3"]], "sound": "door", "items": [], "title": "The night market"}, "Market1_3": {"id": "Market1_3", "bg": "BG_Market", "speaker": "Pip", "words": "An oar in the watering can! Put it back in the little red boat.", "spots": [[72, 63, 23, 25, "Red boat", "Market2_3"]], "links": [["Back to square", "MAP3"]], "sound": "ice", "items": ["@giveitem Oar"], "title": "The night market"}, "Market2_3": {"id": "Market2_3", "bg": "BG_Market", "speaker": "Nell", "words": "I can hear a tune beneath that stone arch. Tap the bridge to hear the lanterns sing.", "spots": [[56, 30, 31, 26, "Bridge", "Market3_3"]], "links": [["Back to square", "MAP3"]], "sound": "light", "items": [], "title": "The night market"}, "Market3_3": {"id": "Market3_3", "bg": "BG_MarketGlow", "speaker": "Nell", "words": "A green light! The boat carries invitations. Every name in Bellwick is here. Except mine.", "spots": [], "links": [["Keep the note", "MAP7"]], "sound": "lights", "items": ["@giveitem Light"], "title": "Green · middle note"}, "MAP4": {"id": "MAP4", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[24, 44, 11, 45, "Bakery", "Bakery0_4"], [35, 45, 13, 43, "Toyshop", "Toys0_4"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Bakery0_4": {"id": "Bakery0_4", "bg": "BG_Bakery", "speaker": "Nell", "words": "A house small enough to eat. Try knocking on its little red door.", "spots": [[17, 66, 13, 27, "Gingerbread door", "Bakery1_4"]], "links": [["Back to square", "MAP4"]], "sound": "door", "items": [], "title": "Starling Bakery"}, "Bakery1_4": {"id": "Bakery1_4", "bg": "BG_Bakery", "speaker": "Baker", "words": "A silver coin! Pop it into the brass till to pay for the last bun.", "spots": [[73, 44, 26, 47, "Brass till", "Bakery2_4"]], "links": [["Back to square", "MAP4"]], "sound": "door", "items": ["@giveitem Coin"], "title": "Starling Bakery"}, "Bakery2_4": {"id": "Bakery2_4", "bg": "BG_Bakery", "speaker": "Pip", "words": "Did you hear the till chime? Find the three gingerbread stars on the top shelf.", "spots": [[74, 4, 25, 21, "Three star biscuits", "Bakery3_4"]], "links": [["Back to square", "MAP4"]], "sound": "metal", "items": [], "title": "Starling Bakery"}, "Bakery3_4": {"id": "Bakery3_4", "bg": "BG_BakeryReady", "speaker": "Nell", "words": "A golden star! The baker saved the last bun for someone still working tonight. I wonder who.", "spots": [], "links": [["Keep the note", "MAP5"]], "sound": "crunch", "items": ["@giveitem Star"], "title": "Gold · high note"}, "Toys0_4": {"id": "Toys0_4", "bg": "BG_Toys", "speaker": "Pip", "words": "The toys are lining up for a parade. Find the ship with white sails.", "spots": [[52, 12, 22, 32, "Model sailing ship", "Toys1_4"]], "links": [["Back to square", "MAP4"]], "sound": "door", "items": [], "title": "The toyshop"}, "Toys1_4": {"id": "Toys1_4", "bg": "BG_Toys", "speaker": "Nell", "words": "A tiny sail. Who could carry it? Look for a horse that runs without going anywhere.", "spots": [[79, 4, 20, 35, "Rocking horse", "Toys2_4"]], "links": [["Back to square", "MAP4"]], "sound": "spring", "items": ["@giveitem Sail"], "title": "The toyshop"}, "Toys2_4": {"id": "Toys2_4", "bg": "BG_Toys", "speaker": "Pip", "words": "The horse rocks to a beat. Tap the round red drum below it.", "spots": [[67, 44, 19, 21, "Red drum", "Toys3_4"]], "links": [["Back to square", "MAP4"]], "sound": "wings", "items": [], "title": "The toyshop"}, "Toys3_4": {"id": "Toys3_4", "bg": "BG_ToysRun", "speaker": "Nell", "words": "A scarlet drum! The toys were practising a song for someone who always misses the party.", "spots": [], "links": [["Keep the note", "MAP6"]], "sound": "drum", "items": ["@giveitem Drum"], "title": "Red · low note"}, "MAP5": {"id": "MAP5", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[35, 45, 13, 43, "Toyshop", "Toys0_5"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Toys0_5": {"id": "Toys0_5", "bg": "BG_Toys", "speaker": "Pip", "words": "The toys are lining up for a parade. Find the ship with white sails.", "spots": [[52, 12, 22, 32, "Model sailing ship", "Toys1_5"]], "links": [["Back to square", "MAP5"]], "sound": "door", "items": [], "title": "The toyshop"}, "Toys1_5": {"id": "Toys1_5", "bg": "BG_Toys", "speaker": "Nell", "words": "A tiny sail. Who could carry it? Look for a horse that runs without going anywhere.", "spots": [[79, 4, 20, 35, "Rocking horse", "Toys2_5"]], "links": [["Back to square", "MAP5"]], "sound": "spring", "items": ["@giveitem Sail"], "title": "The toyshop"}, "Toys2_5": {"id": "Toys2_5", "bg": "BG_Toys", "speaker": "Pip", "words": "The horse rocks to a beat. Tap the round red drum below it.", "spots": [[67, 44, 19, 21, "Red drum", "Toys3_5"]], "links": [["Back to square", "MAP5"]], "sound": "wings", "items": [], "title": "The toyshop"}, "Toys3_5": {"id": "Toys3_5", "bg": "BG_ToysRun", "speaker": "Nell", "words": "A scarlet drum! The toys were practising a song for someone who always misses the party.", "spots": [], "links": [["Keep the note", "MAP7"]], "sound": "drum", "items": ["@giveitem Drum"], "title": "Red · low note"}, "MAP6": {"id": "MAP6", "bg": "BG_Village", "speaker": "Pip", "words": "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.", "spots": [[24, 44, 11, 45, "Bakery", "Bakery0_6"]], "links": [], "sound": "peep1", "items": [], "title": "Bellwick Square"}, "Bakery0_6": {"id": "Bakery0_6", "bg": "BG_Bakery", "speaker": "Nell", "words": "A house small enough to eat. Try knocking on its little red door.", "spots": [[17, 66, 13, 27, "Gingerbread door", "Bakery1_6"]], "links": [["Back to square", "MAP6"]], "sound": "door", "items": [], "title": "Starling Bakery"}, "Bakery1_6": {"id": "Bakery1_6", "bg": "BG_Bakery", "speaker": "Baker", "words": "A silver coin! Pop it into the brass till to pay for the last bun.", "spots": [[73, 44, 26, 47, "Brass till", "Bakery2_6"]], "links": [["Back to square", "MAP6"]], "sound": "door", "items": ["@giveitem Coin"], "title": "Starling Bakery"}, "Bakery2_6": {"id": "Bakery2_6", "bg": "BG_Bakery", "speaker": "Pip", "words": "Did you hear the till chime? Find the three gingerbread stars on the top shelf.", "spots": [[74, 4, 25, 21, "Three star biscuits", "Bakery3_6"]], "links": [["Back to square", "MAP6"]], "sound": "metal", "items": [], "title": "Starling Bakery"}, "Bakery3_6": {"id": "Bakery3_6", "bg": "BG_BakeryReady", "speaker": "Nell", "words": "A golden star! The baker saved the last bun for someone still working tonight. I wonder who.", "spots": [], "links": [["Keep the note", "MAP7"]], "sound": "crunch", "items": ["@giveitem Star"], "title": "Gold · high note"}, "MAP7": {"id": "MAP7", "bg": "BG_Village", "speaker": "Pip", "words": "All three notes! Tap the clocktower. The bells need a conductor.", "spots": [[75, 13, 18, 62, "Clocktower", "BELL"]], "links": [], "sound": "twinkle", "items": [], "title": "Bellwick Square"}, "BELL": {"id": "BELL", "bg": "BG_Tower", "speaker": "Pip", "words": "The drum beats first. Then the lantern glows. Last, the star shines. Ring the bells in that order.", "spots": [[12, 9, 28, 83, "Red", "BEAT"], [43, 8, 21, 84, "Green", "RETRY"], [69, 10, 18, 80, "Gold", "RETRY"]], "links": [["Back to square", "MAP7"]], "sound": "stairs", "items": [], "title": "The clocktower"}, "BEAT": {"id": "BEAT", "bg": "BG_Tower", "speaker": "Pip", "words": "Red is ringing! Which bell belongs to the lantern?", "spots": [[12, 9, 28, 83, "Red", "BEAT"], [43, 8, 21, 84, "Green", "GLOW"], [69, 10, 18, 80, "Gold", "RETRY"]], "links": [["Back to square", "MAP7"]], "sound": "bell1", "items": [], "title": "The clocktower"}, "GLOW": {"id": "GLOW", "bg": "BG_Tower", "speaker": "Pip", "words": "Red, green… finish on the highest note.", "spots": [[12, 9, 28, 83, "Red", "BEAT"], [43, 8, 21, 84, "Green", "RETRY"], [69, 10, 18, 80, "Gold", "CHIME"]], "links": [["Back to square", "MAP7"]], "sound": "bell2", "items": [], "title": "The clocktower"}, "RETRY": {"id": "RETRY", "bg": "BG_Tower", "speaker": "Pip", "words": "A sleepy pigeon answers. Let's start again. Red drum, green lantern, golden star.", "spots": [[12, 9, 28, 83, "Red", "BEAT"], [43, 8, 21, 84, "Green", "RETRY"], [69, 10, 18, 80, "Gold", "RETRY"]], "links": [["Back to square", "MAP7"]], "sound": "highbird", "items": [], "title": "The clocktower"}, "CHIME": {"id": "CHIME", "bg": "BG_Bells", "speaker": "Nell", "words": "There's a second note in the envelope. I wrote it last year! \"Dear Nell, you delivered every invitation but your own. This year, stay.\"", "spots": [], "links": [["Open my invitation", "WISH"]], "sound": "bell3", "items": [], "title": "The thirteenth chime"}, "WISH": {"id": "WISH", "bg": "BG_Bells", "speaker": "Pip", "words": "You've got a whole minute, Nell. Who would you like to spend it with?", "spots": [[71, 3, 14, 24, "Whisper to the moon", "MOON"]], "links": [["Join the choir", "CHOIR"], ["Share the bun", "TABLE"], ["Listen to the snow", "SNOW"]], "sound": "paper", "items": [], "title": "One spare minute"}, "MOON": {"id": "MOON", "bg": "BG_Village", "speaker": "Nell", "words": "A year ago I wrote myself a letter. What if we sent a minute to someone else who spends the night working?", "spots": [], "links": [["Send a minute", "SECRET"], ["Choose again", "WISH"]], "sound": "twinkle", "items": [], "title": "Moon post"}, "CHOIR": {"id": "CHOIR", "bg": "BG_Choir", "speaker": "Nell", "words": "\"I can't sing a whole song in a minute,\" says Pip. \"Just sing the first note.\" One window answers. Then another. By midnight the whole village has finished his song.", "spots": [], "links": [["Another wish", "WISH"], ["New game", "START"]], "sound": "final312", "items": [], "title": "The first note"}, "TABLE": {"id": "TABLE", "bg": "BG_MarketGlow", "speaker": "Nell", "words": "\"Nell, who did you think the bun was for?\" For once I sit down before the bells finish. Pip gets the biggest crumb. Tomorrow we'll deliver the invitations together.", "spots": [], "links": [["Another wish", "WISH"], ["New game", "START"]], "sound": "final312", "items": [], "title": "A place at the table"}, "SNOW": {"id": "SNOW", "bg": "BG_BellsSnow", "speaker": "Nell", "words": "We sit without speaking. At midnight I finally hear it. Snow landing on a clockwork wing. \"Shall we keep this minute?\" asks Pip. \"Every year.\"", "spots": [], "links": [["Another wish", "WISH"], ["New game", "START"]], "sound": "final312", "items": [], "title": "A minute of quiet"}, "SECRET": {"id": "SECRET", "bg": "BG_Midnight", "speaker": "Nell", "words": "A lantern rises from the night train. Another answers from the hospital. By dawn every late shift in Bellwick has had a minute to call home. And a letter is on its way back to me.", "spots": [], "links": [["Another wish", "WISH"], ["New game", "START"]], "sound": "final312", "items": [], "title": "The midnight post"}}, "art": {"BG_Village": "https://storydev.rbgames.dev/assets/bellwick/BG_Village.jpg", "BG_Pip": "https://storydev.rbgames.dev/assets/bellwick/BG_Pip.jpg", "BG_Bakery": "https://storydev.rbgames.dev/assets/bellwick/BG_Bakery.jpg", "BG_BakeryReady": "https://storydev.rbgames.dev/assets/bellwick/BG_BakeryReady.jpg", "BG_Toys": "https://storydev.rbgames.dev/assets/bellwick/BG_Toys.jpg", "BG_ToysRun": "https://storydev.rbgames.dev/assets/bellwick/BG_ToysRun.jpg", "BG_Market": "https://storydev.rbgames.dev/assets/bellwick/BG_Market.jpg", "BG_MarketGlow": "https://storydev.rbgames.dev/assets/bellwick/BG_MarketGlow.jpg", "BG_Tower": "https://storydev.rbgames.dev/assets/bellwick/BG_Tower.jpg", "BG_Bells": "https://storydev.rbgames.dev/assets/bellwick/BG_Bells.jpg", "BG_Choir": "https://storydev.rbgames.dev/assets/bellwick/BG_Choir.jpg", "BG_BellsSnow": "https://storydev.rbgames.dev/assets/bellwick/BG_BellsSnow.jpg", "BG_Midnight": "https://storydev.rbgames.dev/assets/bellwick/BG_Midnight.png"}, "fx": {"knock": "https://storydev.rbgames.dev/assets/bellwick/knock.wav", "paper": "https://storydev.rbgames.dev/assets/bellwick/paper.wav", "peep1": "https://storydev.rbgames.dev/assets/bellwick/peep1.wav", "door": "https://storydev.rbgames.dev/assets/bellwick/door.wav", "metal": "https://storydev.rbgames.dev/assets/bellwick/metal.wav", "crunch": "https://storydev.rbgames.dev/assets/bellwick/crunch.wav", "spring": "https://storydev.rbgames.dev/assets/bellwick/spring.wav", "wings": "https://storydev.rbgames.dev/assets/bellwick/wings.wav", "drum": "https://storydev.rbgames.dev/assets/bellwick/drum.wav", "ice": "https://storydev.rbgames.dev/assets/bellwick/ice.wav", "light": "https://storydev.rbgames.dev/assets/bellwick/light.wav", "lights": "https://storydev.rbgames.dev/assets/bellwick/lights.wav", "twinkle": "https://storydev.rbgames.dev/assets/bellwick/twinkle.wav", "stairs": "https://storydev.rbgames.dev/assets/bellwick/stairs.wav", "bell1": "https://storydev.rbgames.dev/assets/bellwick/bell1.wav", "bell2": "https://storydev.rbgames.dev/assets/bellwick/bell2.wav", "highbird": "https://storydev.rbgames.dev/assets/bellwick/highbird.wav", "bell3": "https://storydev.rbgames.dev/assets/bellwick/bell3.wav", "final312": "https://storydev.rbgames.dev/assets/bellwick/final312.wav", "hint": "https://storydev.rbgames.dev/assets/bellwick/hint.wav", "tap": "https://storydev.rbgames.dev/assets/bellwick/tap.wav"}, "music": "https://storydev.rbgames.dev/assets/bellwick/waltz.mp3"};
+const $=id=>document.getElementById(id),R=DB.rooms,ends=['CHOIR','TABLE','SNOW','SECRET'],key='rb.chime.2',V={"\"I can't sing a whole song in a minute,\" says Pip. \"Just sing the first note.\" One window answers. Then another. By midnight the whole village has finished his song.": ["https://storydev.rbgames.dev/assets/bellwick/7b22572b974653b0.mp3"], "\"Nell, who did you think the bun was for?\" For once I sit down before the bells finish. Pip gets the biggest crumb. Tomorrow we'll deliver the invitations together.": ["https://storydev.rbgames.dev/assets/bellwick/527eaf5994412902.mp3"], "A golden star! The baker saved the last bun for someone still working tonight. I wonder who.": ["https://storydev.rbgames.dev/assets/bellwick/f423d980e4e9c965.mp3"], "A green light! The boat carries invitations. Every name in Bellwick is here. Except mine.": ["https://storydev.rbgames.dev/assets/bellwick/24d5f43b0dc4e229.mp3"], "A house small enough to eat. Try knocking on its little red door.": ["https://storydev.rbgames.dev/assets/bellwick/c7e53177934568d2.mp3"], "A lantern rises from the night train. Another answers from the hospital. By dawn every late shift in Bellwick has had a minute to call home. And a letter is on its way back to me.": ["https://storydev.rbgames.dev/assets/bellwick/5a67c9dc8206188e.mp3"], "A letter for you, Nell! \"Find three missing notes before midnight. Then claim a minute of your very own.\"": ["https://storydev.rbgames.dev/assets/bellwick/97e39c17b905f0a3.mp3"], "A scarlet drum! The toys were practising a song for someone who always misses the party.": ["https://storydev.rbgames.dev/assets/bellwick/5f9347e9ccaab560.mp3"], "A silver coin! Pop it into the brass till to pay for the last bun.": ["https://storydev.rbgames.dev/assets/bellwick/a5d3dfd6504441a3.mp3"], "A sleepy pigeon answers. Let's start again. Red drum, green lantern, golden star.": ["https://storydev.rbgames.dev/assets/bellwick/3309e08801bd4809.mp3"], "A tiny sail. Who could carry it? Look for a horse that runs without going anywhere.": ["https://storydev.rbgames.dev/assets/bellwick/df39392d2e437c98.mp3"], "A year ago I wrote myself a letter. What if we sent a minute to someone else who spends the night working?": ["https://storydev.rbgames.dev/assets/bellwick/515e9029d6f73d9e.mp3"], "All three notes! Tap the clocktower. The bells need a conductor.": ["https://storydev.rbgames.dev/assets/bellwick/d41779b30c734024.mp3"], "An oar in the watering can! Put it back in the little red boat.": ["https://storydev.rbgames.dev/assets/bellwick/7c9528198adf1a68.mp3"], "Choose a glowing sign. Each place holds a missing note. Look for a silver star in each shop, too.": ["https://storydev.rbgames.dev/assets/bellwick/a34624af0efa36c4.mp3"], "Did you hear the till chime? Find the three gingerbread stars on the top shelf.": ["https://storydev.rbgames.dev/assets/bellwick/d355252e08f402c6.mp3"], "I can hear a tune beneath that stone arch. Tap the bridge to hear the lanterns sing.": ["https://storydev.rbgames.dev/assets/bellwick/5ae0fef26f7dad50.mp3"], "Red is ringing! Which bell belongs to the lantern?": ["https://storydev.rbgames.dev/assets/bellwick/9aec286acb475a52.mp3"], "Red, green… finish on the highest note.": ["https://storydev.rbgames.dev/assets/bellwick/979e146b407e1d4f.mp3"], "The boat's missing an oar. Here's a riddle in its place. \"I give the flowers a drink. What am I?\"": ["https://storydev.rbgames.dev/assets/bellwick/2532f89d1187fe8b.mp3"], "The drum beats first. Then the lantern glows. Last, the star shines. Ring the bells in that order.": ["https://storydev.rbgames.dev/assets/bellwick/c5c1c921250bb76c.mp3"], "The horse rocks to a beat. Tap the round red drum below it.": ["https://storydev.rbgames.dev/assets/bellwick/089ed93e5162d2d0.mp3"], "The toys are lining up for a parade. Find the ship with white sails.": ["https://storydev.rbgames.dev/assets/bellwick/a4bf749893f1b36a.mp3"], "There's a second note in the envelope. I wrote it last year! \"Dear Nell, you delivered every invitation but your own. This year, stay.\"": ["https://storydev.rbgames.dev/assets/bellwick/1fcd7633ed2332b4.mp3"], "Thirteen chimes? That can't be right! It's only five to midnight. Pip, why is the red postbox ticking?": ["https://storydev.rbgames.dev/assets/bellwick/6c53d426aebc0716.mp3"], "We sit without speaking. At midnight I finally hear it. Snow landing on a clockwork wing. \"Shall we keep this minute?\" asks Pip. \"Every year.\"": ["https://storydev.rbgames.dev/assets/bellwick/a65c3c353391e63e.mp3"], "You've got a whole minute, Nell. Who would you like to spend it with?": ["https://storydev.rbgames.dev/assets/bellwick/ed6339a6acbbf4d7.mp3"]};
+let config={music:true,narr:0,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,ends:[]},state=null,lastSave=0;
+try{Object.assign(config,JSON.parse(localStorage.getItem(key))||{})}catch{}
+if(config.narr!==1)config.narr=0;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({...config,state:state||config.state}))}catch{}};
+for(const root of [$('cover'),$('panel')])for(let i=0;i<4;i++)root.insertAdjacentHTML('beforeend',`<svg class="corner" style="${i&1?'right':'left'}:1px;${i&2?'bottom':'top'}:1px;transform:scale(${i&1?-1:1},${i&2?-1:1})" viewBox="0 0 90 90" aria-hidden="true"><g fill="none" stroke="#ffd889" stroke-width="2"><path d="M5 89Q4 32 19 19Q32 4 89 5M14 66Q35 45 14 29Q28 4 49 17T75 9M9 75Q2 54 28 43Q41 38 32 30Q17 25 26 15"/></g><path fill="#fff1b1" d="M17 3Q18 17 31 18Q18 19 17 33Q16 19 3 18Q16 17 17 3M41 25l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></svg>`);
+$('vista').style.backgroundImage='url('+DB.art.BG_Midnight+')';
+let music=new Audio(DB.music),voice=new Audio(),playing=false,fx=new Set(),spoken=0,ctx;
+music.loop=true;
+function play(a){let task=a.play();if(task)task.catch(()=>{})}
+function activate(){if(!ctx)try{ctx=new AudioContext()}catch{}if(ctx?.state==='suspended')ctx.resume();if(config.music&&!document.hidden&&music.paused)play(music);levels()}
+function levels(){music.volume=voice.paused?.37:.095}
+function sound(id){if(!config.music||!id||document.hidden)return;let a=new Audio(DB.fx[id]);a.volume=voice.paused?.58:.19;fx.add(a);a.onended=()=>fx.delete(a);play(a)}
+function stopVoice(){++spoken;voice.pause();levels()}
+voice.onended=levels;voice.onplay=levels;
+function read(text){stopVoice();let rec=V[text]?.[config.narr-1];if(!rec||document.hidden)return;voice.src=rec;play(voice)}
+function labels(){
+ $('sound').textContent=config.music?'♫ Music on':'♫ Music off';
+ $('voice').textContent='Voice: '+['Off','Alba'][config.narr];
+ $('calm').textContent=config.calm?'Gentle motion':'Full motion';
+ $('resume').hidden=!config.state;
+}
+function start(cont){window.dispatchEvent(new CustomEvent('rb-story-start'));
+ state=cont?JSON.parse(JSON.stringify(config.state)):{id:'START',left:300,stars:[],bag:[],collected:0};
+ $('cover').hidden=true;$('play').hidden=false;activate();show(state.id,true);
+}
+$('begin').onclick=()=>start(false);$('resume').onclick=()=>start(true);
+$('sound').onclick=()=>{config.music=!config.music;if(!config.music){music.pause();fx.forEach(a=>a.pause());fx.clear()}else activate();labels();save()};
+$('voice').onclick=()=>{config.narr=(config.narr+1)%2;read(R[state?.id||'START'].words);labels();save()};
+$('listen').onclick=()=>{if(!config.narr)config.narr=1;labels();save();$('modal').close();read(R[state?.id||'START'].words)};
+$('calm').onclick=()=>{config.calm=!config.calm;document.body.classList.toggle('still',config.calm);labels();save()};
+$('close').onclick=()=>$('modal').close();
+$('menu').onclick=()=>{stopVoice();$('badges').textContent='Endings '+config.ends.length+'/4 · '+ends.map(k=>config.ends.includes(k)?R[k].title:'?').join('  ·  ');$('modal').showModal()};
+$('home').onclick=()=>{if(state)config.state=JSON.parse(JSON.stringify(state));state=null;ending=null;clearTimeout(tipTimer);$('tip').hidden=true;stopVoice();$('modal').close();$('cover').hidden=false;$('play').hidden=true;$('hint').hidden=true;labels();save()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice();music.pause();fx.forEach(a=>a.pause());save()}else if(state)activate()});
+window.addEventListener('pagehide',save);
+const particles=[],colours=['#ffdb78','#98efff','#ff8675','#fffbd2','#bb9cff'];
+function shower(x,y,n=35,large=false){
+ const colour=colours[Math.random()*5|0];
+ for(let i=0;i<(config.calm?5:n);i++){
+ let a=Math.random()*Math.PI*2,v=(Math.random()*.6+.4)*(large?.23:.09)*(config.calm?.25:1);
+ particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*1.6,t:0,life:large?1.6:.8,c:i%4?colour:'#fff6ac'})}
+ if(particles.length>900)particles.splice(0,200)
+}
+function boom(){
+ if(!ctx||ctx.state!=='running'||!config.music||config.calm||!voice.paused)return;
+ let b=ctx.createBuffer(1,ctx.sampleRate*.65,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=b;f.frequency.value=370;g.gain.setValueAtTime(.32,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);s.connect(f).connect(g).connect(ctx.destination);s.start()
+}
+let ending=null,fireTime=0,tipTimer,wrong=0;
+function tip(msg,low=false){$('tip').classList.toggle('low',low);clearTimeout(tipTimer);$('tip').hidden=false;$('tip').textContent=msg;tipTimer=setTimeout(()=>$('tip').hidden=true,3000)}
+const hidden={Bakery:[42,12],Toys:[30,31],Market:[91,14]};
+const shop=()=>Object.keys(hidden).find(k=>state.id.startsWith(k));
+function stats(){
+ let n=state.collected;
+ document.querySelectorAll('.token').forEach((el,i)=>el.classList.toggle('on',!!(n&[2,4,1][i])));
+ $('score').textContent=[1,2,4].filter(i=>n&i).length+'/3 notes · '+state.stars.length+'✧';
+}
+function move(id){
+ if(ending)return;
+ activate();if(id==='START')return start(false);
+ if(ends.includes(id))return finale(id);
+ show(id)
+}
+function action(txt,fn){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;$('actions').append(b)}
+function show(id,restoring=false){
+ const r=R[id],end=ends.includes(id);state.id=id;wrong=0;ending=null;
+ if((id==='WISH'||id==='MOON')&&state.left<=0)state.left=10;
+ if(end){if(!restoring)window.dispatchEvent(new CustomEvent('rb-story-end',{detail:{ending:id,fresh:!config.ends.includes(id)}}));state.left=0;if(!config.ends.includes(id))config.ends.push(id)}
+ if(id.startsWith('MAP'))state.collected=Number(id.slice(3));
+ if(shop()&&id.includes('3_'))state.collected|=1<<Object.keys(hidden).indexOf(shop());
+ for(let item of r.items){let [op,name]=item.split(' ');if(op==='@giveitem'&&!state.bag.includes(name))state.bag.push(name)}
+ config.state=state;save();stats();labels();
+ $('hint').textContent=id==='WISH'?'✧ Secret':'✧ Hint';const pic=$('scene');if(pic.dataset.bg!==r.bg){
+ pic.dataset.bg=r.bg;pic.src=DB.art[r.bg];pic.alt=r.title;pic.classList.remove('arrive');void pic.offsetWidth;if(!config.calm)pic.classList.add('arrive')}
+ $('place').textContent=r.title;$('speaker').textContent=end?'Happy New Year!  ·  '+config.ends.length+' of 4':r.speaker;
+ $('speech').textContent=r.words;$('count').replaceChildren();$('tip').hidden=true;
+ $('actions').replaceChildren();$('spots').replaceChildren();$('hint').hidden=!r.spots.length;
+ for(let [x,y,w,h,label,k] of r.spots){
+ const b=document.createElement('button');b.className='hot';b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';b.setAttribute('aria-label',label);
+ if(id.startsWith('MAP')){
+ const xy={Bakery:[21,56],Toyshop:[45,75],Market:[62,46],Clocktower:[83,39]}[label];
+ b.classList.add('map');b.style.left=xy[0]+'%';b.style.top=xy[1]+'%';let tag=document.createElement('span');tag.className='pin';tag.textContent=label;b.append(tag)}
+ b.onclick=e=>{e.stopPropagation();shower((x+w/2)/100,(y+h/2)/100);move(k)};$('spots').append(b)
+ }
+ const loc=shop();
+ if(loc&&!state.stars.includes(loc)){
+ let star=document.createElement('button');star.id='secret';star.setAttribute('aria-label','Collect silver star');star.textContent='✦';star.style.left=hidden[loc][0]+'%';star.style.top=hidden[loc][1]+'%';
+ star.onclick=e=>{e.stopPropagation();state.stars.push(loc);star.remove();sound('twinkle');stats();save();tip(state.stars.length===3?'Three stars! Whisper to the moon when you make your wish.':'Silver star '+state.stars.length+' of 3 · Find all three for a secret hint.');shower(hidden[loc][0]/100,hidden[loc][1]/100)};
+ $('spots').append(star)
+ }
+ for(const [text,k] of r.links)action(text,()=>move(k));
+ if(id==='WISH'&&state.stars.length===3)action('✦ Moon post',()=>move('MOON'));
+ if(end){
+ let gift=document.createElement('a');gift.className='btn';gift.target='_blank';gift.rel='noopener';gift.href='https://storydev.rbgames.dev/bellwick-wallpaper/';gift.textContent='Your wallpaper';$('actions').append(gift);fireTime=0;
+ }
+ const badge=document.createElement('span');badge.id='pocket';
+ const carried={Bakery:'Silver coin',Toys:'Tiny sail',Market:'Wooden oar'};
+ if(shop()&&id.includes('1_')){badge.textContent='✦ '+carried[shop()];$('speaker').append(badge)}
+ if(!restoring && (id==='BEAT'||id==='GLOW'||(shop()&&!id.includes('0_')))){
+ pic.classList.remove('pulse');void pic.offsetWidth;pic.classList.add('pulse');
+ if(shop()&&id.includes('3_'))shower(.5,.4,100,true)
+ }
+ if(!restoring||id==='START')sound(r.sound);read(r.words);clock();
+}
+function hint(){
+ if(!state||ending)return;
+ let i=state.id==='GLOW'?2:state.id==='BEAT'?1:0;
+ const spot=$('spots').querySelectorAll('.hot')[i];if(spot){sound('hint');spot.classList.add('hint');tip(spot.getAttribute('aria-label'),parseFloat(spot.style.top)<25);setTimeout(()=>spot.classList.remove('hint'),3000)}
+}
+$('hint').onclick=hint;
+$('board').onclick=e=>{
+ if(!state)return;const b=$('board').getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ if(ends.includes(state.id)||ending){shower(x,y,105,true);boom();return}
+ shower(x,y);sound('tap');
+ if(!R[state.id].spots.length){tip('Choose a reply below the picture.');return}
+ if(++wrong%3===0){hint();return}
+ let t=['Pip tilts his head. A little further…','Only a dusting of starlight here.','That made the clock tick twice!','A tiny squeak. Pip says to try again.','Nothing here but frost.'];
+ if(shop()==='Bakery'&&y<.55&&x>.4&&x<.7){sound('metal');tip('The oven crackles. Smells like cinnamon!')}
+ else if(shop()==='Toys'&&x<.25){sound('spring');tip('The nutcracker salutes you.')}
+ else if(shop()==='Market'&&x>.85&&y<.56){sound('highbird');tip('A snowman whistles back!')}
+ else tip(t[(wrong+Math.floor(x*5))%5])
+};
+function finale(id){
+ stopVoice();ending=id;strikes=elapsed=0;state.left=10;$('actions').replaceChildren();$('spots').replaceChildren();$('hint').hidden=true;$('tip').hidden=true;
+ $('speaker').textContent='Bellwick Square';$('speech').textContent='Count down with Pip. Tap the sky to send up a spark!';
+ $('scene').src=DB.art.BG_Midnight;$('scene').dataset.bg='BG_Midnight';$('scene').alt='Fireworks over the river at midnight';
+ action('Skip countdown',()=>show(id));fireTime=0;lastNumber=0;clock()
+}
+let lastNumber=0,strikes=0,elapsed=0;
+function midnight(dt){
+ elapsed+=dt;
+ if(strikes<12 && elapsed>=strikes*.76){
+   strikes++;sound('bell1');
+   $('count').innerHTML='<span>Midnight · '+strikes+' / 12</span>';
+   $('speech').textContent='It’s twelve o’clock! Count the twelve strokes of midnight with Pip.';
+ }else if(strikes===12 && elapsed>=10.3){
+   strikes++;sound('twinkle');shower(.5,.4,140,true);
+   $('count').innerHTML='<span>✦ The extra chime ✦</span>';
+   $('speech').textContent='One more note, just for Nell. That’s Bellwick magic!';
+ }else if(elapsed>=12.8)show(ending);
+}
+function face(c,w,h,t){
+ c.save();c.scale(w/834,h/469);c.translate(697,182);
+ let g=c.createRadialGradient(0,0,2,0,0,31);g.addColorStop(0,'#fff7b2');g.addColorStop(1,'#ffb835');c.fillStyle=g;
+ c.beginPath();c.arc(0,0,30,0,Math.PI*2);c.fill();
+ c.strokeStyle='#5e230d';c.lineWidth=2;
+ for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(0,-29);c.lineTo(0,-24);c.stroke()}
+ for(const [a,len,b] of [[-t/10,23,2.4],[-t/120,15,4]]){
+  c.save();c.rotate(a*Math.PI/180);c.beginPath();c.lineWidth=b;c.lineCap='round';c.moveTo(0,1);c.lineTo(0,-len);c.stroke();c.restore()
+ }c.restore()
+}
+function clock(){
+ if(!state)return;
+ let t=Math.ceil(state.left);
+ $('digits').textContent=[Math.floor(t/60),t%60].map(k=>String(k).padStart(2,'0')).join(':');
+ $('clockTitle').textContent=t===0?'Midnight':t===10&&!ending?'Time held':'Time left';
+ $('dial').setAttribute('aria-label',t?'11:'+String(Math.floor((3600-t)/60)).padStart(2,'0')+' pm':'12:00 midnight');
+ $('hand').style.transform='rotate('+(-6*t)+'deg)';$('hands').style.setProperty('--minute',(-t/10)+'deg');$('hands').style.setProperty('--hour',(-t/120)+'deg');
+ if(ending&&lastNumber!==t&&t>0){lastNumber=t;$('count').textContent=t;sound('tap')}
+}
+let last=0,prev=0;
+function frame(now){
+ requestAnimationFrame(frame);if(now-prev<32)return;prev=now;
+ const dt=Math.min(.12,(now-last)/1000);last=now;if(document.hidden||$('modal').open||document.getElementById('rb-story-privacy')?.open)return;
+ if(state){
+ if(ending){state.left=Math.max(0,state.left-dt);clock();if(!state.left)midnight(dt)}
+ else if(state.left>10){
+ state.left=Math.max(10,state.left-dt);clock();
+ if(state.left===10)tip('Pip has stopped the clock. Take all the time you need.');
+ if(now-lastSave>3000){save();lastSave=now}
+ }}
+ let canvas=state?$('spark'):$('sky'),z=Math.min(2,devicePixelRatio||1),width=canvas.clientWidth,height=canvas.clientHeight;if(!width)return;
+ if(canvas.width!==Math.round(width*z)||canvas.height!==Math.round(height*z)){canvas.width=Math.round(width*z);canvas.height=Math.round(height*z)}
+ let c=canvas.getContext('2d');c.setTransform(z,0,0,z,0,0);c.clearRect(0,0,width,height);
+ if(state&&$('scene').dataset.bg==='BG_Village')face(c,width,height,Math.ceil(state.left));
+ let outdoor=!state||!shop()||ending;
+ if(outdoor&&!config.calm){c.fillStyle='#fff9';for(let i=0;i<54;i++){const x=((i*.618+Math.sin(now*.0005+i)*.017)%1)*width,y=((i*.437+now*.000018*(i%4+1))%1)*height;c.beginPath();c.arc(x,y,.5+i%3*.45,0,7);c.fill()}}
+ if((!state||ending||ends.includes(state.id))&&now>fireTime&&!config.calm){
+ fireTime=now+(state?1200:2000);shower(.1+Math.random()*.8,.08+Math.random()*.31,100,true);if(state&&!ending&&state.id!=='SNOW')boom()}
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.t+=dt;if(p.t>p.life){particles.splice(i,1);continue}c.strokeStyle=p.c;c.globalAlpha=1-p.t/p.life;c.lineWidth=1.8;c.beginPath();c.moveTo(p.x*width,p.y*height);p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy=p.vy*.96+dt*.19;c.lineTo(p.x*width+1,p.y*height+1);c.stroke()}c.globalAlpha=1
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();$('menu').click()}});
+document.body.classList.toggle('still',config.calm);labels();requestAnimationFrame(frame);
+</script></html>

@@ -1,0 +1,22 @@
+# RB Games
+
+> Independent game studio founded by Rikki Robertson-Brown. RB Games makes playable games and software and offers custom development and automation services.
+
+## Services
+
+- [AI Integration Services for Business](https://rbgames.dev/services/ai-integration/): Work with Rikki Robertson-Brown to add AI to a business workflow. Explore a working StoryDev example and discuss a custom integration with RB Games.
+- [IT Automation & Business Workflow Development](https://rbgames.dev/services/it-automation/): Discuss IT automation and AI-assisted workflows with RB Games. See how the Release Desk pilot reuses store listings and artwork for app releases.
+- [Google Workspace Consultant for Onboarding & Offboarding](https://rbgames.dev/services/google-workspace/): Scope Google Workspace automation for employee onboarding, role changes and offboarding. Discuss approvals, account access and handovers with RB Games.
+- [Freelance Game Developer for Playable Prototypes](https://rbgames.dev/services/game-development/): Hire a freelance game developer to prototype a game mechanic, branching story or arcade challenge. Play RB Games projects before discussing your brief.
+
+## Software
+
+- [StoryDev Visual Novel Maker & Interactive Story Creator](https://rbgames.dev/software/storydev/): Build a branching visual novel in StoryDev. Connect scenes on a storyboard, preview choices and export a playable HTML story. Explore the demo and desktop editions.
+- [StoryDev for Interactive Employee Training](https://rbgames.dev/software/storydev/interactive-training/): Use StoryDev as an e-learning authoring tool for branching workplace scenarios. Score decisions, map assessment criteria and export learner reports.
+- [Release Desk App Release Management for Small Studios](https://rbgames.dev/software/release-desk/): Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.
+
+## Studio and games
+
+- [Studio and arcade](https://rbgames.dev/): Play the games and browse the project catalogue.
+- [About the developer](https://rbgames.dev/about.html): Rikki Robertson-Brown’s background and work.
+- [Player guides](https://rbgames.dev/guides/): Controls and guides for PERIGEE PANIC.

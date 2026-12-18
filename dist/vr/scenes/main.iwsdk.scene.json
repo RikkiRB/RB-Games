@@ -1,0 +1,719 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.DomeGradient": {
+      "sky": [
+        0.003,
+        0.008,
+        0.021,
+        1
+      ],
+      "equator": [
+        0.003,
+        0.008,
+        0.018,
+        1
+      ],
+      "ground": [
+        0.002,
+        0.005,
+        0.012,
+        1
+      ],
+      "intensity": 1
+    },
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [
+        0.32,
+        0.46,
+        0.65,
+        1
+      ],
+      "equator": [
+        0.18,
+        0.26,
+        0.4,
+        1
+      ],
+      "ground": [
+        0.07,
+        0.09,
+        0.18,
+        1
+      ],
+      "intensity": 0.45
+    }
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "arcade-root",
+      "name": "arcade-root",
+      "content": {
+        "type": "group"
+      },
+      "transform": {
+        "position": [
+          0,
+          0.75,
+          -1.05
+        ]
+      },
+      "components": {
+        "ArcadePresentation": {
+          "height": 0.75
+        }
+      },
+      "children": [
+        {
+          "id": "arcade-base",
+          "content": {
+            "type": "asset",
+            "asset": "arcade-base"
+          }
+        },
+        {
+          "id": "arena",
+          "name": "arena",
+          "content": {
+            "type": "group"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.2,
+              0
+            ],
+            "rotationDeg": [
+              -75,
+              0,
+              0
+            ],
+            "scale": [
+              0.36,
+              0.36,
+              0.36
+            ]
+          },
+          "children": [
+            {
+              "id": "earth",
+              "name": "earth",
+              "content": {
+                "type": "asset",
+                "asset": "earth"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0.0,
+                  0.0
+                ],
+                "rotationDeg": [
+                  60,
+                  -12,
+                  -9
+                ]
+              }
+            },
+            {
+              "id": "ship",
+              "name": "ship",
+              "content": {
+                "type": "asset",
+                "asset": "ship"
+              },
+              "transform": {
+                "position": [
+                  -0.58,
+                  0.0,
+                  0.0
+                ],
+                "rotationDeg": [
+                  0,
+                  0,
+                  90
+                ]
+              }
+            },
+            {
+              "id": "orbit",
+              "name": "orbit",
+              "content": {
+                "type": "asset",
+                "asset": "orbit-ring"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0.0,
+                  -0.02
+                ]
+              }
+            },
+            {
+              "id": "perimeter",
+              "name": "perimeter",
+              "content": {
+                "type": "asset",
+                "asset": "arena-boundary"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0.0,
+                  -0.05
+                ]
+              }
+            },
+            {
+              "id": "defence-rail",
+              "name": "defence-rail",
+              "content": {
+                "type": "asset",
+                "asset": "defence-rail"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            {
+              "id": "rail-turret",
+              "name": "rail-turret",
+              "content": {
+                "type": "asset",
+                "asset": "rail-turret"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  -0.72,
+                  0.015
+                ]
+              }
+            },
+            {
+              "id": "reflector-shield",
+              "name": "reflector-shield",
+              "content": {
+                "type": "asset",
+                "asset": "reflector-shield"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0.6,
+                  0.02
+                ]
+              }
+            },
+            {
+              "id": "rebound-guide",
+              "name": "rebound-guide",
+              "content": {
+                "type": "asset",
+                "asset": "rebound-guide"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0.65,
+                  0.02
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "control-panel",
+          "name": "control-panel",
+          "content": {
+            "type": "asset",
+            "asset": "control-panel"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.78,
+              -0.53
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        },
+        {
+          "id": "cabinet-campaign",
+          "name": "cabinet-campaign",
+          "content": {
+            "type": "group"
+          },
+          "transform": {
+            "position": [
+              -0.215,
+              0.6,
+              -0.51
+            ]
+          },
+          "children": [
+            {
+              "id": "cabinet-campaign-shell",
+              "content": {
+                "type": "asset",
+                "asset": "cabinet-campaign"
+              }
+            },
+            {
+              "id": "arcade-campaign-panel",
+              "name": "arcade-campaign-panel",
+              "content": {
+                "type": "asset",
+                "asset": "arcade-campaign-ui"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0.019
+                ]
+              },
+              "components": {
+                "RayInteractable": {}
+              }
+            }
+          ]
+        },
+        {
+          "id": "cabinet-orbit",
+          "name": "cabinet-orbit",
+          "content": {
+            "type": "group"
+          },
+          "transform": {
+            "position": [
+              0.215,
+              0.6,
+              -0.51
+            ]
+          },
+          "children": [
+            {
+              "id": "cabinet-orbit-shell",
+              "content": {
+                "type": "asset",
+                "asset": "cabinet-orbit"
+              }
+            },
+            {
+              "id": "arcade-orbit-panel",
+              "name": "arcade-orbit-panel",
+              "content": {
+                "type": "asset",
+                "asset": "arcade-orbit-ui"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0.019
+                ]
+              },
+              "components": {
+                "RayInteractable": {}
+              }
+            }
+          ]
+        },
+        {
+          "id": "cabinet-levels",
+          "name": "cabinet-levels",
+          "content": {
+            "type": "group"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.46,
+              -0.51
+            ]
+          },
+          "children": [
+            {
+              "id": "cabinet-levels-shell",
+              "content": {
+                "type": "asset",
+                "asset": "cabinet-levels"
+              }
+            },
+            {
+              "id": "arcade-levels-panel",
+              "name": "arcade-levels-panel",
+              "content": {
+                "type": "asset",
+                "asset": "arcade-levels-ui"
+              },
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0.019
+                ]
+              },
+              "components": {
+                "RayInteractable": {}
+              }
+            }
+          ]
+        },
+        {
+          "id": "arcade-title-panel",
+          "name": "arcade-title-panel",
+          "content": {
+            "type": "asset",
+            "asset": "arcade-title-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.748,
+              -0.51
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        },
+        {
+          "id": "arcade-actions-panel",
+          "name": "arcade-actions-panel",
+          "content": {
+            "type": "asset",
+            "asset": "arcade-actions-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.135,
+              -0.49
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        },
+        {
+          "id": "arcade-placement-panel",
+          "name": "arcade-placement-panel",
+          "content": {
+            "type": "asset",
+            "asset": "arcade-placement-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.56,
+              -0.11
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        },
+        {
+          "id": "gold-vault",
+          "name": "gold-vault",
+          "content": {
+            "type": "asset",
+            "asset": "gold-vault"
+          },
+          "transform": {
+            "position": [
+              0.47,
+              0.025,
+              0.34
+            ]
+          }
+        },
+        {
+          "id": "creator-panel",
+          "name": "creator-panel",
+          "content": {
+            "type": "asset",
+            "asset": "creator-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.5,
+              -0.53
+            ],
+            "scale": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          },
+          "components": {
+            "RayInteractable": {},
+            "LevelCreator": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "stars",
+      "name": "stars",
+      "content": {
+        "type": "asset",
+        "asset": "starfield"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.35,
+          -2.25
+        ]
+      }
+    },
+    {
+      "id": "mission",
+      "name": "mission",
+      "components": {
+        "Mission": {
+          "phase": "ready",
+          "score": 0,
+          "earthHealth": 3,
+          "shipHealth": 6,
+          "elapsed": 0,
+          "wave": 1,
+          "shots": 0,
+          "destroyed": 0,
+          "angle": 3.141592653589793,
+          "velocity": [
+            0,
+            -0.323,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "transform": {
+        "position": [
+          -3,
+          5,
+          2
+        ],
+        "rotationDeg": [
+          -24,
+          -48,
+          0
+        ]
+      },
+      "components": {
+        "com.iwsdk.components.DirectionalLight": {
+          "color": [
+            1,
+            0.91,
+            0.77,
+            1
+          ],
+          "intensity": 3.5,
+          "castShadow": false
+        }
+      }
+    },
+    {
+      "id": "fill",
+      "components": {
+        "com.iwsdk.components.AmbientLight": {
+          "color": [
+            0.35,
+            0.55,
+            0.85,
+            1
+          ],
+          "intensity": 0.22
+        }
+      }
+    },
+    {
+      "id": "flight-joystick",
+      "name": "flight-joystick",
+      "content": {
+        "type": "group"
+      },
+      "transform": {
+        "position": [
+          -0.38,
+          0.74,
+          -0.32
+        ]
+      },
+      "components": {
+        "FlightJoystick": {
+          "stickHand": "left"
+        }
+      },
+      "children": [
+        {
+          "id": "flight-joystick-body",
+          "content": {
+            "type": "asset",
+            "asset": "cockpit-lever"
+          }
+        },
+        {
+          "id": "joystick-help",
+          "name": "joystick-help",
+          "content": {
+            "type": "asset",
+            "asset": "joystick-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.48,
+              -0.12
+            ],
+            "scale": [
+              0.7,
+              0.7,
+              0.7
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "cockpit-buttons",
+      "name": "cockpit-buttons",
+      "content": {
+        "type": "asset",
+        "asset": "cockpit-buttons"
+      },
+      "transform": {
+        "position": [
+          0.34,
+          0.62,
+          -0.4
+        ]
+      },
+      "children": [
+        {
+          "id": "fire-console",
+          "name": "fire-console",
+          "content": {
+            "type": "asset",
+            "asset": "fire-console-ui"
+          },
+          "transform": {
+            "position": [
+              0,
+              0.25,
+              -0.15
+            ],
+            "scale": [
+              0.75,
+              0.75,
+              0.75
+            ]
+          },
+          "components": {
+            "RayInteractable": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-surprise",
+      "name": "room-surprise",
+      "content": {
+        "type": "group"
+      },
+      "components": {
+        "RoomSurprise": {}
+      },
+      "children": [
+        {
+          "id": "room-impact",
+          "name": "room-impact",
+          "content": {
+            "type": "asset",
+            "asset": "room-mischief"
+          }
+        },
+        {
+          "id": "room-impact-flash",
+          "name": "room-impact-flash",
+          "content": {
+            "type": "asset",
+            "asset": "blast-wave"
+          },
+          "transform": {
+            "scale": [
+              0.16,
+              0.16,
+              0.16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-blaster",
+      "name": "hand-blaster",
+      "content": {
+        "type": "asset",
+        "asset": "hand-blaster"
+      }
+    },
+    {
+      "id": "hangar-panel",
+      "name": "hangar-panel",
+      "content": {
+        "type": "asset",
+        "asset": "hangar-ui"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.2,
+          -0.8
+        ]
+      },
+      "components": {
+        "RayInteractable": {}
+      }
+    }
+  ],
+  "authoring": {
+    "views": [
+      {
+        "id": "hero",
+        "role": "hero",
+        "projection": "perspective",
+        "position": [
+          0,
+          1.55,
+          0.6
+        ],
+        "target": [
+          0,
+          1.08,
+          -1.1
+        ],
+        "fov": 48
+      }
+    ]
+  }
+}

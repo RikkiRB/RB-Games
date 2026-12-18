@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="icon" href="data:," />
+    <title>PERIGEE PANIC VR (web) — RB Games</title>
+    <style>
+      * { box-sizing: border-box; }
+      @font-face { font-family:Oxanium; src:url("./fonts/oxanium.ttf") format("truetype"); font-weight:200 800; font-display:swap; }
+      body { margin:0; background:#030911; color:#e6f6ff; font-family:Oxanium,sans-serif; overflow:hidden; }
+      #desktop-hud[data-radial-active="true"] > *, #desktop-hud[data-hangar-active="true"] > * { visibility:hidden; pointer-events:none; }
+      #scene-container { width:100vw; height:100vh; }
+      #desktop-hud { position:fixed; inset:0; z-index:10; pointer-events:none; }
+      #desktop-hud[hidden] { display:none; }
+      .masthead { position:absolute; top:24px; left:28px; max-width:66%; max-height:55vh; overflow:auto; }
+      .eyebrow { color:#c3a0ff; font:700 10px ui-monospace,monospace; letter-spacing:.15em; }
+      h1 { margin:6px 0 16px; color:#ffdf8a; font-size:clamp(22px,2.5vw,34px); font-weight:800; letter-spacing:.04em; text-shadow:0 2px 16px #000; }
+      #mission-stats { position:absolute; top:30px; right:28px; max-width:30%; text-align:right; line-height:1.8; font:600 12px ui-monospace,monospace; color:#91f5d5; overflow-wrap:anywhere; text-shadow:0 2px 8px #000; }
+      button { --accent:#78c8f7; --tint:#14365288; cursor:pointer; font:700 11px system-ui,sans-serif; color:#edfbff; background:var(--tint); border:1px solid var(--accent); border-radius:20px; padding:10px 14px; min-height:38px; transition:background .15s,box-shadow .15s,transform .15s; text-shadow:0 1px 4px #0008; }
+      button:hover { background:color-mix(in srgb,var(--accent) 40%,transparent); box-shadow:0 0 16px color-mix(in srgb,var(--accent) 30%,transparent); transform:translateY(-1px); }
+      button:focus-visible { outline:2px solid white; outline-offset:3px; }
+      button:disabled { opacity:.38; cursor:default; transform:none; box-shadow:none; }
+      .mode-selector { display:grid; grid-template-columns:repeat(3,minmax(90px,130px)); gap:9px; pointer-events:auto; }
+      .mode-selector button { min-height:54px; font-size:14px; border-radius:12px; border-bottom-width:3px; }
+      #mode-orbit { --accent:#5deaff; --tint:#10566c80; }
+      #mode-campaign { --accent:#c1a0ff; --tint:#58348580; }
+      .mode-selector button[aria-pressed="true"] { box-shadow:0 0 18px color-mix(in srgb,var(--accent) 25%,transparent),inset 0 0 14px color-mix(in srgb,var(--accent) 16%,transparent); color:var(--accent); }
+      #mode-status { margin-top:12px; color:#79f3f5; font:700 11px ui-monospace,monospace; }
+      .run-settings { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; pointer-events:auto; max-width:580px; }
+      #run-pace { --accent:#d69bff; --tint:#67389980; border-radius:20px; }
+      #run-goal,#paint-2 { --accent:#ffce64; --tint:#65451580; }
+      #paint-1 { --accent:#56f4ff; --tint:#08566c80; }
+      #paint-0,#paint-1,#paint-2 { border-radius:12px; padding:10px 13px; }
+      .cockpit { position:absolute; left:28px; right:28px; bottom:20px; display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,340px); gap:24px; align-items:end; max-height:38vh; overflow:auto; pointer-events:auto; }
+      .telemetry { min-width:0; padding:9px 0 9px 14px; border-left:2px solid #62d9d4; background:linear-gradient(90deg,#06152255,transparent); text-shadow:0 1px 5px #000; overflow-wrap:anywhere; }
+      #mission-status { font-size:12px; line-height:1.5; color:#e4eff5; margin-bottom:6px; }
+      #flight-status { color:#7cf7cb; font:600 11px/1.5 ui-monospace,monospace; }
+      #weapon-status { color:#8cdbff; font:700 11px/1.5 ui-monospace,monospace; margin:5px 0; }
+      #weapon-status[data-locked="true"] { color:#ffd27b; }
+      #run-status { font-size:11px; color:#ffe0a2; line-height:1.5; margin:6px 0; }
+      .controls { font-size:11px; line-height:1.6; color:#c0d5e7; }
+      .actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+      #launch { --accent:#9bffbc; --tint:#228653aa; color:#e4ffda; font-size:13px; min-width:150px; border-bottom-width:3px; }
+      #pause { --accent:#81fff3; --tint:#147b8088; }
+      #levels,#create-level { --accent:#c1a0ff; --tint:#58348580; }
+      #enter-vr { --accent:#ffce64; --tint:#65451580; }
+      #music,#sound { font-size:10px; padding:8px 11px; }
+      #return-orbit { --accent:#ffae77; --tint:#71452c88; }
+      body[data-phase="playing"] .mode-selector,
+      body[data-phase="playing"] .run-settings,
+      body[data-phase="playing"] #mode-status,
+      body[data-phase="playing"] #run-status,
+      body[data-phase="playing"] #mode-instructions,
+      body[data-phase="playing"] .actions button:not(#pause):not(#levels):not(#enter-vr):not(#flight-form-desktop) { display:none; }
+      body[data-phase="playing"] h1 { font-size:18px; }
+      @media(max-width:850px) { .mode-selector { grid-template-columns:repeat(2,minmax(100px,140px)); } .cockpit { grid-template-columns:minmax(0,1fr) minmax(200px,280px); gap:16px; } }
+      @media(max-width:620px) {
+        .masthead { top:16px; left:16px; right:16px; max-width:none; max-height:52vh; }
+        h1 { font-size:22px; margin-bottom:12px; }
+        #mission-stats { display:none; }
+        .cockpit { left:16px; right:16px; bottom:12px; grid-template-columns:minmax(0,1fr); gap:10px; max-height:40vh; }
+        .actions { justify-content:flex-start; }
+        button { padding:8px 11px; }
+        body[data-phase="playing"] #mission-stats { display:block; top:80px; left:16px; right:16px; max-width:none; text-align:left; }
+      }
+      @media(prefers-reduced-motion:reduce) { button { transition:none; } button:hover { transform:none; } }
+      .gateway { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 44%,#193e60,#081629 48%,#020711 85%); isolation:isolate; overflow:hidden; }
+      .gateway[hidden] { display:none; }
+      .gateway::before { content:""; position:absolute; inset:0; background:url('./brand/stars.png') repeat; opacity:.20; z-index:-1; }
+      .gateway-art { display:grid; place-items:center; transform:translateY(-2vh); width:min(95vw,132vh,1000px); aspect-ratio:16 / 9; }
+      .gateway-art canvas,.gateway-art img { grid-area:1/1; width:100%; height:auto; display:block; }
+      .gateway-art img { width:67%; }
+      .gateway .studio-mark,.gateway[data-stage="studio"] .title-mark { display:none; }
+      .gateway[data-stage="studio"] .studio-mark { display:block; }
+      .gateway[data-stage="studio"] .studio-mark,.gateway[data-stage="title"] .title-mark { animation:intro-reveal .22s ease-out both; }
+      @keyframes intro-reveal { from {opacity:0;transform:scale(.975)} to {opacity:1;transform:scale(1)} }
+      .gateway-controls { position:absolute; top:calc(48% + min(17.8vw,24.8vh,188px)); left:0; right:0; text-align:center; }
+      .gateway[data-stage="studio"] .gateway-controls,.gateway[data-stage="title"] .gateway-controls { visibility:hidden; }
+      #entry-start { min-width:clamp(138px,18vw,198px); min-height:52px; padding:12px 32px; border-radius:2em; background:linear-gradient(180deg,#ff8e65,#e9482f 46%,#a92b24); border:2px solid #ffbb91; border-bottom:4px solid #7c2629; box-shadow:inset 0 1px 2px #fff7,0 3px 0 #321823,0 8px 22px #070b13aa; color:#fff; font-size:clamp(17px,2.6vw,25px); font-weight:850; letter-spacing:.10em; text-shadow:0 1px 3px #632b24; }
+      #entry-start:enabled:hover { filter:brightness(1.12); }
+      #entry-start:active { transform:translateY(2px); }
+      #entry-status { font-size:13px; color:#ffdfb3; text-align:center; margin-top:12px; }
+      @media(prefers-reduced-motion:reduce){.gateway canvas{animation:none!important}}
+    </style>
+    <script type="module" crossorigin src="./assets/index-BUU47G-y.js"></script>
+  </head>
+  <body>
+    <div id="scene-container"></div>
+    <main id="entry-screen" class="gateway" aria-label="PERIGEE PANIC">
+      <div id="entry-art" class="gateway-art" role="img" aria-label="PERIGEE PANIC"><img src="./brand/perigee-logo.png" alt="" /></div>
+      <div class="gateway-controls">
+        <button id="entry-start" type="button" disabled>START</button>
+        <div id="entry-status" role="status"></div>
+      </div>
+    </main>
+    <div id="desktop-hud" inert>
+      <div class="masthead"><div class="eyebrow">RB GAMES / V78 FLIGHT CONSOLE / NO RULES. JUST GAMES.</div><h1>PERIGEE PANIC VR (web)</h1>
+        <div class="mode-selector" role="group" aria-label="Defence mode">
+          <button id="mode-orbit" aria-pressed="true">Orbit</button>
+          <button id="mode-campaign" aria-pressed="false">Campaign</button>
+        </div><div id="mode-status">ORBIT / SIX WAVES</div>
+        <div class="run-settings"><button id="run-pace">Pace: arcade</button><button id="run-goal">Next goal: GOLD DIGGER</button><button id="paint-0">CLASSIC ON</button><button id="paint-1">BUY NEON 40G</button><button id="paint-2">BUY GOLD 100G</button></div>
+      </div>
+      <div id="mission-stats">FLIGHT SYSTEMS ONLINE</div>
+      <div class="cockpit">
+        <div class="telemetry">
+          <div id="mission-status" role="status">Preparing flight systems…</div>
+          <div id="flight-status">READY</div>
+          <div id="weapon-status" role="status">PLASMA READY / SCANNING</div>
+          <div id="run-status"></div>
+          <div id="mode-instructions" class="controls">A / D turn. W thrust. S brake. Mouse aim/click or Space fire. P pause. R restart.</div>
+        </div>
+        <div class="actions">
+          <button id="open-hangar">Hangar</button><button id="launch">Start wave run</button><button id="pause" disabled>Pause</button><button id="flight-form-desktop" hidden>Form: Flight</button><button id="return-orbit" hidden>Return to orbit</button><button id="enter-vr">Enter VR</button>
+          <a href="credits.html" target="_blank" rel="noopener">Credits</a><button id="music" aria-pressed="true">MUSIC: ON</button><button id="sound" aria-pressed="true">SOUND: ON</button>
+          <button id="view">View: Room</button><button id="levels">Levels</button><button id="create-level">Sandbox</button><button id="move-arcade">Move arcade</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
