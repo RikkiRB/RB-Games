@@ -22,3 +22,9 @@ Not yet done: product entries for PERIGEE PANIC: Entrega and Glass Half Full (ne
 - The 3D flight moved to /arcade/; old /#hash links forward there.
 - New pages: /store/, /shopcheck/ (with privacy notice), 404.html.
 - Sitemap: added /store/, /shopcheck/, /arcade/.
+
+## v112 — Scroll flight homepage
+- Homepage opens with a scroll-driven flight through space (three.js r181, self-hosted, MIT): live dioramas for PERIGEE PANIC (real Earth, asteroid belt, ship firing), Mechanic Panic (PIP dancing on his hospital platform), StoryDev (trailer screen with orbiting story graph), Bellwick (knocking parcel in the snow), ShopCheck, Release Desk (apps launching into store portals) and Coming next (Entrega video, flying Glass Half Full glass, Skycoat).
+- Stop scrolling at a diorama to see its card with prices and buttons; dots jump between stops.
+- 15 real player quotes from gd.games and itch.io fly past between stops, and appear as a readable "What players say" section.
+- Falls back to the plain hero with reduced motion or no WebGL.
