@@ -16,3 +16,9 @@ Not yet done: product entries for PERIGEE PANIC: Entrega and Glass Half Full (ne
 ## v110 (18 December 2026)
 - Private, no-index portfolio page for Nintendo developer review at /review/nintendo-3c87b33bbc/ (not linked, not in the sitemap; X-Robots-Tag noindex).
 - rbgames-studio.pages.dev test addresses send X-Robots-Tag: noindex so only rbgames.dev is indexed.
+
+## v111 — Phase 1: HTML-first homepage
+- New homepage: every product readable without JavaScript, with prices, buttons, FAQ and structured data.
+- The 3D flight moved to /arcade/; old /#hash links forward there.
+- New pages: /store/, /shopcheck/ (with privacy notice), 404.html.
+- Sitemap: added /store/, /shopcheck/, /arcade/.

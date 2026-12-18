@@ -1,6 +1,6 @@
 {
-  "version": "f6e2f1aed77629d7",
-  "totalBytes": 78516035,
+  "version": "3021e75d73fa8e4f",
+  "totalBytes": 78517905,
   "assets": [
     "../analytics-privacy.js",
     "../analytics.css",
@@ -383,6 +383,7 @@
     "game/build-94f844fd8eae6895/fb1835ff970fc1c1c429d6548a1392a99497edc2fa589d6c21588e9f5cd19d02-flat-dark-joystick-thumb.webp",
     "game/build-94f844fd8eae6895/fc9cc95959d94fb88ed791ef59b7627d7579f72da88f949ff9d60c06d070e9f1-asteroid_017.webp",
     "game/build-94f844fd8eae6895/fd8e30555624104056d6ebd3c3b391bcd5a3c10f8dd28c2721be43e19e1e6f7f-pause_idle2.webp",
+    "game/build-94f844fd8eae6895/flight.html",
     "game/build-94f844fd8eae6895/fontfaceobserver-font-manager/fontfaceobserver-font-manager.js",
     "game/build-94f844fd8eae6895/fontfaceobserver-font-manager/fontfaceobserver.js",
     "game/build-94f844fd8eae6895/force.js",
