@@ -430,7 +430,7 @@ const quoteEls = [...document.querySelectorAll('#players blockquote')].map(b => 
 }));
 const TRAILS = 6;
 const flyQuotes = quoteEls.map((q, i) => {
-  const wrap = document.createElement('div'); wrap.className = 'fq';
+  const wrap = document.createElement('div'); wrap.className = 'fq'; wrap.style.display = 'none';
   for (let k = TRAILS; k >= 0; k--) {
     const l = document.createElement('div'); l.className = k ? 'fq-l fq-trail' : 'fq-l fq-main';
     l.innerHTML = `<span class="fq-t"></span>${k ? '' : '<span class="fq-w"></span>'}`;
@@ -586,9 +586,10 @@ buildSky(); buildStars();
 root.style.setProperty('--segs', SEG); root.classList.add('live');
 resize(); readScroll(); camZ = targetZ(progress); lookS.set(pathX(camZ - 40), pathY(camZ - 40), camZ - 40);
 new IntersectionObserver(([e]) => {
-  const vis = e.isIntersecting && !document.hidden;
+  const vis = e.isIntersecting;
   if (vis && !running) { running = true; clock.getDelta(); requestAnimationFrame(frame); }
   if (!vis) running = false;
 }).observe(root);
-document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else { readScroll(); if (!running) { running = true; clock.getDelta(); requestAnimationFrame(frame); } } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { readScroll(); clock.getDelta(); } });
+running = true; frame();   // first frame straight away; the observer pauses it off-screen
 window.__rbFlight = { stations: IDS, state: () => ({ camZ, progress, activeCard }) };
