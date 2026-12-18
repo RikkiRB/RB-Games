@@ -12,3 +12,7 @@ Game names made consistent. No layout, gameplay or URL changes.
 
 Checks: node --check passed on the new bundle; products.json parses; node --test tests/*.test.mjs 16/16 passed.
 Not yet done: product entries for PERIGEE PANIC: Entrega and Glass Half Full (need icons and stills).
+
+## v110 (18 December 2026)
+- Private, no-index portfolio page for Nintendo developer review at /review/nintendo-3c87b33bbc/ (not linked, not in the sitemap; X-Robots-Tag noindex).
+- rbgames-studio.pages.dev test addresses send X-Robots-Tag: noindex so only rbgames.dev is indexed.
