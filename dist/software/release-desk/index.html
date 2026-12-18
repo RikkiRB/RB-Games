@@ -1,108 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Release Desk App Release Management for Small Studios | RB Games</title>
-  <meta name="description" content="Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.">
-  <link rel="canonical" href="https://rbgames.dev/software/release-desk/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="RB Games">
-  <meta property="og:title" content="Release Desk App Release Management for Small Studios | RB Games">
-  <meta property="og:description" content="Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.">
-  <meta property="og:url" content="https://rbgames.dev/software/release-desk/">
-  <meta property="og:image" content="https://rbgames.dev/assets/home-arcade/release-desk.png">
-  <meta property="og:image:alt" content="Release Desk test edition showing the studio release workspace">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Release Desk App Release Management for Small Studios | RB Games">
-  <meta name="twitter:description" content="Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.">
-  <meta name="twitter:image" content="https://rbgames.dev/assets/home-arcade/release-desk.png">
-  <link rel="icon" href="/assets/rb-games-mark.svg">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/guides/guides.css">
-  <link rel="stylesheet" href="/commercial.css">
-  <link rel="stylesheet" href="/analytics.css">
-  <link rel="stylesheet" href="/image-preview.css">
-  <script defer src="/image-preview.js"></script>
-  <script type="module" src="/analytics.js"></script>
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "Release Desk",
-      "url": "https://desk.rbgames.dev/",
-      "applicationCategory": "DeveloperApplication",
-      "creator": {
-        "@type": "Organization",
-        "@id": "https://rbgames.dev/#studio",
-        "name": "RB Games",
-        "url": "https://rbgames.dev/"
-      },
-      "description": "Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.",
-      "mainEntityOfPage": "https://rbgames.dev/software/release-desk/"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://rbgames.dev/software/release-desk/#questions",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I download Release Desk now?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Release Desk is in private beta. Studios can request an early look through the product site."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Release Desk approve store submissions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Store processing and approval stay with each platform. Connection support varies by destination, and the Google Play integration described in the pilot is specific to PERIGEE PANIC."
-          }
-        }
-      ]
-    }
-  ]
-}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Desk – app and game release management for small studios | RB Games</title>
+<meta name="description" content="Release Desk keeps store listings, screenshots, versions and release steps in one workspace for small studios. Private beta, planned €69.99 one-off licence.">
+<link rel="canonical" href="https://rbgames.dev/software/release-desk/">
+<link rel="icon" href="/assets/art/rb-games-mark.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="Release Desk – app and game release management for small studios | RB Games"><meta property="og:description" content="Release Desk keeps store listings, screenshots, versions and release steps in one workspace for small studios. Private beta, planned €69.99 one-off licence."><meta property="og:url" content="https://rbgames.dev/software/release-desk/"><meta property="og:image" content="https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Release Desk", "url": "https://rbgames.dev/software/release-desk/", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS", "description": "Release management workspace for small studios: store listings, screenshots, versions and release steps in one place. Private beta.", "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}}</script>
+<link rel="stylesheet" href="/analytics.css">
+<style>
+:root{--bg:#070b18;--panel:#0f1528;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+header.top img{height:30px;display:block}header.top nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+@font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:40px 0 10px}h2{font-size:clamp(22px,3vw,32px);margin:46px 0 14px}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:34px}
+.lead{color:var(--muted);font-size:19px;max-width:760px}
+.btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
+.tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}header.top nav{display:none}}
+ul.ticks{list-style:none;padding:0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+ol.mods{padding-left:22px}ol.mods li{margin:.7em 0}ol.mods b{color:var(--text)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+pre.script{background:#0b1022;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;color:#cfe0ff;max-height:360px}
+footer.site{margin-top:60px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site a{color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="guide-header"><a href="/"><img src="/assets/rb-games-horizontal.svg" alt="RB Games home" width="168" height="35"></a>
-<nav aria-label="Main navigation"><a href="/#games-select">Arcade</a><a href="/#contact">Services</a><a href="/#studio">Projects</a><a href="/about.html">About</a></nav></header>
-<main id="main" class="guide-main commercial">
-<h1>App release management with Release Desk</h1>
-<p class="intro">Release Desk gives a small studio one place to prepare store copy, screenshots and release details. A reviewer can work from the same material across destinations and see which steps still need attention.</p>
-<p class="action"><a href="https://desk.rbgames.dev/" data-commercial-action="product_site_click">Visit Release Desk to request an early look</a></p>
-<figure><a href="/assets/home-arcade/release-desk.png"><img src="/assets/home-arcade/release-desk.png" alt="Release Desk test edition showing the studio release workspace" loading="lazy"></a></figure>
-<section>
-  <h2>How the PERIGEE PANIC pilot worked</h2>
-  <p>The studio loaded its existing Google Play listing into a reusable draft, read an existing TestFlight build and uploaded a private gameplay preview to YouTube. <a href="https://desk.rbgames.dev/#pilot">Read the pilot account</a> for the scope of each connection.</p>
-</section>
-<section>
-  <h2>Where it fits alongside fastlane</h2>
-  <p>If you are evaluating a fastlane alternative, start with the work you need to do. Release Desk centres on a visual workspace for listing copy, assets and reviewed release steps. Compare your existing build and signing automation with the <a href="https://desk.rbgames.dev/#workflow">platform-specific beta workflows</a> before changing your release process.</p>
-</section>
-<section id="product-updates">
-<h2>Latest from Release Desk</h2>
-<p>A small connection in action: this product card is managed from Release Desk.</p>
-<iframe title="Latest Release Desk product update" src="https://rb-games-product-updates.rbgam.chatgpt.site/updates/5c4f4728-c554-4a14-9b33-bd8c1a3b291a/card" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:440px;border:0;border-radius:20px;background:#f2f6f4"></iframe>
-<p><a href="https://rb-games-product-updates.rbgam.chatgpt.site/">Read the development notes</a></p>
-</section>
-<section id="questions">
+<body><div class="wrap">
+<header class="top"><a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
+<nav aria-label="Main"><a href="/#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a></nav></header>
+
+<div class="kicker">For small studios · private beta</div>
+<h1>Release Desk: make the release, lose the admin</h1>
+<p class="lead">Your game is ready, your artwork is everywhere, and every store wants the details again. Release Desk gives store listings, screenshots, versions and release steps one home, so you prepare each destination from the same facts and can see what went where.</p>
+<p><a class="btn" href="https://desk.rbgames.dev/#pilot">Request an early look</a><a class="btn alt" href="#how">How it works</a></p>
+<p class="note">Private beta · planned €69.99 one-off licence per studio · no public download yet</p>
+<img src="/assets/home-arcade/release-desk.png" alt="Release Desk workspace showing store listings for a game" style="width:100%;border-radius:16px;border:1px solid #22304f;margin-top:18px" loading="lazy">
+<h2 id="how">How it works</h2>
+<div class="grid">
+<article class="card"><span class="tag">01 · Bring it together</span><h3>One project, one home for the details</h3><p>Start with your product information and a browser-ready game or app export. Keep the title, descriptions, links and release facts together, and review imported project details before applying them.</p></article>
+<article class="card"><span class="tag">02 · Organise and reuse</span><h3>The right assets and the right words</h3><p>Keep screenshots and artwork in a managed library, create resized variants, find exact duplicate images and prepare store drafts from shared information. Duplicate a listing for testing instead of starting over.</p></article>
+<article class="card"><span class="tag">03 · Prepare and distribute</span><h3>Know what went where</h3><p>Prepare private desktop test packages from a compatible HTML export. For supported Google Play and Apple workflows, review ready builds and follow each destination's result separately. Stores still process and review every release.</p></article>
+</div>
+<h2>Built from a real release</h2>
+<p>Release Desk began with PERIGEE PANIC. In the pilot, the team connected Google Play and loaded the existing listing into a reusable draft. Release Desk also read the game's existing TestFlight build and uploaded a gameplay preview privately to YouTube. These were pilot activities. Store upload and submission support is still being validated, so we don't claim every release went through Release Desk.</p>
+<h2>Planned next</h2>
+<p>A shared workflow for your website and social channels: keep game pages and social drafts in step with approved release details and current screenshots, and show your YouTube gameplay videos next to the right game. These features are on the roadmap and not available yet.</p>
 <h2>Questions</h2>
-<h3>Can I download Release Desk now?</h3>
-<p>Release Desk is in private beta. Studios can request an early look through the product site.</p>
-<h3>Does Release Desk approve store submissions?</h3>
-<p>Store processing and approval stay with each platform. Connection support varies by destination, and the Google Play integration described in the pilot is specific to PERIGEE PANIC.</p>
-</section>
-<section>
-<h2>Explore the private beta</h2>
-<p class="action"><a href="https://desk.rbgames.dev/" data-commercial-action="product_site_click">Visit Release Desk to request an early look</a></p>
-</section>
-<p class="related"><a href="/services/it-automation/">Business automation services</a> · <a href="/play/">Play the pilot game</a></p>
-</main>
-<footer class="guide-footer"><a href="/">RB Games</a> · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
-</body>
-</html>
+<details><summary>Can I publish to every store with one click?</summary><p>No. Release Desk prepares and tracks releases from one place. Each store still processes and reviews releases, and connection support varies by destination.</p></details>
+<details><summary>Does it turn any HTML game into a finished native app?</summary><p>No. It can prepare private desktop test packages from a compatible HTML export. Native store builds still come from your engine or build tools.</p></details>
+<details><summary>Is it only for game developers?</summary><p>It started with games, but the same listing, asset and release workflow suits small app and browser-extension teams too.</p></details>
+<details><summary>Where does it fit alongside fastlane?</summary><p>fastlane automates builds and signing from the command line. Release Desk centres on a visual workspace for listing copy, assets and reviewed release steps. Many teams would use both.</p></details>
+<details><summary>What does it cost and how do I try it?</summary><p>The planned price is a €69.99 one-off licence per studio. During the private beta you can <a href="https://desk.rbgames.dev/#pilot">request an early look</a>.</p></details>
+<p>Preparing your first launch? Read our <a href="/learn/indie-game-release-checklist/">indie game release checklist</a>.</p>
+
+<footer class="site">© 2026 RB Games · Cologne, Germany · <a href="/store/">Store</a> · <a href="/learn/">Learn</a> · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
+</div>
+<script type="module" src="/analytics.js"></script>
+</body></html>

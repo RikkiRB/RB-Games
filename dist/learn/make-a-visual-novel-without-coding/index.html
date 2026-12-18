@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a visual novel without coding | RB Games</title>
+<meta name="description" content="A practical walkthrough for writing a branching visual novel or story game without programming: plan the branches, write scenes, add choices and clues, then export a playable game.">
+<link rel="canonical" href="https://rbgames.dev/learn/make-a-visual-novel-without-coding/">
+<link rel="icon" href="/assets/art/rb-games-mark.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="How to make a visual novel without coding | RB Games"><meta property="og:description" content="A practical walkthrough for writing a branching visual novel or story game without programming: plan the branches, write scenes, add choices and clues, then export a playable game."><meta property="og:url" content="https://rbgames.dev/learn/make-a-visual-novel-without-coding/"><meta property="og:image" content="https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a visual novel without coding", "description": "A practical walkthrough for writing a branching visual novel or story game without programming: plan the branches, write scenes, add choices and clues, then export a playable game.", "author": {"@type": "Person", "name": "Rikki Robertson-Brown", "url": "https://rbgames.dev/author/rikki-robertson-brown.html"}, "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}, "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://rbgames.dev/learn/make-a-visual-novel-without-coding/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to know how to code to make a visual novel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tools such as StoryDev and Twine let you write scenes and choices in plain text or on a visual board. Coding helps for unusual mechanics, but it isn't required for a complete story."}}, {"@type": "Question", "name": "How long should my first visual novel be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for 10 to 20 scenes and two or three endings. That's enough to learn branching and finish something people can play."}}, {"@type": "Question", "name": "Can I sell a visual novel made with StoryDev?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can sell unlimited games made with StoryDev, and RB Games takes no royalties. Stores such as itch.io may charge their own fees."}}]}]</script>
+<link rel="stylesheet" href="/analytics.css">
+<style>
+:root{--bg:#070b18;--panel:#0f1528;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+header.top img{height:30px;display:block}header.top nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+@font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:40px 0 10px}h2{font-size:clamp(22px,3vw,32px);margin:46px 0 14px}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:34px}
+.lead{color:var(--muted);font-size:19px;max-width:760px}
+.btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
+.tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}header.top nav{display:none}}
+ul.ticks{list-style:none;padding:0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+ol.mods{padding-left:22px}ol.mods li{margin:.7em 0}ol.mods b{color:var(--text)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+pre.script{background:#0b1022;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;color:#cfe0ff;max-height:360px}
+footer.site{margin-top:60px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site a{color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+<style>.prose{max-width:760px}.prose h2{font-size:24px}.prose p,.prose li{color:#d6dcea}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}td,th{border:1px solid #22304f;padding:9px 10px;text-align:left;vertical-align:top}th{background:#0f1528}</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
+<nav aria-label="Main"><a href="/#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a></nav></header>
+<div class="kicker">Learn · 2026</div><h1>How to make a visual novel without coding</h1><p class="note">By <a href="/author/rikki-robertson-brown.html">Rikki Robertson-Brown</a>, RB Games · Updated 18 December 2026</p>
+<article class="prose"><p>A visual novel is a story told through scenes, characters and choices. You don't need to program to make one. You need a clear plan for your branches and a tool that turns your script into something people can play.</p>
+<h2>1. Start with one decision, not a whole world</h2>
+<p>Most unfinished visual novels die from scope. Begin with a single moment where the player has to choose, and two or three endings that choice can lead to. You can grow it later. Our free mystery, <a href="/store/packs/the-last-lamp/">The Last Lamp at Pell Quay</a>, has 17 scenes and three endings. It's playable in ten minutes and still has suspects, clues and a twist.</p>
+<h2>2. Sketch the branches as boxes and arrows</h2>
+<p>Draw each scene as a box and each choice as an arrow. Look for dead ends (scenes with no way out that aren't endings) and for branches that never come back together. A good rule for short stories: let branches split, then merge again before the ending, so you don't have to write every path twice.</p>
+<h2>3. Write scenes like a screenplay</h2>
+<p>Keep each line short: one speaker, one thought. In StoryDev a scene looks like this:</p>
+<pre class="script">:: LAMP_ROOM
+Narrator: The lamp room smells of paraffin. The master switch is off.
+Nell: Tobias signed for them. Then eleven minutes later they were all dark.
+? Read the logbook more closely -> LOGBOOK
+? Question the suspects -> QUESTIONS</pre>
+<p>The <code>::</code> line names the scene, <code>Name: line</code> is dialogue, and each <code>?</code> line is a choice pointing at another scene.</p>
+<h2>4. Make choices matter with items and clues</h2>
+<p>Choices feel meaningful when they depend on what the player has found. Give the player an item when they investigate, then lock an important choice until they have it. StoryDev does this with <code>@giveitem</code> and a condition such as <code>[has_item(logbook)]</code> on a choice. Always keep an unlocked option, so nobody gets stuck.</p>
+<h2>5. Add atmosphere last</h2>
+<p>Weather, lighting, camera moves and sound make a scene feel alive, but they won't fix a weak choice. Once the story works, add fog, a push-in on the clue, or a screen shake on the reveal.</p>
+<h2>6. Test every route, then export</h2>
+<p>Play each ending at least once. Check that every choice is reachable and every route actually ends. Then export a playable HTML game you can upload to itch.io, your own website or send to friends.</p>
+<h2>Which tool should you use?</h2>
+<p>If you'd rather write code, <a href="/learn/storydev-twine-renpy-compared/">Ren'Py and Twine are excellent free options</a>. If you want a visual storyboard, a stage preview and training features without coding, <a href="/software/storydev/">StoryDev Creator</a> costs US$19.99 once, and RB Games takes no royalties on what you sell.</p></article><h2>Questions</h2><details><summary>Do I need to know how to code to make a visual novel?</summary><p>No. Tools such as StoryDev and Twine let you write scenes and choices in plain text or on a visual board. Coding helps for unusual mechanics, but it isn't required for a complete story.</p></details><details><summary>How long should my first visual novel be?</summary><p>Aim for 10 to 20 scenes and two or three endings. That's enough to learn branching and finish something people can play.</p></details><details><summary>Can I sell a visual novel made with StoryDev?</summary><p>Yes. You can sell unlimited games made with StoryDev, and RB Games takes no royalties. Stores such as itch.io may charge their own fees.</p></details><p><a href="/learn/">← All guides</a></p>
+<footer class="site">© 2026 RB Games · Cologne, Germany · <a href="/store/">Store</a> · <a href="/learn/">Learn</a> · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
+</div>
+<script type="module" src="/analytics.js"></script>
+</body></html>

@@ -28,3 +28,10 @@ Not yet done: product entries for PERIGEE PANIC: Entrega and Glass Half Full (ne
 - Stop scrolling at a diorama to see its card with prices and buttons; dots jump between stops.
 - 15 real player quotes from gd.games and itch.io fly past between stops, and appear as a readable "What players say" section.
 - Falls back to the plain hero with reduced motion or no WebGL.
+
+## v113 — Phases 2 and 3: catalogue, courses, Learn, feeds
+- StoryDev buy buttons now go to Digistore24 (product 776758, verified checkout); itch.io kept as an alternative. Platform line corrected to Windows, Mac and Ubuntu ARM64.
+- Three StoryDev packs written in StoryDev's own script format and saved as .storydev.json projects: The Last Lamp at Pell Quay (free), Your First Week at Harbour & Co. (€29), The Late Delivery (€19), each with a pack page and an in-browser preview player.
+- /store/ rebuilt with packs and bundles; new /courses/ with the course outline; new /learn/ with five guides.
+- Release Desk page rewritten from the product site, with honest beta and store-support wording; homepage claims corrected.
+- products.json updated; new What's new RSS feed at /updates.xml; sitemap now 42 URLs.

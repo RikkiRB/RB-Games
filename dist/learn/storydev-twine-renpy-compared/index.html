@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryDev vs Twine vs Ren&#x27;Py: which story tool fits you? | RB Games</title>
+<meta name="description" content="An honest comparison of three tools for branching stories: Twine (free, text-first), Ren&#x27;Py (free visual novel engine with Python) and StoryDev (visual editor with training mode).">
+<link rel="canonical" href="https://rbgames.dev/learn/storydev-twine-renpy-compared/">
+<link rel="icon" href="/assets/art/rb-games-mark.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="StoryDev vs Twine vs Ren&#x27;Py: which story tool fits you? | RB Games"><meta property="og:description" content="An honest comparison of three tools for branching stories: Twine (free, text-first), Ren&#x27;Py (free visual novel engine with Python) and StoryDev (visual editor with training mode)."><meta property="og:url" content="https://rbgames.dev/learn/storydev-twine-renpy-compared/"><meta property="og:image" content="https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "StoryDev vs Twine vs Ren'Py: which story tool fits you?", "description": "An honest comparison of three tools for branching stories: Twine (free, text-first), Ren'Py (free visual novel engine with Python) and StoryDev (visual editor with training mode).", "author": {"@type": "Person", "name": "Rikki Robertson-Brown", "url": "https://rbgames.dev/author/rikki-robertson-brown.html"}, "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}, "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://rbgames.dev/learn/storydev-twine-renpy-compared/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Twine free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Twine is free and open source, and you can use what you make commercially."}}, {"@type": "Question", "name": "Is Ren'Py free for commercial games?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ren'Py is open source under the MIT licence and free for commercial use."}}, {"@type": "Question", "name": "Can StoryDev import a Twine or Ren'Py project?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. StoryDev can import plain text and Fountain screenplays, so you can bring your writing across and rebuild the choices."}}]}]</script>
+<link rel="stylesheet" href="/analytics.css">
+<style>
+:root{--bg:#070b18;--panel:#0f1528;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+header.top img{height:30px;display:block}header.top nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+@font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:40px 0 10px}h2{font-size:clamp(22px,3vw,32px);margin:46px 0 14px}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:34px}
+.lead{color:var(--muted);font-size:19px;max-width:760px}
+.btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
+.tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}header.top nav{display:none}}
+ul.ticks{list-style:none;padding:0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+ol.mods{padding-left:22px}ol.mods li{margin:.7em 0}ol.mods b{color:var(--text)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+pre.script{background:#0b1022;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;color:#cfe0ff;max-height:360px}
+footer.site{margin-top:60px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site a{color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+<style>.prose{max-width:760px}.prose h2{font-size:24px}.prose p,.prose li{color:#d6dcea}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}td,th{border:1px solid #22304f;padding:9px 10px;text-align:left;vertical-align:top}th{background:#0f1528}</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
+<nav aria-label="Main"><a href="/#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a></nav></header>
+<div class="kicker">Learn · 2026</div><h1>StoryDev vs Twine vs Ren&#x27;Py: which story tool fits you?</h1><p class="note">By <a href="/author/rikki-robertson-brown.html">Rikki Robertson-Brown</a>, RB Games · Updated 18 December 2026</p>
+<article class="prose"><p>All three tools make branching stories. They suit different people. Here's an honest comparison from the team that makes StoryDev. We use and respect the other two.</p>
+<table><tr><th></th><th>Twine</th><th>Ren'Py</th><th>StoryDev Creator</th></tr>
+<tr><td>Price</td><td>Free, open source</td><td>Free, open source (MIT)</td><td>US$19.99 once, no royalties</td></tr>
+<tr><td>Best for</td><td>Text-first interactive fiction</td><td>Full visual novels with custom logic</td><td>Visual stories and workplace training without code</td></tr>
+<tr><td>How you write</td><td>Passages on a visual map, with Harlowe or SugarCube story formats</td><td>Screenplay-style script, extendable with Python</td><td>Storyboard, stage and script views of the same story</td></tr>
+<tr><td>Output</td><td>A single HTML file</td><td>Desktop, mobile and web builds</td><td>Playable HTML game or course</td></tr>
+<tr><td>Training features</td><td>Possible with scripting</td><td>Possible with Python</td><td>Built in: scores, feedback, result reports</td></tr></table>
+<h2>Choose Twine if…</h2>
+<p>…your story is mostly words and links, you want something free that runs in the browser, and you're happy to learn a little of a story format such as Harlowe or SugarCube for variables and styling. It's a wonderful place to start.</p>
+<h2>Choose Ren'Py if…</h2>
+<p>…you're making a full visual novel with sprites, saves and rollback, and you don't mind a script language. Python lets you build almost any mechanic. It's free, mature and has a big community, and it builds for desktop, mobile and the web.</p>
+<h2>Choose StoryDev if…</h2>
+<p>…you want to see your story as you build it, move scenes on a storyboard, add clues, phone chats and evidence without coding, or make training scenarios with scores and feedback. It's a paid tool, but a one-off price, and you can sell everything you make.</p>
+<h2>Try before you decide</h2>
+<p>You can <a href="https://storydev.rbgames.dev/try/">make a StoryDev scene free in your browser</a>, or play <a href="/store/packs/the-last-lamp/">The Last Lamp at Pell Quay</a> to see a finished StoryDev mystery.</p></article><h2>Questions</h2><details><summary>Is Twine free?</summary><p>Yes. Twine is free and open source, and you can use what you make commercially.</p></details><details><summary>Is Ren&#x27;Py free for commercial games?</summary><p>Yes. Ren'Py is open source under the MIT licence and free for commercial use.</p></details><details><summary>Can StoryDev import a Twine or Ren&#x27;Py project?</summary><p>Not directly. StoryDev can import plain text and Fountain screenplays, so you can bring your writing across and rebuild the choices.</p></details><p><a href="/learn/">← All guides</a></p>
+<footer class="site">© 2026 RB Games · Cologne, Germany · <a href="/store/">Store</a> · <a href="/learn/">Learn</a> · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
+</div>
+<script type="module" src="/analytics.js"></script>
+</body></html>

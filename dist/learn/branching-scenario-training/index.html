@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build scenario-based training that people finish | RB Games</title>
+<meta name="description" content="Turn a procedure or difficult conversation into a short branching scenario: choose the decision, write tempting wrong answers, coach with feedback and score the endings.">
+<link rel="canonical" href="https://rbgames.dev/learn/branching-scenario-training/">
+<link rel="icon" href="/assets/art/rb-games-mark.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="How to build scenario-based training that people finish | RB Games"><meta property="og:description" content="Turn a procedure or difficult conversation into a short branching scenario: choose the decision, write tempting wrong answers, coach with feedback and score the endings."><meta property="og:url" content="https://rbgames.dev/learn/branching-scenario-training/"><meta property="og:image" content="https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to build scenario-based training that people finish", "description": "Turn a procedure or difficult conversation into a short branching scenario: choose the decision, write tempting wrong answers, coach with feedback and score the endings.", "author": {"@type": "Person", "name": "Rikki Robertson-Brown", "url": "https://rbgames.dev/author/rikki-robertson-brown.html"}, "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}, "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://rbgames.dev/learn/branching-scenario-training/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a branching scenario?", "acceptedAnswer": {"@type": "Answer", "text": "A short interactive story where the learner makes decisions and sees the consequences, with different routes and endings depending on their choices."}}, {"@type": "Question", "name": "How many decisions should a training scenario have?", "acceptedAnswer": {"@type": "Answer", "text": "Three to five is a good range for one sitting of 8 to 15 minutes. Split longer topics into separate scenarios."}}, {"@type": "Question", "name": "Does StoryDev export SCORM?", "acceptedAnswer": {"@type": "Answer", "text": "StoryDev exports self-contained HTML courses that run in a browser, and learners can save a result report. If your LMS requires SCORM, check whether it can host an HTML file or link before choosing a tool."}}]}]</script>
+<link rel="stylesheet" href="/analytics.css">
+<style>
+:root{--bg:#070b18;--panel:#0f1528;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+header.top img{height:30px;display:block}header.top nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+@font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:40px 0 10px}h2{font-size:clamp(22px,3vw,32px);margin:46px 0 14px}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:34px}
+.lead{color:var(--muted);font-size:19px;max-width:760px}
+.btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
+.tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}header.top nav{display:none}}
+ul.ticks{list-style:none;padding:0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+ol.mods{padding-left:22px}ol.mods li{margin:.7em 0}ol.mods b{color:var(--text)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+pre.script{background:#0b1022;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;color:#cfe0ff;max-height:360px}
+footer.site{margin-top:60px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site a{color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+<style>.prose{max-width:760px}.prose h2{font-size:24px}.prose p,.prose li{color:#d6dcea}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}td,th{border:1px solid #22304f;padding:9px 10px;text-align:left;vertical-align:top}th{background:#0f1528}</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
+<nav aria-label="Main"><a href="/#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a></nav></header>
+<div class="kicker">Learn · 2026</div><h1>How to build scenario-based training that people finish</h1><p class="note">By <a href="/author/rikki-robertson-brown.html">Rikki Robertson-Brown</a>, RB Games · Updated 18 December 2026</p>
+<article class="prose"><p>Scenario-based training puts learners in a realistic situation and asks them to decide. Done well, it beats slides because people practise the exact moment they'll face at work. Done badly, it's a quiz with pictures. Here's the method we use in our <a href="/courses/">StoryDev training packs</a>.</p>
+<h2>Pick the decision people get wrong</h2>
+<p>Don't start from the policy document. Ask a team lead: where do new people hesitate or slip? Holding a door for a stranger. Clicking an urgent password email. Promising a delivery date to calm a customer. That moment is your scenario.</p>
+<h2>Make the wrong answers tempting</h2>
+<p>A scenario only teaches if the wrong choice looks reasonable. "Ignore the hazard" teaches nothing. "Hold the door, he looks like a delivery driver" does, because it's what a kind person would actually do. Write one good response and two realistic mistakes for each decision.</p>
+<h2>Coach, don't punish</h2>
+<p>When a learner picks a weaker response, show the consequence in one or two sentences and the better move, in a colleague's voice. Then let the course carry on. Learners who finish see the whole picture, and they remember the coaching.</p>
+<h2>Chain three to five decisions and score the endings</h2>
+<p>Short courses get finished. Our onboarding pack uses four decisions and three scored endings: a clean run (10), a coached run (6) and one fail ending for hiding a mistake (0). In StoryDev each ending uses three lines:</p>
+<pre class="script">@score 6
+@feedback Passed with coaching. Review the choices you'd make differently.
+@complete</pre>
+<h2>Review with a specialist, then pilot</h2>
+<p>Ask someone who owns the procedure to check each path, especially the feedback. Then test the exported course with one real learner and watch where they pause. Fix that before you roll it out.</p>
+<h2>What it costs</h2>
+<p>Desktop eLearning suites are powerful but priced per author per year: Articulate 360 lists $1,449 per seat per year for an individual designer, for example. For small teams that only need branching scenarios, a one-off tool can be enough. StoryDev is US$19.99 once, with no per-learner fees. It exports HTML rather than SCORM, so check what your LMS needs first.</p></article><h2>Questions</h2><details><summary>What is a branching scenario?</summary><p>A short interactive story where the learner makes decisions and sees the consequences, with different routes and endings depending on their choices.</p></details><details><summary>How many decisions should a training scenario have?</summary><p>Three to five is a good range for one sitting of 8 to 15 minutes. Split longer topics into separate scenarios.</p></details><details><summary>Does StoryDev export SCORM?</summary><p>StoryDev exports self-contained HTML courses that run in a browser, and learners can save a result report. If your LMS requires SCORM, check whether it can host an HTML file or link before choosing a tool.</p></details><p><a href="/learn/">← All guides</a></p>
+<footer class="site">© 2026 RB Games · Cologne, Germany · <a href="/store/">Store</a> · <a href="/learn/">Learn</a> · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
+</div>
+<script type="module" src="/analytics.js"></script>
+</body></html>

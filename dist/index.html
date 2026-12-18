@@ -11,6 +11,7 @@
 <meta name="description" content="RB Games is an independent studio in Cologne. Play PERIGEE PANIC free, build branching stories and training courses with StoryDev (US$19.99, no per-player fees), and check shops before you buy with the free ShopCheck extension.">
 <meta name="theme-color" content="#070b18">
 <link rel="canonical" href="https://rbgames.dev/">
+<link rel="alternate" type="application/rss+xml" title="RB Games updates" href="/updates.xml">
 <link rel="icon" href="/assets/art/rb-games-mark.svg">
 <link rel="preload" href="/assets/fonts/orbitron-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
@@ -29,7 +30,7 @@
 {"@type":"Organization","@id":"https://rbgames.dev/#studio","name":"RB Games","url":"https://rbgames.dev/","logo":"https://rbgames.dev/assets/art/rb-games-horizontal.svg","slogan":"No Rules. Just Games.","founder":{"@type":"Person","name":"Rikki Robertson-Brown"},"address":{"@type":"PostalAddress","addressLocality":"Cologne","addressCountry":"DE"},"sameAs":["https://x.com/_RBGames","https://rb-games.itch.io/","https://www.instagram.com/rbgames.dev/","https://www.facebook.com/1rbgames/","https://www.linkedin.com/company/rb-games/"]},
 {"@type":"WebSite","@id":"https://rbgames.dev/#website","url":"https://rbgames.dev/","name":"RB Games","publisher":{"@id":"https://rbgames.dev/#studio"}},
 {"@type":["VideoGame","WebApplication"],"name":"PERIGEE PANIC: Stay In Orbit","url":"https://rbgames.dev/games/perigee-panic/","image":"https://rbgames.dev/assets/stills/perigee.webp","applicationCategory":"GameApplication","operatingSystem":"Web browser, Android","gamePlatform":["Web browser","Android"],"genre":"Arcade space shooter","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://rbgames.dev/play/"}},
-{"@type":"SoftwareApplication","name":"StoryDev Creator","url":"https://rbgames.dev/software/storydev/","image":"https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp","applicationCategory":"DesignApplication","operatingSystem":"Windows, iOS","description":"Visual editor for branching stories, visual novels and scenario-based training. Export playable HTML with no per-player fees.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","url":"https://rb-games.itch.io/storydev-vn"}},
+{"@type":"SoftwareApplication","name":"StoryDev Creator","url":"https://rbgames.dev/software/storydev/","image":"https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp","applicationCategory":"DesignApplication","operatingSystem":"Windows, macOS, Linux (ARM64), iOS","description":"Visual editor for branching stories, visual novels and scenario-based training. Export playable HTML with no per-player fees.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","url":"https://www.checkout-ds24.com/product/776758/"}},
 {"@type":"SoftwareApplication","name":"ShopCheck – Dropshipping & Return Policy Checker","url":"https://rbgames.dev/shopcheck/","image":"https://rbgames.dev/shopcheck/Promo-1400.webp","applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome","description":"Browser extension that finds a shop's return terms and warns about overseas returns, return postage, hidden fees, missing return addresses and dropshipping clues.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap"}}
 ]}
 </script>
@@ -136,7 +137,7 @@ footer a{color:var(--muted)}
 <header class="top"><div class="wrap">
   <a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
   <nav aria-label="Main">
-    <a href="#play">Games</a><a href="#storydev-creator">StoryDev</a><a href="#shopcheck-extension">ShopCheck</a><a href="#release-desk-app">Release Desk</a><a href="/services/game-development/">Services</a><a class="arcade" href="/arcade/">3D arcade ↗</a>
+    <a href="#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a><a class="arcade" href="/arcade/">3D arcade ↗</a>
   </nav>
 </div></header>
 
@@ -160,10 +161,10 @@ footer a{color:var(--muted)}
     <div class="fly-cards">
       <article class="fly-card" data-station="perigee"><div class="kicker">Free · browser &amp; Android</div><h3>PERIGEE PANIC</h3><p>Defend Earth from asteroids while gravity drags your own ship towards the planet. 1.3K plays on gd.games.</p><div class="btns"><a class="btn" href="/play/" data-commercial-action="play_click">Play free</a><a class="btn alt" href="/vr/">VR (web)</a><a class="btn alt" href="/games/perigee-panic/">More</a></div></article>
       <article class="fly-card" data-station="mechanic"><div class="kicker">Free · 50th overall, GDevelop BIG Game Jam 10</div><h3>Mechanic Panic</h3><p>Pull the junk out of PIP the robot without touching the sides, and shock him back to life when his battery fails.</p><div class="btns"><a class="btn" href="https://gd.games/rb-games/mechanic-panic" data-commercial-action="play_click">Play free</a></div></article>
-      <article class="fly-card" data-station="storydev"><div class="kicker">US$19.99 once · no per-player fees</div><h3>StoryDev Creator</h3><p>Build branching stories, visual novels and training courses on a storyboard, then export a playable HTML game to sell or share.</p><div class="btns"><a class="btn" href="https://rb-games.itch.io/storydev-vn" data-commercial-action="store_click">Buy StoryDev</a><a class="btn alt" href="https://storydev.rbgames.dev/try/" data-commercial-action="product_site_click">Try free</a></div></article>
+      <article class="fly-card" data-station="storydev"><div class="kicker">US$19.99 once · no per-player fees</div><h3>StoryDev Creator</h3><p>Build branching stories, visual novels and training courses on a storyboard, then export a playable HTML game to sell or share.</p><div class="btns"><a class="btn" href="https://www.checkout-ds24.com/product/776758/" data-commercial-action="store_click">Buy StoryDev</a><a class="btn alt" href="https://storydev.rbgames.dev/try/" data-commercial-action="product_site_click">Try free</a></div></article>
       <article class="fly-card" data-station="bellwick"><div class="kicker">Free · made with StoryDev</div><h3>The Parcel That Knocked Back</h3><p>A narrated Christmas mystery in the snowy village of Bellwick. Something inside the parcel is knocking.</p><div class="btns"><a class="btn" href="/games/bellwick/" data-commercial-action="play_click">Play free</a></div></article>
       <article class="fly-card" data-station="shopcheck"><div class="kicker">Free Chrome extension</div><h3>ShopCheck</h3><p>Reads a shop’s return terms as you browse and warns about overseas returns, return postage, fees and dropshipping clues.</p><div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a><a class="btn alt" href="/shopcheck/">How it works</a></div></article>
-      <article class="fly-card" data-station="releasedesk"><div class="kicker">For indie developers · private beta</div><h3>Release Desk</h3><p>Keep every app, game and extension in one place and release to multiple stores from one workspace.</p><div class="btns"><a class="btn" href="/software/release-desk/">See Release Desk</a><a class="btn alt" href="https://desk.rbgames.dev/#pilot">Join the pilot</a></div></article>
+      <article class="fly-card" data-station="releasedesk"><div class="kicker">For indie developers · private beta</div><h3>Release Desk</h3><p>One workspace for store listings, screenshots, versions and release steps. Private beta, planned €69.99 one-off licence.</p><div class="btns"><a class="btn" href="/software/release-desk/">See Release Desk</a><a class="btn alt" href="https://desk.rbgames.dev/#pilot">Join the pilot</a></div></article>
       <article class="fly-card" data-station="dev"><div class="kicker">In development · Unity</div><h3>Coming next</h3><p>PERIGEE PANIC: Entrega, the full 3D edition, plus Glass Half Full, a one-button flyer starring a glass of water, and Skycoat: E14.</p><div class="btns"><a class="btn alt" href="/studio/">Watch gameplay</a><a class="btn alt" href="/skycoat/">Skycoat</a></div></article>
     </div>
     <nav class="fly-dots" aria-label="Fly to">
@@ -221,14 +222,14 @@ footer a{color:var(--muted)}
       <li>Map scenes on a storyboard, or switch to script or JSON</li>
       <li>Preview instantly and export playable HTML</li>
       <li>Sell unlimited games and courses: RB Games takes 0% and charges no per-player fees</li>
-      <li>Windows download, plus the App Store version</li>
+      <li>Windows, Mac and Ubuntu ARM64 download, plus an iPhone and iPad edition</li>
     </ul>
     <div class="btns">
-      <a class="btn" href="https://rb-games.itch.io/storydev-vn" data-commercial-action="store_click">Buy StoryDev · US$19.99</a>
+      <a class="btn" href="https://www.checkout-ds24.com/product/776758/" data-commercial-action="store_click">Buy StoryDev · US$19.99</a>
       <a class="btn alt" href="https://storydev.rbgames.dev/try/" data-commercial-action="product_site_click">Make a scene free</a>
       <a class="btn alt" href="/software/storydev/interactive-training/">Training courses</a>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin-top:14px">One payment, no subscription. Also on the <a href="https://apps.apple.com/app/id6840199727">App Store</a>. Ready-made story and course packs are coming in 2027.</p>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">One payment, no subscription, plus VAT where it applies. Secure checkout by Digistore24. Also on <a href="https://rb-games.itch.io/storydev-vn">itch.io</a> and the <a href="https://apps.apple.com/app/id6840199727">App Store</a>. <a href="/store/#packs">Ready-made story and course packs</a> are now in the store.</p>
   </div>
 </div></section>
 
@@ -255,7 +256,7 @@ footer a{color:var(--muted)}
   <div>
     <div class="kicker">For indie developers · private beta</div>
     <h2>Release Desk</h2>
-    <p class="lead">One place for every app, game, extension and website you publish: the same logos, descriptions and versions everywhere, with releases to multiple stores from a single workspace.</p>
+    <p class="lead">One place for the listings, screenshots, versions and release steps of every app and game you publish. Prepare each store from the same details and see what went where. Private beta, planned €69.99 one-off licence per studio.</p>
     <div class="btns"><a class="btn" href="/software/release-desk/">See Release Desk</a><a class="btn alt" href="https://desk.rbgames.dev/#pilot">Join the pilot</a></div>
   </div>
 </div></section>
@@ -277,7 +278,7 @@ footer a{color:var(--muted)}
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <a href="/games/perigee-panic/">PERIGEE PANIC</a><a href="/software/storydev/">StoryDev</a><a href="/shopcheck/">ShopCheck</a><a href="/software/release-desk/">Release Desk</a><a href="/guides/">Player guides</a><a href="/updates.html">Updates</a><a href="/studio/">Studio</a><a href="/about.html">About</a>
+    <a href="/games/perigee-panic/">PERIGEE PANIC</a><a href="/software/storydev/">StoryDev</a><a href="/shopcheck/">ShopCheck</a><a href="/software/release-desk/">Release Desk</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/guides/">Player guides</a><a href="/updates.html">Updates</a><a href="/studio/">Studio</a><a href="/about.html">About</a>
     <a href="/services/ai-integration/">AI integration</a><a href="/services/it-automation/">IT automation</a><a href="/services/google-workspace/">Google Workspace</a><a href="/services/game-development/">Game development</a>
   </nav>
   <p class="footer-tools">© 2026 RB Games · Cologne, Germany · <a href="/website-privacy.html">Website privacy</a> · <button type="button" data-analytics-settings>Analytics settings</button> · <a href="https://x.com/_RBGames">X</a> · <a href="https://www.instagram.com/rbgames.dev/">Instagram</a></p>
@@ -285,7 +286,7 @@ footer a{color:var(--muted)}
 <script type="importmap">{"imports":{"three":"/vendor/three-r181/three.module.min.js"}}</script>
 <script type="module">
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) import('/flight3d/flight.js?v=2151a976d6').catch(e => console.warn('flight', e)); } catch (e) {}
+  try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) import('/flight3d/flight.js?v=33c10a7ea2').catch(e => console.warn('flight', e)); } catch (e) {}
 }
 </script>
 <script type="module" src="/analytics.js"></script>

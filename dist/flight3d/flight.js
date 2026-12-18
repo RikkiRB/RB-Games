@@ -343,7 +343,7 @@ const builders = {
     const desk = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.4, 2.2), new THREE.MeshStandardMaterial({ color: 0x2a3658, metalness: 0.5, roughness: 0.4 }));
     desk.position.set(0, 1.2, 0); g.add(desk);
     const scr = screen(loadTex('/assets/home-arcade/release-desk.png'), 3.6, 2.1); scr.position.set(0, 2.7, -0.6); scr.rotation.x = -0.15; g.add(scr);
-    const stores = [['Google Play', 0x34a853], ['App Store', 0x2f8cff], ['Chrome Web Store', 0xfbbc04], ['itch.io', 0xfa5c5c]];
+    const stores = [['Google Play', 0x34a853], ['App Store', 0x2f8cff], ['Chrome Web Store', 0xfbbc04], ['Edge Add-ons', 0x3bb3ff]];
     const portals = stores.map(([name, col], i) => {
       const p = new THREE.Group(); const x = (i - 1.5) * 3.2; p.position.set(x, 9, -1);
       const r = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.08, 10, 48), new THREE.MeshBasicMaterial({ color: col, toneMapped: false })); p.add(r);
