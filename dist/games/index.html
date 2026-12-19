@@ -478,6 +478,29 @@ main.wrap{position:relative}
   if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
 })();
 </script>
+<style>
+/* Support strip — the games stay free, this is the "how it's made" pitch. */
+.support{position:relative;z-index:2;margin:clamp(44px,5vw,78px) auto 0;max-width:1000px;
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,40px);flex-wrap:wrap;
+  padding:clamp(22px,2.6vw,34px) clamp(22px,2.8vw,38px);
+  border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.support h3{margin:0 0 8px;font-size:clamp(19px,1.9vw,25px);line-height:1.2}
+.support p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;max-width:56ch}
+.support .pat{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 28px;
+  border-radius:3px;background:#f96854;color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;
+  white-space:nowrap;transition:background .2s,transform .2s}
+.support .pat:hover{background:#e1543f;transform:translateY(-3px)}
+@media(max-width:620px){.support{flex-direction:column;align-items:flex-start}}
+</style>
+
+<section class="support">
+  <div>
+    <h3>The games stay free. The workings-out are on Patreon.</h3>
+    <p>No ads, no tracking and no sign-up on anything here, and that is not changing. If you want the other half — devlogs, work-in-progress builds, the assets and the things that broke — that is where it goes.</p>
+  </div>
+  <a class="pat" href="https://www.patreon.com/c/Rbgames" rel="noopener">Support on Patreon</a>
+</section>
+
 </main>
 </div>
 
