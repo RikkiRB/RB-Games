@@ -4,6 +4,7 @@ window.FX=(function(){
 const COLS=['#ee4b3a','#f58a2e','#f2c230','#35b9a2','#4d86e8','#a56fdd'];
 const CAP=440;
 let cv,cx,stage,W=0,H=0,dpr=1,parts=[],notes=[],raf=0,last=0,calm=false;
+const M=80;   // the canvas overhangs the stage by this much on every side, so pops burst out over the border
 try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 
 function mount(s){
@@ -15,14 +16,14 @@ function mount(s){
 function resize(){
   if(!stage||!cv)return;
   const r=stage.getBoundingClientRect();
-  dpr=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height;
+  dpr=Math.min(2,window.devicePixelRatio||1); W=r.width+2*M; H=r.height+2*M;
   cv.width=Math.max(1,Math.round(W*dpr)); cv.height=Math.max(1,Math.round(H*dpr));
   cv.style.width=W+'px'; cv.style.height=H+'px'; cx.setTransform(dpr,0,0,dpr,0,0);
 }
 // Where a bubble sits, in canvas coordinates.
 function spot(elm){
   const a=elm.getBoundingClientRect(), b=stage.getBoundingClientRect();
-  return {x:a.left+a.width/2-b.left, y:a.top+a.height/2-b.top, r:a.width/2};
+  return {x:a.left+a.width/2-b.left+M, y:a.top+a.height/2-b.top+M, r:a.width/2};
 }
 function colOf(elm){ const c=+getComputedStyle(elm).getPropertyValue('--c'); return COLS[c]||'#fff'; }
 
