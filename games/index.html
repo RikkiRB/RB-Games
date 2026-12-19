@@ -129,7 +129,33 @@ nav a:hover{color:var(--yellow)}
 
 .facts b.hot{border-color:var(--teal);color:var(--teal);background:#35b9a214}
 </style>
+
+<style>
+/* Chalk annotation joining the StoryDev poster to the two games built with it.
+   The paths are computed from the real element boxes and redrawn on resize,
+   so they stay attached at every width instead of drifting apart. */
+main.wrap{position:relative}
+#chalk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;
+  color:#e9e2d4;opacity:0}
+#chalk.on{opacity:1;transition:opacity .5s ease}
+#chalk path.line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:10 8;opacity:.52;filter:url(#rough)}
+#chalk text{fill:currentColor;opacity:.62;font-family:var(--display),system-ui,sans-serif;
+  font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){#chalk.on{transition:none}}
+</style>
 <main class="wrap">
+<svg id="chalk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <marker id="chalkhead" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0.5,1 L9,5 L0.5,9" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>
+    </marker>
+  </defs>
+</svg>
+
 <section class="hero">
   <p class="eyebrow"><i></i> FREE / NO DOWNLOAD / NO SIGN-UP</p>
   <h1>THE GAMES<br><span>ROOM.</span></h1>
@@ -342,6 +368,56 @@ nav a:hover{color:var(--yellow)}
   </div>
 </section>
 
+
+<script>
+/* Joins the StoryDev poster to Clive Coot and Bellwick with a chalk line.
+   Everything is measured live, so the line meets its card at any width. */
+(function(){
+  var main=document.querySelector('main.wrap'), svg=document.getElementById('chalk');
+  if(!main||!svg)return;
+  var poster=document.querySelector('.poster');
+  var cards=['clive-coot','bellwick'].map(function(s){
+    var u=document.querySelector('[data-game="'+s+'"]'); return u&&u.querySelector('.cab')||u; }).filter(Boolean);
+  if(!poster||!cards.length)return;
+
+  function draw(){
+    [].slice.call(svg.querySelectorAll('.drawn')).forEach(function(n){n.remove();});
+    var m=main.getBoundingClientRect();
+    svg.setAttribute('viewBox','0 0 '+Math.round(m.width)+' '+Math.round(m.height));
+    var p=poster.getBoundingClientRect();
+    var ox=p.left-m.left+p.width/2, oy=p.top-m.top+2;           // right on the poster's top edge
+    var narrow=m.width<700;
+
+    cards.forEach(function(c,i){
+      var r=c.getBoundingClientRect();
+      var tx=r.left-m.left+r.width*(narrow?0.5:(i?0.70:0.30));
+      var ty=r.bottom-m.top+8;                                   // just under the card
+      var spread=narrow?Math.min(ox-8,m.width*0.40):210;
+      var sx=ox+(i?spread:-spread);                              // spread so they clear the label
+      var mx=(sx+tx)/2 + (i?70:-70), my=(oy+ty)/2;               // bow the curve outwards
+      var d='M'+sx.toFixed(1)+','+oy.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+tx.toFixed(1)+','+ty.toFixed(1);
+      var el=document.createElementNS('http://www.w3.org/2000/svg','path');
+      el.setAttribute('d',d); el.setAttribute('class','line drawn');
+      el.setAttribute('marker-end','url(#chalkhead)');
+      svg.appendChild(el);
+    });
+
+    var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('class','drawn'); t.setAttribute('text-anchor','middle');
+    t.setAttribute('x',ox.toFixed(1)); t.setAttribute('y',(oy-16).toFixed(1));
+    t.setAttribute('transform','rotate(-1.6 '+ox.toFixed(1)+' '+(oy-16).toFixed(1)+')');
+    t.textContent='made with StoryDev';
+    svg.appendChild(t);
+    svg.classList.add('on');
+  }
+
+  var t=null;
+  function queue(){ clearTimeout(t); t=setTimeout(draw,120); }
+  if(document.readyState==='complete')draw(); else addEventListener('load',draw);
+  addEventListener('resize',queue);
+  if(window.ResizeObserver)new ResizeObserver(queue).observe(main);
+})();
+</script>
 </main>
 </div>
 
