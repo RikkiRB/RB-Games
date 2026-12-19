@@ -232,6 +232,7 @@ main.wrap{position:relative}
 .sect h2{font-size:clamp(26px,3.4vw,40px)}
 .sect span{font-size:11px;letter-spacing:1.6px;color:var(--muted)}
 .featured .cabs{grid-template-columns:1fr}
+.cabs.featured{grid-template-columns:1fr;gap:clamp(26px,3.4vw,52px)}
 .featured .unit{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch}
 .featured .plaque{margin:0;border-radius:0 14px 14px 0;border-top:1px solid var(--line);border-left:0;display:flex;flex-direction:column;justify-content:center}
 .featured .cab{border-radius:30px 10px 10px 30px}
@@ -241,7 +242,7 @@ main.wrap{position:relative}
 .mytime{margin:12px 0 0;font-size:12px;color:var(--accent);letter-spacing:.3px}
 </style>
 
-<div class="sect"><h2>FEATURED GAME</h2><span>PLAYING NOW</span></div>
+<div class="sect"><h2>FEATURED GAMES</h2><span>PLAYING NOW</span></div>
 <style>
 .mlogo{background:#141922 !important;padding:10px 16px 8px}
 .mlogo img{width:min(260px,70%);height:auto;display:block;margin:auto}
@@ -262,6 +263,26 @@ main.wrap{position:relative}
       <p class="hook">Help Nell and Pip find three missing notes before midnight.</p>
       <p class="desc">Chapter II of Bellwick. Search each picture for clues, find a note hidden in each of three shops, then ring the tower bells — the last ten seconds count down to midnight. Alba narrates, and you can switch the narration off.</p>
       <p class="meta">192 KB · narrated, and the narration can be turned off</p>
+      <ul class="plats" aria-label="Platforms"><li class="on"><b>Web</b><i>playable now</i></li><li class=""><b>iOS</b><i>pending</i></li><li class=""><b>Android</b><i>pending</i></li><li class=""><b>Windows</b><i>pending</i></li><li class=""><b>macOS</b><i>pending</i></li><li class=""><b>Linux</b><i>pending</i></li></ul>
+      <p class="mytime" hidden></p>
+      <span class="cta">Play<em>▸</em></span>
+    </div>
+  </div>
+  <div class="unit" style="--accent:var(--yellow)" data-game="abc-pop-along">
+    <a class="cab cab-link" href="/games/abc-pop-along/" aria-label="Play ABC Pop-Along">
+      <div class="marquee mlogo"><img src="abc-logo.svg" alt="ABC Pop-Along" width="900" height="440" loading="lazy" decoding="async"></div>
+      <div class="screenwrap"><div class="screen"><video class="live" autoplay muted loop playsinline preload="none" poster="abc-pop-along.webp" width="960" height="600" aria-label="ABC Pop-Along being played: letters popping in time with confetti bursts"><source src="abc-loop.webm" type="video/webm"><source src="abc-loop.mp4" type="video/mp4"></video><div class="scan"></div><span class="badge">AGES 2–6</span></div></div>
+      <div class="panel">
+        <span class="stick" aria-hidden="true"><i></i><b></b></span>
+        <span class="btns" aria-hidden="true"><s style="background:radial-gradient(circle at 34% 30%,#ffe08a,#ffc93c)"></s><s style="background:radial-gradient(circle at 34% 30%,#7fe3d2,#35b9a2)"></s><s style="background:radial-gradient(circle at 34% 30%,#c7a4f0,#a56fdd)"></s></span>
+        <span class="coin">FREE PLAY</span>
+      </div>
+    </a>
+    <div class="plaque">
+      <div class="tags"><span class="tag">MUSIC</span><span class="tag">TOUCH</span><span class="tag">AGES 2–6</span></div>
+      <p class="hook">Pop each letter in time with the alphabet song.</p>
+      <p class="desc">A rainbow pop-it board with all 26 letters. The timing window is wide and forgiving on purpose, so small fingers still score. Three speeds, a free-play mode with no timer, a combo chain that multiplies your score up to five times, four toy bubbles that twinkle, chime and drum, and sixteen pointing hands to pick from — paws, a lizard, a tentacle, a robot and five skin tones.</p>
+      <p class="meta">81 KB · built for touch · no ads, no tracking, no sign-up</p>
       <ul class="plats" aria-label="Platforms"><li class="on"><b>Web</b><i>playable now</i></li><li class=""><b>iOS</b><i>pending</i></li><li class=""><b>Android</b><i>pending</i></li><li class=""><b>Windows</b><i>pending</i></li><li class=""><b>macOS</b><i>pending</i></li><li class=""><b>Linux</b><i>pending</i></li></ul>
       <p class="mytime" hidden></p>
       <span class="cta">Play<em>▸</em></span>
@@ -293,26 +314,6 @@ main.wrap{position:relative}
 
 <div class="sect"><h2>MORE GAMES</h2><span>ALL FREE</span></div>
 <section class="cabs">
-  <div class="unit" style="--accent:var(--yellow)" data-game="abc-pop-along">
-    <a class="cab cab-link" href="/games/abc-pop-along/" aria-label="Play ABC Pop-Along">
-      <div class="marquee mlogo"><img src="abc-logo.svg" alt="ABC Pop-Along" width="900" height="440" loading="lazy" decoding="async"></div>
-      <div class="screenwrap"><div class="screen"><video class="live" autoplay muted loop playsinline preload="none" poster="abc-pop-along.webp" width="960" height="600" aria-label="ABC Pop-Along being played: letters popping in time with confetti bursts"><source src="abc-loop.webm" type="video/webm"><source src="abc-loop.mp4" type="video/mp4"></video><div class="scan"></div><span class="badge">AGES 2–6</span></div></div>
-      <div class="panel">
-        <span class="stick" aria-hidden="true"><i></i><b></b></span>
-        <span class="btns" aria-hidden="true"><s style="background:radial-gradient(circle at 34% 30%,#ffe08a,#ffc93c)"></s><s style="background:radial-gradient(circle at 34% 30%,#7fe3d2,#35b9a2)"></s><s style="background:radial-gradient(circle at 34% 30%,#c7a4f0,#a56fdd)"></s></span>
-        <span class="coin">FREE PLAY</span>
-      </div>
-    </a>
-    <div class="plaque">
-      <div class="tags"><span class="tag">MUSIC</span><span class="tag">TOUCH</span><span class="tag">AGES 2–6</span></div>
-      <p class="hook">Pop each letter in time with the alphabet song.</p>
-      <p class="desc">A rainbow pop-it board with all 26 letters. The timing window is wide and forgiving on purpose, so small fingers still score. Three speeds, a free-play mode with no timer, a combo chain that multiplies your score up to five times, four toy bubbles that twinkle, chime and drum, and sixteen pointing hands to pick from — paws, a lizard, a tentacle, a robot and five skin tones.</p>
-      <p class="meta">81 KB · built for touch · no ads, no tracking, no sign-up</p>
-      <ul class="plats" aria-label="Platforms"><li class="on"><b>Web</b><i>playable now</i></li><li class=""><b>iOS</b><i>pending</i></li><li class=""><b>Android</b><i>pending</i></li><li class=""><b>Windows</b><i>pending</i></li><li class=""><b>macOS</b><i>pending</i></li><li class=""><b>Linux</b><i>pending</i></li></ul>
-      <p class="mytime" hidden></p>
-      <span class="cta">Play<em>▸</em></span>
-    </div>
-  </div>
   <div class="unit" style="--accent:var(--red)" data-game="clive">
     <a class="cab cab-link" href="/games/clive/" aria-label="Play Clive Coot">
       <div class="marquee"><h2>CLIVE COOT</h2></div>
