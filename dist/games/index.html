@@ -204,13 +204,28 @@ main.wrap{position:relative}
 @keyframes roll{to{background-position:0 48px,0 0}}
 .badge{position:absolute;top:9px;left:9px;background:#101216e6;border:1px solid #ffffff2e;border-radius:30px;
   font-size:9px;font-weight:700;letter-spacing:1.3px;padding:5px 11px}
-.panel{margin-top:12px;border-radius:12px 12px 0 0;padding:14px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:linear-gradient(180deg,#323948,#232935);box-shadow:inset 0 1px 0 #ffffff1c}
+.panel{margin-top:12px;border-radius:12px 12px 0 0;padding:15px 16px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(180deg,#323948,#232935);
+  /* The deck lies back into the cabinet. .cab keeps a 3D context, so this shares
+     the same perspective as the cabinet itself and tilts with it on hover. */
+  transform:perspective(820px) rotateX(12deg);transform-origin:top center;
+  box-shadow:inset 0 2px 0 #ffffff2e, inset 0 18px 26px -16px #000c,
+             inset 0 -10px 16px -12px #000a, 0 10px 18px -12px #000b}
 .stick{width:34px;height:34px;position:relative;flex:none}
-.stick i{position:absolute;left:12px;top:8px;width:10px;height:22px;border-radius:5px;background:#5a6477}
-.stick b{position:absolute;left:3px;top:-6px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff7a70,var(--red));box-shadow:0 3px 7px #0008}
-.btns{display:flex;gap:9px}
-.btns s{display:block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 5px #0006,0 2px 5px #0007}
+/* the dish the shaft comes up through, cut into the deck */
+.stick::before{content:"";position:absolute;left:0;top:5px;width:34px;height:25px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 38%,#12161d,#1d232e);
+  box-shadow:inset 0 4px 7px -1px #000d, inset 0 -2px 3px #ffffff0f, 0 1px 0 #ffffff16}
+.stick i{position:absolute;left:12px;top:6px;width:10px;height:23px;border-radius:5px;z-index:2;
+  background:linear-gradient(90deg,#434c5d,#6d7889,#434c5d)}
+.stick b{position:absolute;left:3px;top:-8px;width:28px;height:28px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 34% 28%,#ff8e85,var(--red));
+  box-shadow:0 5px 10px -2px #000b, inset 0 -3px 6px -1px #0007, inset 0 2px 3px #ffffff4d}
+.btns{display:flex;gap:11px}
+/* each button sits down inside a hole punched through the deck */
+.btns s{display:block;width:22px;height:22px;border-radius:50%;
+  box-shadow:0 0 0 3.5px #151a23, 0 0 0 4.5px #ffffff12,
+             inset 0 4px 6px -2px #ffffff45, inset 0 -5px 7px -2px #000b}
 .coin{font-size:9px;letter-spacing:1.4px;color:#8f99ab;white-space:nowrap}
 .plaque{position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:18px 18px 20px;margin:0 14px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
