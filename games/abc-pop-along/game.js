@@ -31,7 +31,7 @@ function showBest(){ $('best').textContent=best?'Best '+best:''; }
 // ---- Sound (all synthesised, no audio files)
 const hz=m=>440*Math.pow(2,(m-69)/12);
 function audio(){
-  if(!ctx){const A=window.AudioContext||window.webkitAudioContext; if(!A)return null; ctx=new A();}
+  if(!ctx){const A=window.AudioContext||window.webkitAudioContext; if(!A)return null; ctx=new A(); decodeAll();}
   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
   return ctx;
 }
@@ -82,27 +82,54 @@ function learn(raw){
 //   {"file":"letters.mp3","clips":{"A":[start,length], ...}}   (one recording, 26 marked clips)
 // or {"files":{"A":"A.mp3", ...}}                               (26 separate files)
 // With no such file the game simply plays the tune without voices.
-const VOX={on:false,buf:null,clips:null,solo:null};
-async function loadVoices(){
-  if(VOX.on||VOX.tried)return; VOX.tried=true;
-  try{
-    const r=await fetch('voices/letters.json',{cache:'no-store'}); if(!r.ok)return;
-    const m=await r.json(), get=async u=>ctx.decodeAudioData(await (await fetch('voices/'+u)).arrayBuffer());
-    if(m.file){ VOX.buf=await get(m.file); VOX.clips=m.clips||{}; }
-    else if(m.files){ VOX.solo={}; await Promise.all(Object.keys(m.files).map(async k=>{ VOX.solo[k]=await get(m.files[k]); })); }
-    else return;
-    VOX.on=true;
-  }catch(e){}
+const VOX={on:false,buf:null,clips:null,solo:null};   // the 26 sung letters
+const CD ={on:false,buf:null,clips:null,solo:null};   // the spoken count-in
+const CD_WORDS=['3','2','1','go'];
+// voices/countdown.json holds children counting the game in, either
+//   {"file":"countdown.mp3","clips":{"3":[start,len],"2":[...],"1":[...],"go":[...]}}
+// or {"files":{"3":"3.mp3","2":"2.mp3","1":"1.mp3","go":"go.mp3"}}
+// Bytes are fetched the moment the page loads, so the very first count-in is never silent;
+// they are decoded as soon as an AudioContext exists (which needs a tap first on iOS).
+const RAW={};
+async function prefetch(){
+  for(const [key,file] of [['vox','letters.json'],['cd','countdown.json']]){
+    try{
+      const r=await fetch('voices/'+file,{cache:'no-store'}); if(!r.ok)continue;
+      const m=await r.json(), bytes={};
+      const grab=async u=>{ const q=await fetch('voices/'+u); if(!q.ok)throw 0; return q.arrayBuffer(); };
+      if(m.file)bytes[m.file]=await grab(m.file);
+      else if(m.files)await Promise.all(Object.values(m.files).map(async u=>{ bytes[u]=await grab(u); }));
+      else continue;
+      RAW[key]={m,bytes};
+    }catch(e){}
+  }
+  decodeAll();
 }
+async function decodeAll(){
+  if(!ctx)return;
+  for(const [key,T] of [['vox',VOX],['cd',CD]]){
+    const R=RAW[key]; if(!R||T.on||T.busy)continue; T.busy=true;
+    try{
+      const dec=async u=>ctx.decodeAudioData(R.bytes[u].slice(0));
+      if(R.m.file){ T.buf=await dec(R.m.file); T.clips=R.m.clips||{}; }
+      else { T.solo={}; await Promise.all(Object.entries(R.m.files).map(async ([k,u])=>{ T.solo[k]=await dec(u); })); }
+      T.on=true;
+    }catch(e){}
+    T.busy=false;
+  }
+}
+function loadVoices(){ decodeAll(); }
 // Sings one letter. Returns false when no recording is loaded, so the caller can fall back to the tune.
-function say(letter,when,out,vol){
-  if(!VOX.on)return false;
+function play(T,key,when,out,vol){
+  if(!T.on)return false;
   const g=ctx.createGain(); g.gain.value=vol===undefined?1:vol; g.connect(out||ctx.destination);
   const s=ctx.createBufferSource();
-  if(VOX.solo){ const b=VOX.solo[letter]; if(!b)return false; s.buffer=b; s.connect(g); s.start(when||ctx.currentTime); }
-  else{ const c=VOX.clips[letter]; if(!c)return false; s.buffer=VOX.buf; s.connect(g); s.start(when||ctx.currentTime,c[0],c[1]); }
+  if(T.solo){ const b=T.solo[key]; if(!b)return false; s.buffer=b; s.connect(g); s.start(when||ctx.currentTime); }
+  else{ const c=T.clips[key]; if(!c)return false; s.buffer=T.buf; s.connect(g); s.start(when||ctx.currentTime,c[0],c[1]); }
   return true;
 }
+function say(letter,when,out,vol){ return play(VOX,letter,when,out,vol); }
+function countIn(word,when,out){ return play(CD,word,when,out,1); }
 function sparkle(){                                   // a small chime on a perfect press
   if(!ctx)return; const t=ctx.currentTime;
   [1568,2093,2637].forEach((f,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain();
@@ -250,7 +277,8 @@ function start(){
   hud(); clockOff=null; syncClock();
   if(run.mode==='music'){
     const t0=run.t0=ctx.currentTime+.15+4*spb;
-    for(let i=0;i<4;i++)tick(t0-(4-i)*spb,.12,run.out);                       // count-in
+    for(let i=0;i<4;i++){ const ct=t0-(4-i)*spb;                               // count-in: 3, 2, 1, Go!
+      if(!countIn(CD_WORDS[i],ct,run.out))tick(ct,.12,run.out); }
     const mel=VOX.on?.1:.2;                                                   // voices lead when they are loaded
     for(const n of SONG)tone(n.m,t0+n.b*spb,n.d*spb,mel,run.out);             // melody
     BASS.forEach((m,i)=>tone(m,t0+i*2*spb,1.6*spb,.16,run.out));             // bass
@@ -385,7 +413,7 @@ $('tempoSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); 
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&run)stop(false); });
 addEventListener('resize',()=>fingerTo(fingerAt));
 
-function boot(d){ FX.mount($('stage')); buildPicker(); if(d&&d.hand)handId=d.hand; setHand(handId,false); if(d&&d.mode)state.mode=d.mode==='free'?'free':'music'; if(d&&[72,100,126].includes(d.bpm))state.bpm=d.bpm; paint(); showBest(); fingerTo(null); }
+function boot(d){ FX.mount($('stage')); prefetch(); buildPicker(); if(d&&d.hand)handId=d.hand; setHand(handId,false); if(d&&d.mode)state.mode=d.mode==='free'?'free':'music'; if(d&&[72,100,126].includes(d.bpm))state.bpm=d.bpm; paint(); showBest(); fingerTo(null); }
 const hot=window.claude&&window.claude.hot;
 if(hot){ hot.snapshot&&hot.snapshot(()=>({mode:state.mode,bpm:state.bpm,hand:handId})); }
 if(hot&&hot.ready)hot.ready(boot); else boot((hot&&hot.data)||{});
