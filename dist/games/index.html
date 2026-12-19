@@ -236,6 +236,21 @@ main.wrap{position:relative}
 .featured .unit{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch}
 .featured .plaque{margin:0;border-radius:0 14px 14px 0;border-top:1px solid var(--line);border-left:0;display:flex;flex-direction:column;justify-content:center}
 .featured .cab{border-radius:30px 10px 10px 30px}
+/* A featured block is twice the size of a card, so its type has to scale with it;
+   at card sizes the content floats in the middle and leaves dead space. */
+.featured .plaque{padding:clamp(26px,2.8vw,46px) clamp(24px,2.6vw,44px)}
+.featured .tags{margin-bottom:18px}
+.featured .tag{font-size:11px;padding:5px 12px}
+.featured .hook{font-size:clamp(21px,2.25vw,31px);line-height:1.2;letter-spacing:-.2px}
+.featured .desc{font-size:clamp(15px,1.2vw,17px);line-height:1.62;margin-top:16px;max-width:48ch}
+.featured .meta{font-size:13px;margin-top:18px}
+.featured .plats{margin-top:24px;gap:8px}
+.featured .plats li{padding:8px 12px}
+.featured .plats li b{font-size:12px}
+.featured .plats li i{font-size:9.5px}
+.featured .cta{min-height:56px;padding:15px 34px;font-size:15px;margin-top:28px}
+@media(max-width:860px){.featured .plaque{padding:24px 20px 26px}
+ .featured .hook{font-size:20px}.featured .desc{font-size:15px;max-width:none}}
 @media(max-width:860px){.featured .unit{grid-template-columns:1fr}
  .featured .plaque{border-radius:0 0 14px 14px;border-left:1px solid var(--line);margin:0 14px}
  .featured .cab{border-radius:30px 30px 10px 10px}}
