@@ -50,6 +50,12 @@ function tick(t,vol,out){
   g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+.03);
   o.connect(g); g.connect(out||ctx.destination); o.start(t); o.stop(t+.04);
 }
+const BUBS=['bA','bB','bC'];
+function popLogo(id){                                  // a logo bubble pops, like a real one
+  const b=document.getElementById(id); if(!b)return;
+  b.classList.remove('pop'); void b.getBoundingClientRect(); b.classList.add('pop');
+  popSound();
+}
 function popSound(){
   if(!ctx)return; const t=ctx.currentTime, o=ctx.createOscillator(), g=ctx.createGain();
   o.frequency.setValueAtTime(560,t); o.frequency.exponentialRampToValueAtTime(130,t+.07);
@@ -282,7 +288,11 @@ function start(){
   if(run.mode==='music'){
     const t0=run.t0=ctx.currentTime+.15+4*spb;
     for(let i=0;i<4;i++){ const ct=t0-(4-i)*spb;                               // count-in: 3, 2, 1, Go!
-      if(!countIn(CD_WORDS[i],ct,run.out))tick(ct,.12,run.out); }
+      if(!countIn(CD_WORDS[i],ct,run.out))tick(ct,.12,run.out);
+      const at=Math.max(0,(ct-ctx.currentTime)*1000), r=run;
+      if(i<3) setTimeout(()=>{ if(run===r)popLogo(BUBS[i]); },at);            // A, B, C pop on 3, 2, 1
+      else BUBS.forEach((id,k)=>setTimeout(()=>{ if(run===r)popLogo(id); },at+k*80));  // all three on Go!
+    }
     const mel=VOX.on?.1:.2;                                                   // voices lead when they are loaded
     for(const n of SONG)tone(n.m,t0+n.b*spb,n.d*spb,n.l?mel*.42:mel,run.out);  // melody; pressed notes sit back so your press leads
     BASS.forEach((m,i)=>tone(m,t0+i*2*spb,1.6*spb,.16,run.out));             // bass
