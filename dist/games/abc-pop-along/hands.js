@@ -23,6 +23,10 @@ const LIST=[
  {id:'mons',  kind:'fuzzy',    name:'Friendly monster',skin:'#9a6ae0', fur:'#7d4fc4', pad:'#e7d6ff', claw:'#fff4d6'}
 ];
 const none=' stroke="none"';
+// knuckles sit behind the palm, so they take a darker shade of the skin
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);
+  const r=Math.round((n>>16&255)*f), g=Math.round((n>>8&255)*f), b=Math.round((n&255)*f);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);};
 // a furry sleeve: scalloped top edge where the limb meets the hand
 const legFur=d=>`<path d="M46 198 L46 168 q0 -12 14 -12 l48 0 q14 0 14 12 l0 30" fill="${d.fur}"/>`+
   `<path d="M44 170 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0 q8 -10 16 0 l0 10 l-80 0 Z" fill="${d.fur}"/>`;
@@ -31,8 +35,9 @@ const BODY={
  // ---- human: a glove or a hand, five skin tones
  human:d=>`<rect x="44" y="160" width="72" height="36" fill="${d.cuff}"/>`+
   `<rect x="33" y="142" width="92" height="24" rx="11" fill="${d.band}"/>`+
-  `<rect x="70" y="62" width="19" height="36" rx="9"/><rect x="88" y="66" width="18" height="34" rx="9"/>`+
-  `<rect x="105" y="73" width="16" height="30" rx="8"/>`+
+  `<g fill="${shade(d.skin,.86)}">`+
+  `<rect x="70" y="70" width="19" height="32" rx="9"/><rect x="88" y="74" width="18" height="30" rx="9"/>`+
+  `<rect x="105" y="80" width="16" height="27" rx="8"/></g>`+
   `<path d="M34 96 Q34 80 50 80 L104 84 Q122 86 122 102 L120 132 Q118 148 102 148 L52 148 Q34 148 34 130 Z"/>`+
   `<rect x="37" y="6" width="30" height="104" rx="15"/>`+
   `<rect x="39.5" y="84" width="25" height="30"${none}/>`+

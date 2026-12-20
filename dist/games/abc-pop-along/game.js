@@ -4,7 +4,7 @@ const SONG=[
  N(0,1,60,'A'),N(1,1,60,'B'),N(2,1,67,'C'),N(3,1,67,'D'),N(4,1,69,'E'),N(5,1,69,'F'),N(6,2,67,'G'),
  N(8,1,65,'H'),N(9,1,65,'I'),N(10,1,64,'J'),N(11,1,64,'K'),N(12,.5,62,'L'),N(12.5,.5,62,'M'),N(13,.5,62,'N'),N(13.5,.5,62,'O'),N(14,2,60,'P'),
  N(16,1,67,'Q'),N(17,1,67,'R'),N(18,2,65,'S'),N(20,1,64,'T'),N(21,1,64,'U'),N(22,2,62,'V'),
- N(24,1,67,'W'),N(25,1,67),N(26,2,65,'X'),N(28,1,64,'Y'),N(29,1,64),N(30,2,62,'Z'),
+ N(24,1,67,'W'),N(25,1,67,'X'),N(26,2,65),N(28,1,64,'Y'),N(29,1,64),N(30,2,62,'Z'),
  N(32,1,60),N(33,1,60),N(34,1,67),N(35,1,67),N(36,1,69),N(37,1,69),N(38,2,67),
  N(40,1,65),N(41,1,65),N(42,1,64),N(43,1,64),N(44,1,62),N(45,1,62),N(46,2,60)
 ];
@@ -14,8 +14,9 @@ const OUTRO=SONG.filter(n=>n.b>=32);
 const END_BEAT=48, LEAD=2;
 // Combo chain: every 5 in a row steps the multiplier up, and every point scored is multiplied by it.
 const TIERS=[5,10,15,20];
+const RUN5=['L','M','N','O','P'], RUN5_BONUS=500;        // sung so fast it sounds like one letter: pop all five clean for the bonus
 const multOf=c=>c>=20?5:c>=15?4:c>=10?3:c>=5?2:1;
-const MAX_SCORE=8400;                                  // 4x100 + 5x200 + 5x300 + 5x400 + 7x500
+const MAX_SCORE=8900;                                  // 4x100 + 5x200 + 5x300 + 5x400 + 7x500, + 500 L-M-N-O-P
 const CHEER={2:'WOW!',3:'SUPER!',4:'AMAZING!',5:'BRILLIANT!'};                    // ring starts closing 2 beats ahead
 const BASS=[36,36,41,36, 41,36,43,36, 36,41,36,43, 36,41,36,43, 36,36,41,36, 41,36,43,36]; // one per 2 beats
 // Timing windows in seconds, measured after latency correction. Wide on purpose (kindergarten), and wider on the late side.
@@ -91,8 +92,11 @@ const CD_WORDS=['3','2','1','go'];
 // Bytes are fetched the moment the page loads, so the very first count-in is never silent;
 // they are decoded as soon as an AudioContext exists (which needs a tap first on iOS).
 const RAW={};
+const VOICE_PACK=true;         // voices/ holds the spoken letters
+const PACKS=[['vox','letters.json']];   // add ['cd','countdown.json'] when a count-in pack exists
 async function prefetch(){
-  for(const [key,file] of [['vox','letters.json'],['cd','countdown.json']]){
+  if(!VOICE_PACK)return;       // no pack shipped: melody and ticks only
+  for(const [key,file] of PACKS){
     try{
       const r=await fetch('voices/'+file,{cache:'no-store'}); if(!r.ok)continue;
       const m=await r.json(), bytes={};
@@ -269,7 +273,7 @@ function start(){
   if(!audio()){ feedback('No sound here',''); return; }
   clearBoard(); FX.clear(); loadVoices();
   const spb=60/state.bpm;
-  run={mode:state.mode,spb,done:new Array(26).fill(false),left:26,score:0,combo:0,maxCombo:0,mult:1,bestMult:1,perfect:0,good:0,miss:0,out:ctx.createGain(),t0:0,ending:false,
+  run={mode:state.mode,spb,done:new Array(26).fill(false),left:26,score:0,combo:0,maxCombo:0,mult:1,bestMult:1,perfect:0,good:0,miss:0,got:{},run5:false,out:ctx.createGain(),t0:0,ending:false,
        early:Math.min(GOOD_EARLY,.8*spb),late:Math.min(GOOD_LATE,.95*spb)};
   run.out.connect(ctx.destination);
   $('result').hidden=true; $('setup').hidden=true;
@@ -280,7 +284,7 @@ function start(){
     for(let i=0;i<4;i++){ const ct=t0-(4-i)*spb;                               // count-in: 3, 2, 1, Go!
       if(!countIn(CD_WORDS[i],ct,run.out))tick(ct,.12,run.out); }
     const mel=VOX.on?.1:.2;                                                   // voices lead when they are loaded
-    for(const n of SONG)tone(n.m,t0+n.b*spb,n.d*spb,mel,run.out);             // melody
+    for(const n of SONG)tone(n.m,t0+n.b*spb,n.d*spb,n.l?mel*.42:mel,run.out);  // melody; pressed notes sit back so your press leads
     BASS.forEach((m,i)=>tone(m,t0+i*2*spb,1.6*spb,.16,run.out));             // bass
     for(let b=0;b<END_BEAT;b++)tick(t0+b*spb,b%2?.02:.035,run.out);           // soft pulse
     fingerTo(el.A);
@@ -312,8 +316,16 @@ function result(r){
   box.innerHTML='<div class="stars">'+'★'.repeat(stars)+'<s>'+'★'.repeat(3-stars)+'</s></div>'+
     '<p><b>'+r.score+'</b> of '+MAX_SCORE+' points</p>'+
     '<p>longest combo <b>'+r.maxCombo+'</b> · best multiplier <b>x'+r.bestMult+'</b></p>'+
-    '<p>'+r.perfect+' perfect · '+r.good+' great · '+r.miss+' not pressed</p>';
+    '<p>'+r.perfect+' perfect · '+r.good+' great · '+r.miss+' not pressed</p>'+
+    (r.run5?'<p class="bonus">Elemenopee bonus <b>+'+RUN5_BONUS+'</b></p>':'');
   feedback(stars===3?'Brilliant!':stars===2?'Nice!':'Keep going!',stars===1?'good':'perfect');
+}
+function run5(){                                      // L-M-N-O-P popped clean, all five
+  run.run5=true; run.score+=RUN5_BONUS;
+  FX.banner('ELEMENOPEE!'); feedback('ELEMENOPEE!','perfect');
+  if(ctx){ const t=ctx.currentTime;
+    [74,78,81,86].forEach((m,i)=>tone(m,t+i*.075,.32,.19,run.out)); }
+  buzz([0,30,40,30,40,70]);
 }
 function judge(kind,n){
   const b=el[n.l];
@@ -328,7 +340,9 @@ function judge(kind,n){
     const m=multOf(run.combo), up=m>run.mult;
     run.mult=m; run.bestMult=Math.max(run.bestMult,m);
     run.score+=(kind==='perfect'?100:50)*m;             // every point rides the multiplier
-    b.classList.add('in'); popSound(); fingerTo(b,true); say(n.l,0,run.out);
+    b.classList.add('in'); popSound(); fingerTo(b,true);
+    tone(n.m,ctx.currentTime,n.d*run.spb,VOX.on?.12:.26,run.out);   // your press plays the tune
+    say(n.l,0,run.out);
     const strong=kind==='perfect'?2:1;
     FX.burst(b,up?2.5:strong); FX.letter(b,n.l,strong);
     if(kind==='perfect'){ sparkle(); buzz(18); } else buzz(10);
@@ -336,6 +350,8 @@ function judge(kind,n){
     if(up){ multAnim('up'); tierSound(m); FX.banner(CHEER[m]+'  x'+m); buzz([0,20,40,30]); }
     else if(run.combo===26)FX.banner('ALL 26!');
   }
+  run.got[n.l]=kind;
+  if(kind!=='miss'&&n.l==='P'&&RUN5.every(l=>run.got[l]&&run.got[l]!=='miss'))run5();
   run.done[n.i]=true; run.left--; hud();
 }
 function press(letter,e){

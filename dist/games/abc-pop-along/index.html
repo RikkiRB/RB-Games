@@ -113,6 +113,8 @@ h1 span{font-size:18px;font-weight:600;margin-left:8px;letter-spacing:0}
 #go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 #go.stop{background:var(--c1)}
 #tip{margin:0;font-size:14px;color:var(--soft);text-align:center}
+#credit{margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--soft);opacity:.62;text-align:center}
+#credit a{color:inherit}
 #pickLabel{margin:8px 0 5px;font-size:13px;color:var(--soft)}
 #handPick{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 #handPick button{aspect-ratio:1;min-height:36px;border:2px solid var(--line);background:transparent;border-radius:10px;padding:2px;display:grid;place-items:center;overflow:hidden}
@@ -122,6 +124,7 @@ h1 span{font-size:18px;font-weight:600;margin-left:8px;letter-spacing:0}
 #result .stars{font-size:38px;letter-spacing:6px;color:var(--c3);-webkit-text-stroke:1px rgba(0,0,0,.3);line-height:1.1}
 #result .stars s{text-decoration:none;opacity:.25}
 #result p{margin:2px 0 0}
+#result p.bonus{margin-top:7px;color:var(--c3);font-weight:800;letter-spacing:.3px}
 [hidden]{display:none!important}
 </style>
 <button id="go">Start</button>
@@ -141,6 +144,7 @@ h1 span{font-size:18px;font-weight:600;margin-left:8px;letter-spacing:0}
     <div id="handPick" role="group" aria-label="Pick a hand"></div>
   </div>
   <p id="tip">Press each bubble as its white ring closes on it. A little early or late still counts.</p>
+  <p id="credit">Letter voices by <a href="https://freesound.org/people/tim.kahn/" rel="noopener">tim.kahn</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> — trimmed and levelled.</p>
 </div>
 
 </main>

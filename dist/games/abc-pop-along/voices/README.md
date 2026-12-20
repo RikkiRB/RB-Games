@@ -1,25 +1,45 @@
 # voices/
 
-Drop the children's recordings in this folder. The game picks them up
-automatically on the next page load; with nothing here it falls back to
-the synth tune and a tick count-in, so the game never breaks.
+Spoken letters for the game. With nothing in this folder the game falls
+back to the synth tune and a tick count-in, so it never breaks.
 
-## countdown.json  — the "3, 2, 1, Go!" count-in
+Two switches in game.js control this:
 
-One file sliced by offsets:
+    const VOICE_PACK=true;                  // false = ignore this folder entirely
+    const PACKS=[['vox','letters.json']];   // add ['cd','countdown.json'] when one exists
 
-    {"file":"countdown.mp3",
-     "clips":{"3":[0.00,0.45],"2":[0.50,0.42],"1":[1.00,0.40],"go":[1.45,0.55]}}
+## What is installed
 
-…or four separate files:
+letters.mp3 + letters.json — the 26 letters, spoken by a female voice.
 
-    {"files":{"3":"3.mp3","2":"2.mp3","1":"1.mp3","go":"go.mp3"}}
+    Letter voices by tim.kahn — https://freesound.org/people/tim.kahn/
+    Licensed CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+    Source pack: https://freesound.org/people/tim.kahn/packs/4371/
+    Changes: trimmed, levelled, and aligned on the vowel.
 
-Each clip is [start seconds, length seconds] into countdown.mp3.
+The credit line under the game is required by that licence. Keep it if
+these files stay.
 
-## letters.json — the 26 sung letters
+## Why the clips are aligned on the vowel, not the start
 
-Same two shapes, keyed "A" through "Z":
+Letters begin with wildly different consonants. Straight off the
+recordings, "C" had 286 ms of hissed /s/ before its vowel while "D" had
+60 ms — so pressed one after the other, D sounded a quarter of a second
+early and the rhythm fell apart. Every clip is now padded or trimmed so
+its vowel lands 80 ms in, which puts the spread at 2 ms. Long consonants
+start before the beat, the way a singer does it.
+
+If you replace these files, do the same, or C and D will jump again.
+
+## File format
+
+One file sliced by offsets, keyed "A" to "Z":
 
     {"file":"letters.mp3","clips":{"A":[0.00,0.40], ... }}
+
+…or separate files:
+
     {"files":{"A":"A.mp3", ... }}
+
+Each clip is [start seconds, length seconds]. countdown.json works the
+same way with keys "3", "2", "1", "go".
