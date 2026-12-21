@@ -15,6 +15,12 @@
 - [StoryDev for Interactive Employee Training](https://rbgames.dev/software/storydev/interactive-training/): Use StoryDev as an e-learning authoring tool for branching workplace scenarios. Score decisions, map assessment criteria and export learner reports.
 - [Release Desk App Release Management for Small Studios](https://rbgames.dev/software/release-desk/): Organise listing drafts, artwork and ready builds in Release Desk. See what the PERIGEE PANIC pilot tested and request an early look at the private beta.
 
+## Indie Sleuth (for indie developers)
+
+- [Indie Sleuth](https://compare.rbgames.dev/): Seal your indie game files in your browser and keep a dated, encrypted record only you can open. Compare two games side by side with public dates. Free to seal; one-off Sealing Pass (12 EUR / 3 years, 15 EUR / 5 years).
+- [The Indie Fund](https://compare.rbgames.dev/fund): part of every Sealing Pass pays for free passes for game jams, students and indie developers who can't pay.
+- [How to protect your indie game from copies](https://rbgames.dev/learn/protect-your-indie-game-from-copies/): practical steps for keeping a dated record of your game and what to do if a look-alike appears.
+
 ## Studio and games
 
 - [Studio and arcade](https://rbgames.dev/): Play the games and browse the project catalogue.

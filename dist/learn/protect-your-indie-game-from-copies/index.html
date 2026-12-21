@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to protect your indie game from copies: keep a dated record | RB Games</title>
+<meta name="description" content="Practical steps for indie developers worried about clones: seal your files early, keep dated public traces, use Git history and the Wayback Machine, and what to do if a look-alike appears.">
+<link rel="canonical" href="https://rbgames.dev/learn/protect-your-indie-game-from-copies/">
+<link rel="icon" href="/assets/art/rb-games-mark.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="How to protect your indie game from copies: keep a dated record | RB Games"><meta property="og:description" content="Practical steps for indie developers worried about clones: seal your files early, keep dated public traces, use Git history and the Wayback Machine, and what to do if a look-alike appears."><meta property="og:url" content="https://rbgames.dev/learn/protect-your-indie-game-from-copies/"><meta property="og:image" content="https://rbgames.dev/assets/indie-sleuth/indie-sleuth-social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to protect your indie game from copies: keep a dated record", "description": "Practical steps for indie developers worried about clones: seal your files early, keep dated public traces, use Git history and the Wayback Machine, and what to do if a look-alike appears.", "image": "https://rbgames.dev/assets/indie-sleuth/indie-sleuth-social-card.png", "author": {"@type": "Person", "name": "Rikki Robertson-Brown", "url": "https://rbgames.dev/author/rikki-robertson-brown.html"}, "publisher": {"@type": "Organization", "name": "RB Games", "url": "https://rbgames.dev/"}, "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://rbgames.dev/learn/protect-your-indie-game-from-copies/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I copyright a game idea?", "acceptedAnswer": {"@type": "Answer", "text": "In most countries copyright covers the work you actually made (code, art, music, writing), not the general idea or mechanic. That is why dated records of your own files matter more than describing the idea."}}, {"@type": "Question", "name": "Does a timestamp prove I made my game first?", "acceptedAnswer": {"@type": "Answer", "text": "Not on its own. A dated record shows that particular files existed by a certain date. Combined with Git history, devlogs and store pages, it helps you show your timeline. A lawyer can tell you what counts where you live."}}, {"@type": "Question", "name": "What should I do if someone copies my game?", "acceptedAnswer": {"@type": "Answer", "text": "Stay calm and collect facts first: dates, links, screenshots and your own dated records. Then use the platform's own reporting route (Steam, Google Play, itch.io and others have one) and speak to a lawyer before making public accusations."}}, {"@type": "Question", "name": "Is Indie Sleuth free?", "acceptedAnswer": {"@type": "Answer", "text": "Sealing is free. The optional Sealing Pass is a one-off €12 for 3 years or €15 for 5 years, and part of it pays for free passes for game jams and students through the Indie Fund."}}]}]</script>
+<link rel="stylesheet" href="/analytics.css">
+<style>
+:root{--bg:#070b18;--panel:#0f1528;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+header.top img{height:30px;display:block}header.top nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+@font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:clamp(30px,4.6vw,50px);line-height:1.1;margin:40px 0 10px}h2{font-size:clamp(22px,3vw,32px);margin:46px 0 14px}
+.kicker{color:var(--orange);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-top:34px}
+.lead{color:var(--muted);font-size:19px;max-width:760px}
+.btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
+.tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}header.top nav{display:none}}
+ul.ticks{list-style:none;padding:0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}ul.ticks li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+ol.mods{padding-left:22px}ol.mods li{margin:.7em 0}ol.mods b{color:var(--text)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}details p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+pre.script{background:#0b1022;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:14px;line-height:1.5;color:#cfe0ff;max-height:360px}
+footer.site{margin-top:60px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site a{color:var(--muted)}
+footer.site button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+<style>.prose{max-width:760px}.prose h2{font-size:24px}.prose p,.prose li{color:#d6dcea}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}td,th{border:1px solid #22304f;padding:9px 10px;text-align:left;vertical-align:top}th{background:#0f1528}</style>
+</head>
+<body><div class="wrap">
+<header class="top"><a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
+<nav aria-label="Main"><a href="/#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a></nav></header>
+<div class="kicker">Learn · Indie Dev Help</div><h1>How to protect your indie game from copies: keep a dated record</h1><p class="note">By <a href="/author/rikki-robertson-brown.html">Rikki Robertson-Brown</a>, RB Games · Updated 21 December 2026</p>
+<article class="prose"><p>Most indie developers have the same quiet worry: you share a trailer, a demo or a jam build, and a few months later something very similar turns up with a bigger marketing budget. You can't stop every copy, but you can make sure your own timeline is easy to show. This guide covers what we do at RB Games.</p>
+<h2>1. Seal your work early, and keep sealing</h2>
+<p>A dated record of your actual files is worth more than any description of your idea. Seal concept art, design documents, early builds, music and trailer cuts as you make them. Do it before you post anything publicly.</p>
+<p>We built <a href="https://compare.rbgames.dev/">Indie Sleuth</a> for this. Your browser fingerprints each file and encrypts your notes before anything is uploaded, so nobody else can read them, not even us. You get a dated certificate you can show when you choose. Sealing is free.</p>
+<h2>2. Keep public, dated traces</h2>
+<ul><li><strong>Git history</strong>: commit often and push to a hosted repository. Tag releases; GitHub records when each release was published.</li>
+<li><strong>Devlogs and posts</strong>: short, dated progress posts on itch.io, your website or social media.</li>
+<li><strong>The Wayback Machine</strong>: save your store page and website at <a href="https://web.archive.org/save" rel="noopener">web.archive.org</a>. It records its own capture date.</li>
+<li><strong>Store pages</strong>: a "coming soon" page on Steam or itch.io is a public, dated marker.</li></ul>
+<h2>3. Automate it</h2>
+<p>If you use GitHub, <a href="https://compare.rbgames.dev/git">Git sealing</a> adds a dated seal for every release without you thinking about it. It needs a one-off Sealing Pass.</p>
+<h2>4. If a look-alike appears</h2>
+<ul><li>Don't post accusations straight away. Similar ideas often appear independently.</li>
+<li>Collect the facts: links, release dates, screenshots, and your own dated records.</li>
+<li>Line the two games up side by side. <a href="https://compare.rbgames.dev/">Indie Sleuth's comparison</a> puts public dates from Steam, GitHub, domain records and more on one timeline.</li>
+<li>Use the platform's official reporting route, and speak to a lawyer about your situation.</li></ul>
+<h2>The Indie Fund</h2>
+<p>Indie Sleuth runs at cost. Part of every Sealing Pass goes into the <a href="https://compare.rbgames.dev/fund">Indie Fund</a>, which pays for free passes for game jam entries, students and indie developers who can't pay. If you run a jam, ask us for codes for your entrants.</p>
+<p class="note">This guide is general information, not legal advice.</p></article><h2>Questions</h2><details><summary>Can I copyright a game idea?</summary><p>In most countries copyright covers the work you actually made (code, art, music, writing), not the general idea or mechanic. That is why dated records of your own files matter more than describing the idea.</p></details><details><summary>Does a timestamp prove I made my game first?</summary><p>Not on its own. A dated record shows that particular files existed by a certain date. Combined with Git history, devlogs and store pages, it helps you show your timeline. A lawyer can tell you what counts where you live.</p></details><details><summary>What should I do if someone copies my game?</summary><p>Stay calm and collect facts first: dates, links, screenshots and your own dated records. Then use the platform&#x27;s own reporting route (Steam, Google Play, itch.io and others have one) and speak to a lawyer before making public accusations.</p></details><details><summary>Is Indie Sleuth free?</summary><p>Sealing is free. The optional Sealing Pass is a one-off €12 for 3 years or €15 for 5 years, and part of it pays for free passes for game jams and students through the Indie Fund.</p></details><p><a href="/learn/">← All guides</a></p>
+<footer class="site">© 2026 RB Games · Cologne, Germany · <a href="/store/">Store</a> · <a href="/learn/">Learn</a> · <a href="/website-privacy.html">Website privacy</a> · <a href="/impressum/">Impressum</a> · <button type="button" data-analytics-settings>Analytics settings</button></footer>
+</div>
+<script type="module" src="/analytics.js"></script>
+</body></html>
