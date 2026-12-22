@@ -23,7 +23,7 @@ h1,h2{font-family:Orbitron,system-ui,sans-serif;font-weight:900}h1{font-size:cla
 .lead{color:var(--muted);font-size:19px;max-width:760px}
 .btn{display:inline-block;padding:12px 18px;border-radius:11px;background:var(--orange);color:#160900;text-decoration:none;font-weight:700;margin:6px 8px 0 0;border:0;font-size:16px}
 .btn.alt{background:transparent;color:var(--text);border:1px solid #33456f}.btn[aria-disabled=true]{background:#2a3350;color:#a9b3c9;cursor:default}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .card p,.card li{color:var(--muted);font-size:15px}.card h3{margin:.1em 0}.price{font-weight:800;color:var(--gold);font-size:20px}
 .tag{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(56,214,232,.14);color:var(--cyan)}
@@ -45,9 +45,17 @@ footer.site button{background:none;border:0;color:var(--muted);text-decoration:u
 <h1>Store</h1>
 <p class="lead">Everything RB Games sells or gives away, in one place. Prices are shown before checkout; the store you buy from handles payment and VAT.</p>
 <h2>Software</h2>
+<p>Looking for Hype Crew, My Record Bag or Indie Sleuth? <a href="/software/">Browse Software &amp; Projects</a>.</p>
 <div class="grid">
 <article class="card"><h3>StoryDev Creator</h3><p>Visual editor for branching stories, visual novels and training courses. Export playable HTML and sell what you make: RB Games takes no royalties and charges no per-player fees.</p><p>Windows, Mac and Ubuntu ARM64 in one download.</p><span class="price">US$19.99 once</span><a class="btn" href="https://www.checkout-ds24.com/product/776758/" data-commercial-action="store_click">Buy securely via Digistore24</a><a class="btn alt" href="https://storydev.rbgames.dev/try/">Try it free first</a><p class="note">Also on <a href="https://rb-games.itch.io/storydev-vn">itch.io</a> and the <a href="https://apps.apple.com/app/id6840199727">App Store</a>.</p></article>
-<article class="card"><h3>ShopCheck</h3><p>Chrome extension that checks a shop's return terms, postage and dropshipping clues before you buy.</p><span class="price">Free</span><a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a></article>
+<article class="card" id="shopcheck">
+  <h3><a href="/shopcheck/">ShopCheck</a></h3>
+  <p>Check where returns go, who pays the postage and which fees apply before you buy. Available for Chrome and Firefox.</p>
+  <span class="price">Free and open source</span>
+  <a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/shopcheck-returns/" data-commercial-action="store_click">Add to Firefox</a>
+  <a href="https://github.com/RikkiRB/ShopCheck">View source on GitHub</a>
+</article>
 <article class="card"><span class="tag">Private beta</span><h3>Release Desk</h3><p>One workspace for store listings, screenshots, versions and release steps.</p><span class="price">Planned €69.99 once per studio</span><a class="btn alt" href="/software/release-desk/">See Release Desk</a></article>
 </div>
 <h2 id="packs">Story and course packs</h2>
@@ -59,6 +67,7 @@ footer.site button{background:none;border:0;color:var(--muted);text-decoration:u
 <article class="card"><span class="tag">For storytellers</span><h3>Story starter</h3><p>StoryDev Creator plus The Last Lamp at Pell Quay, a complete mystery to learn from and remix.</p><span class="price">US$19.99</span><a class="btn" href="https://www.checkout-ds24.com/product/776758/">Buy StoryDev</a><a class="btn alt" href="/store/packs/the-last-lamp/">Get the free mystery</a></article>
 </div>
 <h2>Games (free)</h2>
+<p>Play <a href="/games/abc-pop-along/">ABC Pop-Along</a> or <a href="/games/">visit the games room</a> for more free games.</p>
 <div class="grid">
 <article class="card"><h3>PERIGEE PANIC: Stay In Orbit</h3><p>Arcade orbital defence. Play in your browser or on Android.</p><a class="btn" href="/play/">Play</a></article>
 <article class="card"><h3>PERIGEE PANIC VR (web)</h3><p>Defend a miniature Earth in your Quest browser or on desktop.</p><a class="btn" href="/vr/">Play</a></article>

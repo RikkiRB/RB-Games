@@ -3,41 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShopCheck – Dropshipping & Return Policy Checker (free Chrome extension) | RB Games</title>
-<meta name="description" content="ShopCheck is a free Chrome extension that reads a shop's return policy as you browse and warns about overseas returns, return postage, hidden fees, missing return addresses and possible dropshipping.">
+<title>ShopCheck – Free return policy checker for Chrome &amp; Firefox | RB Games</title>
+<meta name="description" content="Check where returns go, who pays postage and what fees apply before you buy. ShopCheck is a free, open-source extension for Chrome and Firefox.">
 <link rel="canonical" href="https://rbgames.dev/shopcheck/">
 <link rel="icon" href="/shopcheck/ShopCheck-128.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ShopCheck – check a shop's returns before you buy">
-<meta property="og:description" content="Free Chrome extension: spot overseas returns, return postage, hidden fees and dropshipping clues before you order.">
+<meta property="og:description" content="Spot overseas returns, postage costs and dropshipping clues before you order. Free and open source for Chrome and Firefox.">
 <meta property="og:url" content="https://rbgames.dev/shopcheck/">
 <meta property="og:image" content="https://rbgames.dev/shopcheck/Promo-1400.webp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"ShopCheck – Dropshipping & Return Policy Checker","url":"https://rbgames.dev/shopcheck/","image":"https://rbgames.dev/shopcheck/Promo-1400.webp","screenshot":["https://rbgames.dev/shopcheck/01-Alert.webp","https://rbgames.dev/shopcheck/02-Details.webp"],"applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome","softwareVersion":"0.3.0","description":"ShopCheck looks for the return terms on shops you visit and warns who may pay postage, where a return has to go, about fees and exceptions, missing return addresses and possible dropshipping.","publisher":{"@type":"Organization","@id":"https://rbgames.dev/#studio","name":"RB Games"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap"}},
+{"@type":"SoftwareApplication","name":"ShopCheck – Dropshipping & Return Policy Checker","url":"https://rbgames.dev/shopcheck/","image":"https://rbgames.dev/shopcheck/Promo-1400.webp","screenshot":["https://rbgames.dev/shopcheck/01-Alert.webp","https://rbgames.dev/shopcheck/02-Details.webp"],"applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome, Mozilla Firefox","softwareVersion":"0.6.0","description":"ShopCheck looks for the return terms on shops you visit and warns who may pay postage, where a return has to go, about fees and exceptions, missing return addresses and possible dropshipping.","publisher":{"@type":"Organization","@id":"https://rbgames.dev/#studio","name":"RB Games"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap"},{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://addons.mozilla.org/firefox/addon/shopcheck-returns/"}],"browserRequirements":"Google Chrome or Mozilla Firefox","license":"https://github.com/RikkiRB/ShopCheck/blob/main/LICENSE","sameAs":["https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap","https://addons.mozilla.org/firefox/addon/shopcheck-returns/","https://github.com/RikkiRB/ShopCheck"],"downloadUrl":["https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap","https://addons.mozilla.org/firefox/addon/shopcheck-returns/"]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How can I tell if a shop is dropshipping?","acceptedAnswer":{"@type":"Answer","text":"ShopCheck looks for clues such as supplier references and overseas return addresses in a shop's public pages. A clue is not proof of how a shop fulfils orders, so confirm details with the seller before you buy."}},
 {"@type":"Question","name":"Does ShopCheck collect my browsing data?","acceptedAnswer":{"@type":"Answer","text":"No. Checks run in your browser. ShopCheck does not send reports, browsing history or search terms to the developer, has no analytics or ads and needs no account."}},
-{"@type":"Question","name":"Which languages does ShopCheck understand?","acceptedAnswer":{"@type":"Answer","text":"ShopCheck works in English and recognises common English and German return-policy wording."}}]}
+{"@type":"Question","name":"Which languages does ShopCheck understand?","acceptedAnswer":{"@type":"Answer","text":"Alerts are available in English, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Swedish, Danish and Czech. Detection works best with common English and German policy wording. Check the original terms, especially if they vary by product or country."}}]}
 ]}
 </script>
 <link rel="stylesheet" href="/analytics.css">
+<link rel="stylesheet" href="/image-preview.css">
 <style>
 :root{--bg:#f6f8fc;--panel:#fff;--line:#dfe5f0;--text:#0b1b3d;--muted:#4c5a77;--blue:#063cb6;--orange:#ff6a1a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--blue)}.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 header .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text)}
-header nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:15px}
+header nav{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+header nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:15px}
 .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;padding:34px 0 50px}
 @media(max-width:860px){.hero,.two{grid-template-columns:1fr!important}}
-h1{font-size:clamp(32px,4.8vw,52px);line-height:1.08;margin:.2em 0 .35em}
+h1{text-wrap:balance;font-size:clamp(32px,4.8vw,52px);line-height:1.08;margin:.2em 0 .35em}
 h2{font-size:clamp(24px,3vw,32px);margin:0 0 .4em}
 .lead{font-size:19px;color:var(--muted)}
-.btn{display:inline-block;padding:13px 20px;border-radius:11px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.btn{display:inline-block;padding:13px 20px;border-radius:11px;background:var(--orange);color:#241100;text-decoration:none;font-weight:700;margin:6px 8px 0 0}
 .btn.alt{background:transparent;color:var(--blue);border:1px solid #b9c6e4}
-.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(6,60,182,.12);background:#fff}.shot img{width:100%;display:block}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(6,60,182,.12);background:#fff}.shot img{width:100%;height:auto;display:block}
 section{padding:48px 0;border-top:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.card p{color:var(--muted);margin:.3em 0 0;font-size:15px}
@@ -46,22 +48,44 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .note{font-size:14px;color:var(--muted)}
 footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--muted)}
 footer button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.install{display:flex;flex-wrap:wrap;gap:10px}
+.install .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:12px 18px}
+.install .firefox{color:white;background:var(--blue)}
+.btn:hover{box-shadow:0 3px 0 #0b1b3d}
+.source{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:16px;margin:12px 0 0}
+.source a,header nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.source a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.free{font-weight:750;color:var(--blue);font-size:15px;margin:0 0 8px}
+:focus-visible{outline:3px solid #063cb6;outline-offset:4px}
+.shot:focus-within{outline:3px solid #063cb6;outline-offset:4px}
+@media(max-width:360px){.free{font-size:14px;text-wrap:balance}}
+@media(max-width:680px){
+  header{align-items:flex-start;flex-direction:column;gap:5px;padding:14px 0 0}
+  header nav{column-gap:15px}header nav a{font-size:14px}
+  .hero{padding:18px 0 28px;gap:15px}.lead{font-size:17px}
+  .wrap{padding:0 16px}.install .btn{flex:1 1 144px;font-size:16px;padding:12px 8px}
+  section{padding:32px 0}.source{gap:0 12px}.source .note{margin:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <a class="brand" href="/shopcheck/"><img src="/shopcheck/ShopCheck-128.png" alt="" width="34" height="34">ShopCheck</a>
-  <nav><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="/">RB Games</a></nav>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="/software/">Software &amp; Projects</a></nav>
 </header>
 
+<main>
 <div class="hero">
   <div>
     <h1>Check a shop’s returns before you buy.</h1>
-    <p class="lead">Would you still buy a £39 bag if you had to pay to send it back to Canada? ShopCheck finds the return terms on shops you visit and tells you, in a slim warning, who may pay postage and where a return has to go.</p>
-    <a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome · Free</a>
-    <a class="btn alt" href="#how">See how it works</a>
-    <p class="note">Version 0.3.0 · No account needed.</p>
+    <p class="lead">Would you still buy a £39 bag if you had to pay to send it back to Canada? ShopCheck looks for the return address, postage costs and fees as you browse, then flags them in a slim bar.</p>
+    <p class="free">Free and open source. No account needed.</p>
+    <div class="install">
+      <a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a>
+      <a class="btn firefox" href="https://addons.mozilla.org/firefox/addon/shopcheck-returns/" data-commercial-action="store_click">Add to Firefox</a>
+    </div>
+    <div class="source"><a href="https://github.com/RikkiRB/ShopCheck">View source on GitHub</a><span class="note">Version 0.6.0 · GPLv3</span></div>
   </div>
   <div class="shot"><img src="/shopcheck/01-Alert.webp" alt="ShopCheck warning bar on a shop page" width="1280" height="800"></div>
 </div>
@@ -73,7 +97,8 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
     <div class="card"><b>Who pays return postage</b><p>Whether you pay to send it back, so you can compare that with the item price.</p></div>
     <div class="card"><b>Fees and exceptions</b><p>Restocking fees, non-returnable items and other small print.</p></div>
     <div class="card"><b>Missing return address</b><p>Shops that never say where returns go.</p></div>
-    <div class="card"><b>Dropshipping clues</b><p>Supplier references and other hints. A clue, not proof, so you can ask the seller.</p></div>
+    <div class="card"><b>Dropshipping clues</b><p>Supplier references and direct shipping terms worth checking with the seller.</p></div>
+    <div class="card"><b>Delivery changes</b><p>Save a promised delivery date on this device and check whether it changes on a later visit.</p></div>
   </div>
 </section>
 
@@ -90,18 +115,20 @@ footer button{background:none;border:0;color:var(--muted);text-decoration:underl
 
 <section id="privacy">
   <h2>Private by design</h2>
-  <p>Checks run in your browser. ShopCheck doesn’t send reports, browsing history or search terms to RB Games, has no analytics or ads and doesn’t sell personal data. When checking a shop it may request up to six of that shop’s public pages, without cookies. <a href="/shopcheck/privacy.html">Read the privacy notice</a>.</p>
+  <p>Checks run in your browser. ShopCheck doesn’t send reports, browsing history or search terms to RB Games, has no analytics or ads and doesn’t sell personal data. It can request public policy pages from the shop, its help sites or Shopify without sending cookies. Saved delivery dates stay on your device. <a href="/shopcheck/privacy.html">Read the privacy notice</a>.</p>
 </section>
 
 <section>
   <h2>Questions</h2>
   <details><summary>How can I tell if a shop is dropshipping?</summary><p>ShopCheck looks for clues such as supplier references and overseas return addresses in a shop’s public pages. A clue isn’t proof of how a shop fulfils orders, so confirm details with the seller before you buy.</p></details>
-  <details><summary>Does ShopCheck collect my browsing data?</summary><p>No. Checks run in your browser and nothing is sent to RB Games. No account is required.</p></details>
-  <details><summary>Which languages does it understand?</summary><p>English, and common English and German return-policy wording. It can miss terms that vary by product or country, so always check the policy itself.</p></details>
-  <details><summary>Which browsers are supported?</summary><p>Google Chrome. Other browsers will be listed here when they are available.</p></details>
+  <details><summary>Does ShopCheck collect my browsing data?</summary><p>No. Checks run in your browser. ShopCheck does not send reports, browsing history or search terms to the developer, has no analytics or ads and needs no account.</p></details>
+  <details><summary>Which languages does ShopCheck understand?</summary><p>Alerts are available in English, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Swedish, Danish and Czech. Detection works best with common English and German policy wording. Check the original terms, especially if they vary by product or country.</p></details>
+  <details><summary>Which browsers are supported?</summary><p>Get ShopCheck from the <a href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap">Chrome Web Store</a> or <a href="https://addons.mozilla.org/firefox/addon/shopcheck-returns/">Firefox Add-ons</a>. You can also <a href="https://github.com/RikkiRB/ShopCheck">inspect the free extension on GitHub</a>.</p></details>
 </section>
+</main>
 </div>
 <footer><div class="wrap">ShopCheck is made by <a href="/">RB Games</a>, an independent studio in Cologne. · <a href="/shopcheck/privacy.html">ShopCheck privacy</a> · <a href="/website-privacy.html">Website privacy</a> · <a href="/impressum/">Impressum</a> · <button type="button" data-analytics-settings>Analytics settings</button></div></footer>
+<script defer src="/image-preview.js"></script>
 <script type="module" src="/analytics.js"></script>
 </body>
 </html>

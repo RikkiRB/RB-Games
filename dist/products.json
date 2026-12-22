@@ -1,6 +1,6 @@
 {
  "studio": "RB Games",
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "products": [
   {
    "id": "perigee-panic",
@@ -199,28 +199,104 @@
     "Original image retained for comparison"
    ],
    "story": "Entered in Learn AR with SPECS. The native Lens explores local printed-text recognition; this recorded desktop demo shows a simulated menu. Physical-glasses camera accuracy and readability still need hardware testing. It is a prototype, not a prescription aid.",
-   "action": "See the hackathon entry",
-   "url": "https://devpost.com/software/focuslens-xr",
-   "store": "https://github.com/RikkiRB/FocusLens-XR",
+   "action": "Watch the simulation",
+   "url": "https://rbgames.dev/assets/products/focuslens-demo.mp4",
    "video": "assets/products/focuslens-demo.mp4",
    "mediaLabel": "Desktop demo · simulated menu",
    "source": "https://devpost.com/software/focuslens-xr",
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-12-22"
   },
   {
    "id": "shopcheck",
    "title": "ShopCheck – Dropshipping & Return Policy Checker",
    "category": "Browser extension",
-   "platform": "Google Chrome",
-   "status": "Free",
+   "platform": "Google Chrome · Mozilla Firefox",
+   "status": "Free and open source",
    "icon": "shopcheck/ShopCheck-128.png",
    "image": "shopcheck/01-Alert.webp",
    "description": "Finds a shop's return terms as you browse and warns about overseas returns, return postage, fees, missing return addresses and dropshipping clues.",
-   "action": "Add to Chrome",
+   "action": "Get ShopCheck",
    "url": "https://rbgames.dev/shopcheck/",
    "store": "https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap",
-   "version": "0.3.0",
-   "verifiedOn": "2026-12-18"
+   "version": "0.6.0",
+   "verifiedOn": "2026-12-22",
+   "firefox": "https://addons.mozilla.org/firefox/addon/shopcheck-returns/",
+   "source": "https://github.com/RikkiRB/ShopCheck",
+   "license": "GPL-3.0-only"
+  },
+  {
+   "id": "hype-crew",
+   "title": "Hype Crew",
+   "category": "Browser extension",
+   "platform": "Google Chrome · Web",
+   "status": "Web version playable",
+   "description": "Turn a routine into timed steps with a crew of pixel heroes and gentle reminders.",
+   "action": "Try in browser",
+   "url": "https://rbgames.dev/hype-crew/play/",
+   "verifiedOn": "2026-12-22",
+   "source": "https://rbgames.dev/hype-crew/",
+   "image": "hype-crew/crew.png",
+   "icon": "hype-crew/icon.png"
+  },
+  {
+   "id": "my-record-bag",
+   "title": "My Record Bag",
+   "category": "Browser extension",
+   "platform": "Google Chrome",
+   "status": "Support and privacy",
+   "description": "Save vinyl pressings, follow artists and watch for records coming back into stock.",
+   "action": "How it works",
+   "url": "https://rbgames.dev/my-record-bag/",
+   "verifiedOn": "2026-12-22",
+   "image": "software/record.svg"
+  },
+  {
+   "id": "indie-sleuth",
+   "title": "Indie Sleuth",
+   "category": "Developer tool",
+   "platform": "Web",
+   "status": "Free to seal",
+   "description": "Keep a dated, encrypted record of your game files and compare public release dates.",
+   "action": "Seal a game",
+   "url": "https://indiesleuth.com/",
+   "verifiedOn": "2026-12-22",
+   "image": "assets/indie-sleuth/step-2-seal.jpg"
+  },
+  {
+   "id": "abc-pop-along",
+   "title": "ABC Pop-Along",
+   "category": "Game",
+   "platform": "Web",
+   "status": "Playable",
+   "description": "Pop letters in time with the music or use free play on a rainbow board.",
+   "action": "Play ABC Pop-Along",
+   "url": "https://rbgames.dev/games/abc-pop-along/",
+   "verifiedOn": "2026-12-22",
+   "image": "games/abc-pop-along.webp",
+   "icon": "games/abc-logo.svg"
+  },
+  {
+   "id": "vector-lander",
+   "title": "Vector Lander",
+   "category": "Game",
+   "platform": "Web",
+   "status": "Playable",
+   "description": "Glide across Relay Valley, lead the sheeple and land your hover jet.",
+   "action": "Play Vector Lander",
+   "url": "https://rbgames.dev/games/vector-lander/",
+   "verifiedOn": "2026-12-22",
+   "image": "games/vector-lander.webp"
+  },
+  {
+   "id": "chime",
+   "title": "The Thirteenth Chime",
+   "category": "Game",
+   "platform": "Web",
+   "status": "Playable",
+   "description": "Find the notes hidden around Bellwick and ring the tower bells in the second chapter of the mystery.",
+   "action": "Play The Thirteenth Chime",
+   "url": "https://rbgames.dev/games/chime/",
+   "verifiedOn": "2026-12-22"
   },
   {
    "id": "pack-the-last-lamp",

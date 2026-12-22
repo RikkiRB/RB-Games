@@ -31,10 +31,11 @@
 {"@type":"WebSite","@id":"https://rbgames.dev/#website","url":"https://rbgames.dev/","name":"RB Games","publisher":{"@id":"https://rbgames.dev/#studio"}},
 {"@type":["VideoGame","WebApplication"],"name":"PERIGEE PANIC: Stay In Orbit","url":"https://rbgames.dev/games/perigee-panic/","image":"https://rbgames.dev/assets/stills/perigee.webp","applicationCategory":"GameApplication","operatingSystem":"Web browser, Android","gamePlatform":["Web browser","Android"],"genre":"Arcade space shooter","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://rbgames.dev/play/"}},
 {"@type":"SoftwareApplication","name":"StoryDev Creator","url":"https://rbgames.dev/software/storydev/","image":"https://rbgames.dev/assets/home-arcade/storydev-storyboard.webp","applicationCategory":"DesignApplication","operatingSystem":"Windows, macOS, Linux (ARM64), iOS","description":"Visual editor for branching stories, visual novels and scenario-based training. Export playable HTML with no per-player fees.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","url":"https://www.checkout-ds24.com/product/776758/"}},
-{"@type":"SoftwareApplication","name":"ShopCheck – Dropshipping & Return Policy Checker","url":"https://rbgames.dev/shopcheck/","image":"https://rbgames.dev/shopcheck/Promo-1400.webp","applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome","description":"Browser extension that finds a shop's return terms and warns about overseas returns, return postage, hidden fees, missing return addresses and dropshipping clues.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap"}}
+{"@type":"SoftwareApplication","name":"ShopCheck – Dropshipping & Return Policy Checker","url":"https://rbgames.dev/shopcheck/","image":"https://rbgames.dev/shopcheck/Promo-1400.webp","applicationCategory":"BrowserApplication","operatingSystem":"Google Chrome, Mozilla Firefox","description":"Browser extension that finds a shop's return terms and warns about overseas returns, return postage, hidden fees, missing return addresses and dropshipping clues.","publisher":{"@id":"https://rbgames.dev/#studio"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap"},{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://addons.mozilla.org/firefox/addon/shopcheck-returns/"}],"softwareVersion":"0.6.0","browserRequirements":"Google Chrome or Mozilla Firefox","license":"https://github.com/RikkiRB/ShopCheck/blob/main/LICENSE","sameAs":["https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap","https://addons.mozilla.org/firefox/addon/shopcheck-returns/","https://github.com/RikkiRB/ShopCheck"],"downloadUrl":["https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap","https://addons.mozilla.org/firefox/addon/shopcheck-returns/"]}
 ]}
 </script>
 <link rel="stylesheet" href="/analytics.css">
+<link rel="stylesheet" href="/image-preview.css">
 <style>
 @font-face{font-family:Orbitron;src:url(/assets/fonts/orbitron-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--bg:#070b18;--panel:#0f1528;--panel2:#131b33;--line:#22304f;--text:#eef1f8;--muted:#a9b3c9;--orange:#ff7a2f;--cyan:#38d6e8;--gold:#ffc861}
@@ -76,7 +77,36 @@ section{padding:64px 0;border-bottom:1px solid var(--line)}
 .tag{font-size:12px;padding:3px 9px;border-radius:99px;background:#1b2340;color:var(--muted)}
 .tag.soon{background:rgba(56,214,232,.14);color:var(--cyan)}
 .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
-@media(max-width:860px){.feature{grid-template-columns:1fr}.top nav{display:none}}
+@media(max-width:860px){.feature{grid-template-columns:1fr}}
+.top nav a{display:inline-flex;align-items:center;min-height:44px}
+.top nav .projects-link{color:var(--text);font-weight:700}
+.top nav a:focus-visible,.project-directory a:focus-visible,#shopcheck-extension a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:980px){.top nav a:not(.projects-link,:first-child,.arcade){display:none}}
+@media(max-width:640px){
+ .top .wrap{gap:10px;padding:0 18px;flex-wrap:wrap}
+ .top img{width:clamp(104px,33vw,140px);height:auto}
+ .top nav a:not(.projects-link){display:none}
+ .top nav .projects-link{font-size:14px}
+ .fly:not(.live)::before{background:linear-gradient(90deg,rgba(7,11,24,.97),rgba(7,11,24,.73))}
+ .fly:not(.live) .fly-intro{padding-block:52px}
+ .fly:not(.live) .lead{color:#d7deee}
+}
+.project-directory{padding:36px 0;background:linear-gradient(112deg,#0f1c36,#090f21)}
+.project-directory .feature{grid-template-columns:1.55fr 1fr}
+.project-directory img{display:block;width:100%;height:auto}
+.project-directory p{margin:0;max-width:570px}
+.project-directory .kicker{margin-bottom:6px}
+.project-directory .btns{margin-top:20px}
+@media(max-width:760px){.project-directory .feature{display:block}.project-directory img{display:none}}
+#shopcheck-extension .media img{height:auto}
+#shopcheck-extension .media:focus-within{outline:3px solid var(--gold);outline-offset:4px}
+#shopcheck-extension .btns{margin-top:14px}
+.shop-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}
+.shop-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:16px;text-underline-offset:4px}
+.fly-card[data-station="shopcheck"] .btn{padding:10px 14px;font-size:16px}
+.fly-card[data-station="shopcheck"] .btns{gap:8px;align-items:center}
+@media(max-width:390px){.fly-card[data-station="shopcheck"] .btn{padding:10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .feature .media{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
 .feature .media img,.feature .media video{width:100%;display:block}
 ul.ticks{list-style:none;padding:0;margin:14px 0}ul.ticks li{padding-left:28px;position:relative;margin:.45em 0}
@@ -137,7 +167,7 @@ footer a{color:var(--muted)}
 <header class="top"><div class="wrap">
   <a href="/" aria-label="RB Games home"><img src="/assets/art/rb-games-horizontal.svg" alt="RB Games" width="160" height="34"></a>
   <nav aria-label="Main">
-    <a href="#play">Games</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a><a class="arcade" href="/arcade/">3D arcade ↗</a>
+    <a href="#play">Games</a><a class="projects-link" href="/software/">Software &amp; Projects</a><a href="/software/storydev/">StoryDev</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/shopcheck/">ShopCheck</a><a class="arcade" href="/arcade/">3D arcade ↗</a>
   </nav>
 </div></header>
 
@@ -163,7 +193,7 @@ footer a{color:var(--muted)}
       <article class="fly-card" data-station="mechanic"><div class="kicker">Free · 50th overall, GDevelop BIG Game Jam 10</div><h3>Mechanic Panic</h3><p>Pull the junk out of PIP the robot without touching the sides, and shock him back to life when his battery fails.</p><div class="btns"><a class="btn" href="https://gd.games/rb-games/mechanic-panic" data-commercial-action="play_click">Play free</a></div></article>
       <article class="fly-card" data-station="storydev"><div class="kicker">US$19.99 once · no per-player fees</div><h3>StoryDev Creator</h3><p>Build branching stories, visual novels and training courses on a storyboard, then export a playable HTML game to sell or share.</p><div class="btns"><a class="btn" href="https://www.checkout-ds24.com/product/776758/" data-commercial-action="store_click">Buy StoryDev</a><a class="btn alt" href="https://storydev.rbgames.dev/try/" data-commercial-action="product_site_click">Try free</a></div></article>
       <article class="fly-card" data-station="bellwick"><div class="kicker">Free · made with StoryDev</div><h3>The Parcel That Knocked Back</h3><p>A narrated Christmas mystery in the snowy village of Bellwick. Something inside the parcel is knocking.</p><div class="btns"><a class="btn" href="/games/bellwick/" data-commercial-action="play_click">Play free</a></div></article>
-      <article class="fly-card" data-station="shopcheck"><div class="kicker">Free Chrome extension</div><h3>ShopCheck</h3><p>Reads a shop’s return terms as you browse and warns about overseas returns, return postage, fees and dropshipping clues.</p><div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a><a class="btn alt" href="/shopcheck/">How it works</a></div></article>
+      <article class="fly-card" data-station="shopcheck"><div class="kicker">Free · Chrome &amp; Firefox</div><h3>ShopCheck</h3><p>Check where returns go, who pays postage and what fees apply. <a href="/shopcheck/">How it works</a></p><div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click" aria-label="Get ShopCheck for Chrome">Chrome</a><a class="btn" href="https://addons.mozilla.org/firefox/addon/shopcheck-returns/" data-commercial-action="store_click" aria-label="Get ShopCheck for Firefox">Firefox</a><a class="btn alt" href="https://github.com/RikkiRB/ShopCheck" aria-label="ShopCheck source on GitHub">GitHub</a></div></article>
       <article class="fly-card" data-station="releasedesk"><div class="kicker">For indie developers · private beta</div><h3>Release Desk</h3><p>One workspace for store listings, screenshots, versions and release steps. Private beta, planned €69.99 one-off licence.</p><div class="btns"><a class="btn" href="/software/release-desk/">See Release Desk</a><a class="btn alt" href="https://desk.rbgames.dev/#pilot">Join the pilot</a></div></article>
       <article class="fly-card" data-station="dev"><div class="kicker">In development · Unity</div><h3>Coming next</h3><p>PERIGEE PANIC: Entrega, the full 3D edition, plus Glass Half Full, a one-button flyer starring a glass of water, and Skycoat: E14.</p><div class="btns"><a class="btn alt" href="/studio/">Watch gameplay</a><a class="btn alt" href="/skycoat/">Skycoat</a></div></article>
     </div>
@@ -182,6 +212,12 @@ footer a{color:var(--muted)}
     <article class="card"><img src="/assets/stills/clive.webp" alt="Clive Coot detective story scene" loading="lazy" width="640" height="360"><div class="body"><h3>Clive Coot: A Bald-Faced Lie</h3><p>A branching detective story with clues, choices and character expressions, built with StoryDev.</p><div class="meta"><span class="price">Free</span><a class="btn" href="https://gd.games/rb-games/clive-coot--a-bald-faced-lie" data-commercial-action="play_click">Play</a></div></div></article>
     <article class="card"><img src="/assets/stills/vr.webp" alt="PERIGEE PANIC VR cockpit view" loading="lazy" width="640" height="360"><div class="body"><h3>PERIGEE PANIC VR (web)</h3><p>Defend a miniature Earth in your Quest browser or on desktop. The Quest version placed 117th of 2,107 in the Meta VR Start Dev Competition.</p><div class="meta"><span class="price">Free</span><a class="btn" href="/vr/" data-commercial-action="play_click">Play</a></div></div></article>
     <article class="card"><img src="/assets/stills/burn.webp" alt="PERIGEE PANIC: One Burn rescue mission" loading="lazy" width="640" height="360"><div class="body"><h3>PERIGEE PANIC: One Burn</h3><p>A daily orbital rescue on Reddit: one aimed burn, four nudges, and distress beacons from other pilots.</p><div class="meta"><span class="price">Free</span><a class="btn alt" href="/arcade/#perigee/one-burn">How it works</a></div></div></article>
+  </div>
+  <div class="btns">
+    <a class="btn gold" href="/games/abc-pop-along/" data-commercial-action="play_click">Play ABC Pop-Along</a>
+    <a class="btn alt" href="/games/vector-lander/" data-commercial-action="play_click">Vector Lander</a>
+    <a class="btn alt" href="/games/chime/" data-commercial-action="play_click">The Thirteenth Chime</a>
+    <a class="btn alt" href="/games/">Open the games room</a>
   </div>
   <h3 style="margin-top:34px">In development</h3>
   <div class="grid">
@@ -212,6 +248,19 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
+<section id="software-projects" class="project-directory" aria-labelledby="software-heading"><div class="wrap feature">
+  <div>
+    <div class="kicker">From the studio</div>
+    <h2 id="software-heading">Software &amp; Projects</h2>
+    <p class="lead">Build a routine with <a href="/hype-crew/">Hype Crew</a>, track vinyl with <a href="/my-record-bag/">My Record Bag</a> or check a shop’s returns with <a href="/shopcheck/">ShopCheck</a>. Explore the studio’s creator tools, games and development services.</p>
+    <div class="btns">
+      <a class="btn" href="/software/">Browse all projects</a>
+      <a class="btn alt" href="/software/#services">View services</a>
+    </div>
+  </div>
+  <img src="/software/orbit.svg" width="640" height="360" alt="" loading="lazy">
+</div></section>
+
 <section id="storydev-creator"><div class="wrap feature">
   <div class="media"><img src="/assets/home-arcade/storydev-storyboard.webp" alt="StoryDev storyboard with branching scenes" loading="lazy"></div>
   <div>
@@ -235,18 +284,19 @@ footer a{color:var(--muted)}
 
 <section id="shopcheck-extension"><div class="wrap feature">
   <div>
-    <div class="kicker">Free browser extension</div>
+    <div class="kicker">Free · Chrome &amp; Firefox</div>
     <h2>ShopCheck</h2>
     <p class="lead">Would you still buy a £39 bag if you had to pay to post it back to Canada? ShopCheck reads a shop’s return terms for you while you browse.</p>
     <ul class="ticks">
       <li>Warns about overseas returns, return postage and hidden fees</li>
       <li>Flags a missing return address and possible dropshipping clues</li>
-      <li>Runs in your browser: no account, no analytics, no ads</li>
+      <li>Runs in your browser without an account, analytics or ads</li>
     </ul>
     <div class="btns">
-      <a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome · Free</a>
-      <a class="btn alt" href="/shopcheck/">How it works</a>
+      <a class="btn" href="https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap" data-commercial-action="store_click">Add to Chrome</a>
+      <a class="btn" href="https://addons.mozilla.org/firefox/addon/shopcheck-returns/" data-commercial-action="store_click">Add to Firefox</a>
     </div>
+    <div class="shop-links"><a href="/shopcheck/">How it works</a><a href="https://github.com/RikkiRB/ShopCheck">View source on GitHub</a></div>
   </div>
   <div class="media"><img src="/shopcheck/01-Alert.webp" alt="ShopCheck warning bar on a shop page showing return postage and overseas return address" loading="lazy" width="1280" height="800"></div>
 </div></section>
@@ -288,7 +338,7 @@ footer a{color:var(--muted)}
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <a href="/games/perigee-panic/">PERIGEE PANIC</a><a href="/software/storydev/">StoryDev</a><a href="/shopcheck/">ShopCheck</a><a href="https://indiesleuth.com/">Indie Sleuth</a><a href="/software/release-desk/">Release Desk</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/guides/">Player guides</a><a href="/updates.html">Updates</a><a href="/studio/">Studio</a><a href="/about.html">About</a>
+    <a href="/games/perigee-panic/">PERIGEE PANIC</a><a href="/games/">Games room</a><a href="/software/">Software &amp; Projects</a><a href="/software/storydev/">StoryDev</a><a href="/shopcheck/">ShopCheck</a><a href="https://indiesleuth.com/">Indie Sleuth</a><a href="/software/release-desk/">Release Desk</a><a href="/store/">Store</a><a href="/courses/">Courses</a><a href="/learn/">Learn</a><a href="/guides/">Player guides</a><a href="/updates.html">Updates</a><a href="/studio/">Studio</a><a href="/about.html">About</a>
     <a href="/services/ai-integration/">AI integration</a><a href="/services/it-automation/">IT automation</a><a href="/services/google-workspace/">Google Workspace</a><a href="/services/game-development/">Game development</a>
   </nav>
   <p class="footer-tools">© 2026 RB Games · Cologne, Germany · <a href="/website-privacy.html">Website privacy</a> · <a href="/impressum/">Impressum</a> · <button type="button" data-analytics-settings>Analytics settings</button> · <a href="https://x.com/_RBGames">X</a> · <a href="https://www.instagram.com/rbgames.dev/">Instagram</a></p>
@@ -299,6 +349,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   try { const c = document.createElement('canvas'); if (c.getContext('webgl2') || c.getContext('webgl')) import('/flight3d/flight.js?v=33c10a7ea2').catch(e => console.warn('flight', e)); } catch (e) {}
 }
 </script>
+<script defer src="/image-preview.js"></script>
 <script type="module" src="/analytics.js"></script>
 </body>
 </html>

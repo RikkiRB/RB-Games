@@ -9,7 +9,13 @@
 - [Google Workspace Consultant for Onboarding & Offboarding](https://rbgames.dev/services/google-workspace/): Scope Google Workspace automation for employee onboarding, role changes and offboarding. Discuss approvals, account access and handovers with RB Games.
 - [Freelance Game Developer for Playable Prototypes](https://rbgames.dev/services/game-development/): Hire a freelance game developer to prototype a game mechanic, branching story or arcade challenge. Play RB Games projects before discussing your brief.
 
-## Software
+## Software & Projects
+
+- [Software & Projects](https://rbgames.dev/software/) lists the public browser extensions, creator tools, games, XR work and development services.
+- [ShopCheck](https://rbgames.dev/shopcheck/) checks return destinations and postage costs. The free extension is on the [Chrome Web Store](https://chromewebstore.google.com/detail/npjempamjbefhaakopacgnfkgfjaggap) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/shopcheck-returns/). Its [source code](https://github.com/RikkiRB/ShopCheck) is available under GPLv3.
+- [Hype Crew](https://rbgames.dev/hype-crew/) is a Chrome extension for routines and small, timed tasks. [Try the web version](https://rbgames.dev/hype-crew/play/).
+- [My Record Bag](https://rbgames.dev/my-record-bag/) is a Chrome extension for following artists and tracking vinyl restocks.
+- [FocusLens XR](https://rbgames.dev/software/#focuslens-xr) demonstrates larger, higher-contrast text on a simulated menu.
 
 - [StoryDev Visual Novel Maker & Interactive Story Creator](https://rbgames.dev/software/storydev/): Build a branching visual novel in StoryDev. Connect scenes on a storyboard, preview choices and export a playable HTML story. Explore the demo and desktop editions.
 - [StoryDev for Interactive Employee Training](https://rbgames.dev/software/storydev/interactive-training/): Use StoryDev as an e-learning authoring tool for branching workplace scenarios. Score decisions, map assessment criteria and export learner reports.
@@ -22,6 +28,8 @@
 - [How to protect your indie game from copies](https://rbgames.dev/learn/protect-your-indie-game-from-copies/): practical steps for keeping a dated record of your game and what to do if a look-alike appears.
 
 ## Studio and games
+
+- [Games room](https://rbgames.dev/games/) includes the alphabet rhythm game [ABC Pop-Along](https://rbgames.dev/games/abc-pop-along/), [Vector Lander](https://rbgames.dev/games/vector-lander/) and [The Thirteenth Chime](https://rbgames.dev/games/chime/).
 
 - [Studio and arcade](https://rbgames.dev/): Play the games and browse the project catalogue.
 - [About the developer](https://rbgames.dev/about.html): Rikki Robertson-Brown’s background and work.

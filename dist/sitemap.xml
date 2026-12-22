@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rbgames.dev/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://rbgames.dev/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://rbgames.dev/play/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://rbgames.dev/website-privacy.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rbgames.dev/perigee-panic-support-privacy.html</loc><lastmod>2026-11-04</lastmod></url>
@@ -29,8 +29,8 @@
   <url><loc>https://rbgames.dev/skycoat/</loc></url>
 <url><loc>https://rbgames.dev/studio/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/games/perigee-panic/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://rbgames.dev/store/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://rbgames.dev/shopcheck/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://rbgames.dev/store/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://rbgames.dev/shopcheck/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://rbgames.dev/arcade/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/courses/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/learn/</loc><lastmod>2026-12-18</lastmod></url>
@@ -40,9 +40,17 @@
 <url><loc>https://rbgames.dev/learn/make-a-visual-novel-without-coding/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/learn/branching-scenario-training/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/learn/storydev-twine-renpy-compared/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://rbgames.dev/learn/check-online-shop-return-policy/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://rbgames.dev/learn/check-online-shop-return-policy/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://rbgames.dev/learn/indie-game-release-checklist/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://rbgames.dev/impressum/</loc></url>
   <url><loc>https://rbgames.dev/store/bundles/trainer-starter/</loc></url>
   <url><loc>https://rbgames.dev/software/storydev/unlimited-commercial/</loc></url>
-<url><loc>https://rbgames.dev/learn/protect-your-indie-game-from-copies/</loc><lastmod>2026-12-21</lastmod></url></urlset>
+<url><loc>https://rbgames.dev/learn/protect-your-indie-game-from-copies/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://rbgames.dev/software/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://rbgames.dev/hype-crew/</loc></url>
+  <url><loc>https://rbgames.dev/hype-crew/play/</loc></url>
+  <url><loc>https://rbgames.dev/my-record-bag/</loc></url>
+  <url><loc>https://rbgames.dev/games/</loc></url>
+  <url><loc>https://rbgames.dev/games/abc-pop-along/</loc></url>
+  <url><loc>https://rbgames.dev/games/vector-lander/</loc></url>
+</urlset>
