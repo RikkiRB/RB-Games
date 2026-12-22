@@ -24,9 +24,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ff8a70;outline-offset:3
 <h2>By default, everything stays on your device</h2>
 <p>Your hero, routines, scores, tiny wins, settings and brain-dump notes are saved in the app on your device. If you never turn on the optional features below, nothing leaves your device and we receive nothing.</p>
 <h2>The web version</h2>
-<p>The web version at rbgames.dev/hype-crew/play saves your progress in your browser's storage on your device, the same as the apps. When you open it, our host (Cloudflare) receives your IP address and browser details, as any website does, to deliver the page. The game itself contains no analytics, ads or tracking. Clearing your browser's site data removes your progress unless you have linked another device.</p>
-<h2>Optional: linking devices</h2>
-<p>If you link two or more of your devices (the phone app, a browser extension, the desktop app or the web version), your progress is encrypted on your device with a key that only your linked devices hold, then stored on our sync service (Cloudflare, sync.rbgames.dev) so your other devices can fetch it. We cannot read it. We also see a random link id, the time of each update and, as with any web request, your IP address, which we use only to limit abuse and do not store with your data. Unlinking all devices deletes the stored copy.</p>
+<p>The web version at rbgames.dev/hype-crew/play saves your progress in your browser's storage on your device, the same as the apps. When you open it, our host (Cloudflare) receives your IP address and browser details, as any website does, to deliver the page. The game itself contains no analytics, ads or tracking. Clearing your browser's site data removes your progress unless you have turned on backup or saved a backup file.</p>
+<h2>Optional: backup and linking devices</h2>
+<p>If you turn on backup, or link two or more of your devices (the phone app, a browser extension, the desktop app or the web version), your progress is encrypted on your device with a key that only your devices hold, then stored on our sync service (Cloudflare, sync.rbgames.dev) so it can be fetched again. We cannot read it. Your recovery code is that key in a form you can write down: it is shown only on your devices and never sent to us, so we cannot recover it for you. We also see a random link id, the time of each update and, as with any web request, your IP address, which we use only to limit abuse and do not store with your data. "Delete my online backup" in Settings deletes the stored copy.</p>
+<h2>Backup files</h2>
+<p>A backup file (or backup text in the phone app) is made on your device and stays with you. It is not sent to us. It is not encrypted, so keep it somewhere private.</p>
 <h2>Optional: calendar</h2>
 <p>If you ask for a calendar link, the names, times, days and steps of the routines you choose are stored readable on our sync service so your calendar app can subscribe to them. Anyone with the private calendar link can see those routines, so share it only with your own calendar. Turning the calendar off deletes it.</p>
 <h2>Optional: morning email</h2>
@@ -36,7 +38,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ff8a70;outline-offset:3
 <h2>Health</h2>
 <p>Hype Crew is a motivation game. It is not a medical device and does not diagnose or treat ADHD or any other condition.</p>
 <h2>Your rights</h2>
-<p>You can delete synced data by unlinking in Settings, turn off the calendar and email there, or email us to ask for access to or deletion of anything we hold. You may also contact your data protection authority.</p>
+<p>You can delete your online backup and synced data with "Delete my online backup" in Settings, turn off the calendar and email there, or email us to ask for access to or deletion of anything we hold. You may also contact your data protection authority.</p>
 </main>
 <footer><span>Hype Crew by <a href="/">RB Games</a>, Cologne</span><a href="/impressum/">Impressum</a></footer>
 </body></html>

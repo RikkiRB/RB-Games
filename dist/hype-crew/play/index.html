@@ -273,7 +273,7 @@ img{image-rendering:pixelated}
   <div id="optTest" style="display:flex;flex-direction:column;gap:8px"></div>
   <button class="ghost" id="allOff">Turn all celebrations off</button>
   <button class="ghost" id="tipsReset">Show all hero tips again</button>
-  <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.5;margin-top:10px">Hype Crew 1.0.0 by RB Games. No account, no ads, no tracking. Progress stays on this device unless you link devices (encrypted) or turn on the calendar or morning email.<br>Hype Crew is a planner and game. It is not a medical device and does not diagnose, treat, cure or prevent ADHD or any medical condition. For medical advice, ask a doctor or other health professional.<br><a href="https://rbgames.dev/hype-crew/privacy/" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding:8px 0">Privacy policy: rbgames.dev/hype-crew/privacy</a></div>
+  <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.5;margin-top:10px">Hype Crew 1.0.0 by RB Games. No account, no ads, no tracking. Progress stays on this device unless you turn on backup or link devices (both encrypted), or turn on the calendar or morning email.<br>Hype Crew is a planner and game. It is not a medical device and does not diagnose, treat, cure or prevent ADHD or any medical condition. For medical advice, ask a doctor or other health professional.<br><a href="https://rbgames.dev/hype-crew/privacy/" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding:8px 0">Privacy policy: rbgames.dev/hype-crew/privacy</a></div>
 </section>
 
 <div class="toast" id="toast" role="status"></div>
@@ -729,7 +729,7 @@ $('dBack').onclick=()=>{drawMap();show('map')};
 drawMap();
 if(fresh){sel=S.hero;drawPick();show('pick');toast('Pick a hero to start!')}else show('map');
 // Hooks for link.js (device linking) and the browser companion.
-window.__hc={get R(){return R},get S(){return S},set S(v){S=v},winsToday:()=>winsToday(),save,drawMap,show,startRun,next,toast,drawSet,
+window.__hc={get R(){return R},get S(){return S},set S(v){S=v},get DEF(){return DEF},heroFace:()=>P(H(S.hero)),heroName:()=>H(S.hero).name,winsToday:()=>winsToday(),save,drawMap,show,startRun,next,toast,drawSet,
  get screen(){return curScreen},
  endRunQuiet(){clearInterval(timer);R=null;$('capBox').hidden=true;drawMap();show('map')}};
 try{dispatchEvent(new Event('hc:ready'))}catch(e){}

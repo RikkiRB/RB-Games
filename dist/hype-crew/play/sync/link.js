@@ -1,4 +1,4 @@
-// Hype Crew: linked devices, run hand-off, calendar and list import.
+// Hype Crew: backup, linked devices, run hand-off, calendar and list import.
 // Loads after the game script and sync.js. Uses only window.__hc (the game's hooks) and HCSync.
 (function () {
   'use strict';
@@ -13,6 +13,7 @@
     let rev = null, remoteRun = null, iOwnRun = false, takenAt = 0, busy = false, pushT = 0, lastRunKey = '', status = '';
     const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const isApp = !!window.cordova || (location.protocol === 'https:' && location.hostname === 'localhost'); // phone app: no downloads, so backups are copied as text
     const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })();
 
     // ---------- the shared document ----------
@@ -49,6 +50,15 @@
       }
       drawBanner();
     }
+
+    // A save that already existed (other device, recovery code, backup file) becomes this device's save.
+    function adopt(save) {
+      hc.S = { ...hc.S, ...save };
+      hc.save(true);
+      hc.drawMap();
+      if (hc.screen === 'set') hc.drawSet();
+    }
+    const joinLocal = () => ({ save: hc.S, run: runForPush(), defaults: hc.DEF.routines });
 
     async function push(now) {
       if (!sync.linked()) return;
@@ -109,7 +119,7 @@
     function setStatus(s) { status = s; const el = $('lnkStatus'); if (el) el.textContent = statusText(); }
     function statusText() {
       if (status) return status;
-      if (!sync.linked()) return 'Only on this device. Link your phone, tablet and computer to share progress.';
+      if (!sync.linked()) return 'Not linked. Link your phone, tablet and computer to share progress.';
       const n = Object.keys((lastDoc && lastDoc.devices) || {}).length;
       return n > 1 ? `Linked: ${n} devices share progress. Nudges come from the device you are using.` : 'Sync is on. Link another device with a code.';
     }
@@ -139,10 +149,31 @@
       const linked = sync.linked();
       const routines = hc.S.routines || [];
       box.innerHTML = `
-        <div class="lbl" style="margin-top:6px">DEVICES · phone and Chrome in step</div>
+        <div class="lbl" style="margin-top:6px">BACKUP · keep your tiny wins safe</div>
+        <div class="card" id="bkCard" style="display:flex;flex-direction:column;gap:8px;${linked ? '' : 'border-color:var(--gold)'}">
+          <div style="font-weight:800;font-size:14px">${linked ? '<span style="color:var(--mint)">Backed up.</span> Every tiny win is saved as you go.' : 'Not backed up. Your progress lives only on this device. If the app is deleted or the device is lost, it goes too.'}</div>
+          ${linked ? `<button class="ghost" id="rcShow">Show my recovery code</button>
+          <div id="rcBox" hidden style="display:flex;flex-direction:column;gap:8px">
+            <div id="rcCode" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--gold);text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></div>
+            <button class="ghost" id="rcCopy">Copy code</button>
+            <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.4">Keep this code somewhere safe: a password manager, your notes or a screenshot. New phone or reinstall? Open Settings and tap "I have a recovery code". Anyone with this code can open your backup, so keep it to yourself.</div>
+          </div>` : '<button class="big" id="bkOn" style="min-height:52px;font-size:20px">Turn on backup</button>'}
+          <button class="ghost" id="rcJoin">I have a recovery code</button>
+          <div id="rcJoinRow" hidden style="display:flex;flex-direction:column;gap:8px"><input id="rcInput" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK-MNPQR-STUVW" style="font:inherit;font-weight:800;font-size:16px;padding:10px;border-radius:10px;border:2px solid var(--line,#3a2f55);background:#1E1631;color:#fff;letter-spacing:1px"><button class="big" id="rcGo" style="min-height:48px;font-size:18px">Bring my progress back</button></div>
+          <div id="bkStatus" role="status" style="font-weight:800;font-size:13px;color:var(--gold)" hidden></div>
+          <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.4">Optional and free. No account. Your progress is encrypted on this device first, so RB Games cannot read it.</div>
+          <div class="row" style="gap:8px"><button class="ghost sp" id="bkSave">${isApp ? 'Copy a backup' : 'Save a backup'}</button><button class="ghost sp" id="bkLoad">Load a backup</button></div>
+          <div id="bkLoadRow" hidden style="display:flex;flex-direction:column;gap:8px">
+            ${isApp ? '<textarea id="bkText" rows="3" placeholder="Paste your backup text here" style="font:inherit;font-weight:700;font-size:13px;padding:10px;border-radius:10px;border:2px solid var(--line,#3a2f55);background:#1E1631;color:#fff"></textarea><button class="ghost" id="bkPaste">Load the pasted backup</button>' : ''}
+            <button class="ghost" id="bkPick">Choose a backup file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+          </div>
+          <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.4">A backup ${isApp ? 'text' : 'file'} is a copy you keep yourself. Nothing goes online. It does not update itself, so make a new one now and then.</div>
+          ${linked ? '<button class="ghost" id="bkDel" style="font-size:13px;min-height:40px">Delete my online backup</button>' : ''}
+        </div>
+        <div class="lbl" style="margin-top:6px">DEVICES · phone, tablet and computer in step</div>
         <div class="card" style="display:flex;flex-direction:column;gap:8px">
           <div id="lnkStatus" style="font-weight:800;font-size:14px">${esc(statusText())}</div>
-          <div id="lnkCode" class="px" style="font-size:34px;letter-spacing:4px;color:var(--gold);text-align:center" hidden></div>
+          <div id="lnkCode" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:32px;letter-spacing:4px;color:var(--gold);text-align:center" hidden></div>
           <div class="row" style="gap:8px"><button class="ghost sp" id="lnkMake">${linked ? 'Add a device' : 'Link a device'}</button><button class="ghost sp" id="lnkJoin">I have a code</button></div>
           <div class="row" id="lnkJoinRow" style="gap:8px" hidden><input id="lnkInput" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="ABC-123" style="flex:1;font:inherit;font-weight:800;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--line,#3a2f55);background:#1E1631;color:#fff;letter-spacing:2px"><button class="big" id="lnkGo" style="width:auto;padding:10px 16px;font-size:16px">Link</button></div>
           ${linked ? '<button class="ghost" id="lnkOff">Unlink this device</button>' : ''}
@@ -177,6 +208,67 @@
           <button class="big" id="impGo">Make it a routine</button>
         </div>`;
     }
+    // ---------- backup: status line, file, the one-time offer ----------
+    function bkSay(t) { const el = $('bkStatus'); if (el) { el.textContent = t; el.hidden = !t; } else if (t) hc.toast(t); }
+    function backupText() { return JSON.stringify({ app: 'hype-crew', v: 1, made: new Date().toISOString(), save: hc.S }); }
+    function loadBackup(text) {
+      let b = null;
+      try { b = JSON.parse(String(text).trim()); } catch (e) {}
+      const sv = b && b.app === 'hype-crew' && b.save;
+      const okRoutine = (r) => r && typeof r.id === 'string' && typeof r.name === 'string' && Array.isArray(r.steps) && r.steps.every((x) => Array.isArray(x) && typeof x[0] === 'string' && Number.isFinite(+x[1]));
+      if (!sv || typeof sv !== 'object' || !Array.isArray(sv.routines) || !sv.routines.every(okRoutine) || typeof (sv.wins || 0) !== 'number') { bkSay('That is not a Hype Crew backup. Nothing was changed.'); return; }
+      adopt(HCSync.joinSave(hc.S, sv, hc.DEF.routines));
+      hc.save(); drawLinkSettings();
+      bkSay(`Backup loaded: ${hc.S.wins || 0} tiny wins and ${hc.S.routines.length} routine${hc.S.routines.length === 1 ? '' : 's'}. Nothing you had here was lowered.`);
+    }
+    async function copyText(text, done) {
+      try { await navigator.clipboard.writeText(text); hc.toast(done); }
+      catch (err) { prompt('Copy this:', text); }
+    }
+    function saveBackup() {
+      const text = backupText();
+      if (isApp) { copyText(text, 'Backup copied. Paste it somewhere safe, like a note or an email to yourself.'); }
+      else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+        a.download = `hype-crew-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        bkSay('Backup file saved to your downloads.');
+      }
+      hc.S.bkFileAt = Date.now(); hc.save(true); drawOffer();
+    }
+    document.addEventListener('change', (e) => {
+      if (e.target.id !== 'bkFile' || !e.target.files[0]) return;
+      const f = e.target.files[0];
+      if (f.size > 2e6) { bkSay('That file is too big to be a Hype Crew backup.'); return; }
+      const fr = new FileReader();
+      fr.onload = () => loadBackup(fr.result);
+      fr.onerror = () => bkSay('Could not read that file.');
+      fr.readAsText(f);
+      e.target.value = '';
+    });
+    // The hero offers a backup once at 10 tiny wins and, if declined, one last time at 100.
+    function offerDue() {
+      const S = hc.S, w = S.wins || 0;
+      if (sync.linked() || S.bkFileAt || hc.R || hc.screen !== 'map') return false;
+      return (w >= 10 && !S.bkAsk) || (w >= 100 && S.bkAsk === 1);
+    }
+    function drawOffer() {
+      let b = $('bkOffer');
+      if (!offerDue()) { if (b) b.remove(); return; }
+      if (b) return;
+      b = document.createElement('div');
+      b.id = 'bkOffer'; b.className = 'card';
+      b.style.cssText = 'border-color:var(--gold);display:flex;flex-direction:column;gap:10px';
+      const map = $('map'), anchor = map.querySelector('.zone');
+      map.insertBefore(b, anchor);
+      b.innerHTML = `<div class="row" style="gap:10px;align-items:center"><img src="${esc(hc.heroFace())}" alt="" width="48" height="48" style="image-rendering:pixelated;object-fit:contain">
+        <div class="sp"><div class="lbl" style="color:var(--gold)">${esc(hc.heroName().toUpperCase())}</div>
+        <div style="font-weight:800;line-height:1.35">${hc.S.wins} tiny wins! Want to keep them safe? Right now they only live on this device.</div></div></div>
+        <div class="row" style="gap:8px"><button class="big sp" id="bkYes" style="min-height:46px;font-size:17px">Keep them safe</button><button class="ghost" id="bkNo">Not now</button></div>`;
+    }
+
     function calLinks() {
       const u = hc.S.calUrl;
       if (!u) return '';
@@ -222,7 +314,7 @@
       const t = e.target.closest('button');
       if (!t) return;
       // Firefox asks for permission before an extension may send anything. Everywhere else this is not set.
-      const need = { lnkMake: 'link', lnkGo: 'link', calGo: 'calendar', emGo: 'email' }[t.id];
+      const need = { lnkMake: 'link', lnkGo: 'link', bkOn: 'link', rcGo: 'link', calGo: 'calendar', emGo: 'email' }[t.id];
       if (need && window.HCConsent && !(await window.HCConsent(need))) { hc.toast('Nothing was sent. This needs your permission first.'); return; }
       if (t.id === 'lnkHere') continueHere();
       else if (t.id === 'setBtn') { setTimeout(drawLinkSettings, 0); refreshEmail(); }
@@ -234,12 +326,38 @@
       } else if (t.id === 'lnkJoin') { $('lnkJoinRow').hidden = false; $('lnkInput').focus(); }
       else if (t.id === 'lnkGo') {
         t.disabled = true;
-        try { applyRemote(await sync.useCode($('lnkInput').value, { save: hc.S, run: runForPush() })); hc.toast('Linked! Progress is shared now.'); drawLinkSettings(); }
+        try { const doc = await sync.useCode($('lnkInput').value, joinLocal()); adopt(doc.save); applyRemote(doc); hc.toast('Linked! Progress is shared now.'); drawLinkSettings(); }
         catch (err) { setStatus(err.message); }
         finally { t.disabled = false; }
-      } else if (t.id === 'lnkOff') {
+      } else if (t.id === 'bkOn') {
+        t.disabled = true; bkSay('Backing up…');
+        try { applyRemote(await sync.start({ save: hc.S, run: runForPush() })); drawLinkSettings(); $('rcShow').click(); bkSay('Backup is on. Save this recovery code now: it is the key to your progress.'); }
+        catch (err) { bkSay(navigator.onLine === false ? 'You are offline. Try again when you are back online.' : (err.message || 'Could not reach the backup service. Try again.')); t.disabled = false; }
+      } else if (t.id === 'rcShow') {
+        const box = $('rcBox'); box.hidden = !box.hidden; box.style.display = box.hidden ? 'none' : 'flex';
+        $('rcCode').textContent = sync.recoveryCode() || ''; t.textContent = box.hidden ? 'Show my recovery code' : 'Hide my recovery code';
+      } else if (t.id === 'rcCopy') { copyText(sync.recoveryCode(), 'Recovery code copied. Paste it somewhere safe.'); }
+      else if (t.id === 'rcJoin') { const r = $('rcJoinRow'); r.hidden = !r.hidden; r.style.display = r.hidden ? 'none' : 'flex'; if (!r.hidden) $('rcInput').focus(); }
+      else if (t.id === 'rcGo') {
+        t.disabled = true; bkSay('Looking for your backup…');
+        try {
+          const doc = await sync.restore($('rcInput').value, joinLocal());
+          adopt(doc.save); applyRemote(doc); drawLinkSettings();
+          bkSay(`Welcome back! ${hc.S.wins || 0} tiny wins and ${hc.S.routines.length} routine${hc.S.routines.length === 1 ? '' : 's'} are on this device, and backup is on.`);
+        } catch (err) { bkSay(navigator.onLine === false ? 'You are offline. Try again when you are back online.' : (err.message || 'Could not reach the backup service. Try again.')); t.disabled = false; }
+      } else if (t.id === 'bkSave') saveBackup();
+      else if (t.id === 'bkLoad') { const r = $('bkLoadRow'); r.hidden = !r.hidden; r.style.display = r.hidden ? 'none' : 'flex'; }
+      else if (t.id === 'bkPick') $('bkFile').click();
+      else if (t.id === 'bkPaste') loadBackup($('bkText').value);
+      else if (t.id === 'bkDel') {
+        if (!t.dataset.sure) { t.dataset.sure = '1'; t.textContent = 'Tap again: deletes the online copy for all your devices'; return; }
+        try { await sync.removeCalendar().catch(() => {}); await sync.unlinkAll(); delete hc.S.calUrl; hc.save(true); remoteRun = null; drawBanner(); drawLinkSettings(); bkSay('Online backup deleted. Your progress is still on this device.'); }
+        catch (err) { bkSay(err.message || 'Could not reach the backup service. Try again.'); }
+      } else if (t.id === 'bkYes') { $('setBtn').click(); setTimeout(() => { const c = $('bkCard'); if (c) c.scrollIntoView({ block: 'start' }); }, 60); }
+      else if (t.id === 'bkNo') { hc.S.bkAsk = (hc.S.bkAsk || 0) + 1; hc.save(true); drawOffer(); hc.toast('No problem. Backup is in Settings whenever you want it.'); }
+      else if (t.id === 'lnkOff') {
         if (!t.dataset.sure) { t.dataset.sure = '1'; t.textContent = 'Tap again to unlink this device'; return; }
-        await sync.unlinkThisDevice(); remoteRun = null; drawBanner(); drawLinkSettings(); hc.toast('Unlinked. Progress stays on this device.');
+        await sync.unlinkThisDevice(); remoteRun = null; drawBanner(); drawLinkSettings(); hc.toast('Unlinked. Progress stays on this device, but it is no longer backed up.');
       } else if (t.dataset.cald) {
         const on = t.getAttribute('aria-pressed') !== 'true';
         t.setAttribute('aria-pressed', on); t.style.background = on ? 'var(--mint)' : ''; t.style.color = on ? '#1E1631' : '';
@@ -278,12 +396,21 @@
       const r = runDoc();
       const key = r ? `${r.ri}:${r.i}:${r.endsAt === null}` : '';
       if (key !== lastRunKey) { lastRunKey = key; if (sync.linked()) push(true); drawBanner(); }
+      drawOffer();
     }, 1000);
     setInterval(pull, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
     addEventListener('focus', pull);
     // Calendar follows routine edits.
     addEventListener('hc:save', () => { if (hc.S.calUrl && sync.linked()) { clearTimeout(boot.calT); boot.calT = setTimeout(() => publishCalendar(true).catch(() => {}), 4000); } });
+    // The web version asks the browser not to clear the game's data on its own (after the first win, once).
+    addEventListener('hc:save', () => {
+      try {
+        if (location.protocol !== 'https:' || location.hostname === 'localhost' || !(hc.S.wins > 0) || localStorage.getItem('hc-persist')) return;
+        localStorage.setItem('hc-persist', '1');
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      } catch (e) {}
+    });
     pull();
     window.__hcLink = { sync, parseList, isRunOwner: () => !!hc.R && !(remoteRun && remoteRun.owner !== me && remoteRun.at > takenAt) };
   }

@@ -4,10 +4,14 @@
 // an access token (the server keeps only its hash) and the AES-GCM key that encrypts the
 // save before it leaves the device. Linking a new device moves the key once, sealed with a
 // 6-character code that expires after ten minutes.
+//
+// Backup for one device: the key is made from a 20-character recovery code, which is also kept
+// inside the encrypted save so every linked device can show it. Entering the code on a new
+// device brings the save back. Links made before recovery codes show a longer code instead.
 (function (root) {
   'use strict';
   const API = root.HC_SYNC_API || 'https://sync.rbgames.dev';
-  const KEY_STORE = 'hc-link';
+  const KEY_STORE = 'hc-link', RC_STORE = 'hc-recover';
   const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O, 1/I/L
   const enc = new TextEncoder(), dec = new TextDecoder();
   const subtle = root.crypto.subtle;
@@ -45,6 +49,34 @@
     return [...r].map((x) => ALPHABET[x % ALPHABET.length]).join('');
   }
 
+  // ---- recovery codes ----
+  function newRecovery() {
+    let s = '';
+    while (s.length < 20) for (const x of root.crypto.getRandomValues(new Uint8Array(32))) if (x < 248 && s.length < 20) s += ALPHABET[x % 31];
+    return s;
+  }
+  async function recoveryKey(code) {
+    const base = await subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('hype-crew-recover-v1'), iterations: 150000, hash: 'SHA-256' }, base, 256));
+  }
+  function keyToLong(key) {
+    let n = 0n, s = '';
+    for (const b of key) n = (n << 8n) | BigInt(b);
+    for (let i = 0; i < 52; i++) { s = ALPHABET[Number(n % 31n)] + s; n /= 31n; }
+    return s;
+  }
+  function longToKey(s) {
+    let n = 0n;
+    for (const c of s) n = n * 31n + BigInt(ALPHABET.indexOf(c));
+    if (n >> 256n) throw new Error('That code did not work. Check each letter and try again.');
+    const o = new Uint8Array(32);
+    for (let i = 31; i >= 0; i--) { o[i] = Number(n & 255n); n >>= 8n; }
+    return o;
+  }
+  const normRecovery = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const validRecovery = (c) => typeof c === 'string' && c.length === 20 && [...c].every((x) => ALPHABET.includes(x));
+  const groups = (s, n) => s.match(new RegExp('.{1,' + n + '}', 'g')).join('-');
+
   // ---- merge: never lose a tiny win. Counts take the larger, newer edits win for settings. ----
   function mergeSave(mine, theirs) {
     if (!theirs) return mine;
@@ -62,6 +94,30 @@
     const older = newer === mine ? theirs : mine;
     out.wear = { ...(older.wear || {}), ...(newer.wear || {}) };
     out.tipsSeen = { ...(mine.tipsSeen || {}), ...(theirs.tipsSeen || {}) };
+    return out;
+  }
+
+  // ---- joining: a device meets a save that already exists (link with a code, recovery code, backup file).
+  // The existing save is the base, wins are never lowered, and routines from both sides are kept:
+  // an edited routine beats an untouched starter one, and two different edits both stay.
+  function joinSave(mine, theirs, defaults) {
+    if (!theirs) return mine;
+    if (!mine) return theirs;
+    const out = mergeSave({ ...mine, savedAt: -1 }, { ...theirs, savedAt: theirs.savedAt || 0 });
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const starter = (r) => (defaults || []).some((d) => same(d, r));
+    const list = Array.isArray(theirs.routines) ? theirs.routines.map((r) => JSON.parse(JSON.stringify(r))) : [];
+    let extra = 0;
+    for (const m of Array.isArray(mine.routines) ? mine.routines : []) {
+      if (!m || starter(m)) continue; // an untouched starter routine adds nothing
+      const k = list.findIndex((t) => t && t.id === m.id);
+      if (k < 0) list.push(JSON.parse(JSON.stringify(m)));
+      else if (same(list[k], m)) continue;
+      else if (starter(list[k])) list[k] = JSON.parse(JSON.stringify(m));
+      else list.push({ ...JSON.parse(JSON.stringify(m)), id: 'r' + Date.now() + '' + (extra++), name: (String(m.name || 'Routine').slice(0, 36) + ' (2)') });
+    }
+    if (list.length) out.routines = list;
+    out.savedAt = Date.now();
     return out;
   }
 
@@ -103,7 +159,9 @@
         try {
           const r = await call('GET', `/v1/g/${k.id}/state`, null, k);
           rev = r.rev;
-          return await open(k.aes, r.blob);
+          const doc = await open(k.aes, r.blob);
+          if (doc && validRecovery(doc.rc) && !storage.getItem(RC_STORE)) storage.setItem(RC_STORE, doc.rc);
+          return doc;
         } catch (e) { if (e.status === 404) return null; throw e; }
       },
       // Write: merge with what is there, retrying once if another device saved in between.
@@ -114,10 +172,12 @@
           if (attempt > 0 || rev === 0) base = await api_.pull();
           const doc = {
             v: 1,
-            save: mergeSave(local.save, base && base.save),
+            save: local.join ? joinSave(local.save, base && base.save, local.defaults) : mergeSave(local.save, base && base.save),
             run: local.run !== undefined ? local.run : base && base.run,
             devices: { ...((base && base.devices) || {}), [device.id]: { name: device.name, seen: Date.now() } },
           };
+          const rc = storage.getItem(RC_STORE) || (base && base.rc);
+          if (validRecovery(rc)) doc.rc = rc;
           try {
             const r = await call('PUT', `/v1/g/${k.id}/state`, { rev, blob: await seal(k.aes, doc) }, k);
             rev = r.rev;
@@ -129,8 +189,30 @@
       async revision() { const k = await ready(); if (!k) return null; return (await call('GET', `/v1/g/${k.id}/rev`, null, k)).rev; },
       // Turn sync on for this device without a second device yet (needed for the calendar).
       async start(local) {
-        if (!api_.linked()) { storage.setItem(KEY_STORE, b64u(root.crypto.getRandomValues(new Uint8Array(32)))); keys = null; rev = 0; }
+        if (!api_.linked()) {
+          const rc = newRecovery();
+          storage.setItem(KEY_STORE, b64u(await recoveryKey(rc))); storage.setItem(RC_STORE, rc); keys = null; rev = 0;
+        }
         return api_.push(local);
+      },
+      // The code that brings this save back on a new device. Null when nothing is backed up.
+      recoveryCode() {
+        const key = loadKey(); if (!key) return null;
+        const rc = storage.getItem(RC_STORE);
+        return validRecovery(rc) ? groups(rc, 5) : groups(keyToLong(key), 4);
+      },
+      // Bring a backed-up save onto this device with its recovery code. Nothing changes here unless the code is right.
+      async restore(input, local) {
+        const c = normRecovery(input);
+        if (![...c].every((x) => ALPHABET.includes(x)) || (c.length !== 20 && c.length !== 52)) throw new Error('A recovery code has 20 letters and numbers. It never uses 0, 1, I, L or O.');
+        const key = c.length === 20 ? await recoveryKey(c) : longToKey(c);
+        const k = await derive(key);
+        try { await call('GET', `/v1/g/${k.id}/rev`, null, k); }
+        catch (e) { if (e.status === 404 || e.status === 403) throw new Error('No backup found for that code. Check each letter and try again.'); throw e; }
+        storage.setItem(KEY_STORE, b64u(key));
+        if (c.length === 20) storage.setItem(RC_STORE, c); else storage.removeItem(RC_STORE);
+        keys = null; rev = 0;
+        return api_.push({ ...local, join: true });
       },
       // Start a link (or add a device to an existing one). Shows a code for the other device.
       async makeCode(local) {
@@ -155,10 +237,10 @@
         let key;
         try { key = new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, await codeKey(code), raw.slice(12))); }
         catch (e) { throw new Error('That code did not work. Check it and try again.'); }
-        storage.setItem(KEY_STORE, b64u(key)); keys = null; rev = 0;
-        return api_.push(local);
+        storage.setItem(KEY_STORE, b64u(key)); storage.removeItem(RC_STORE); keys = null; rev = 0;
+        return api_.push({ ...local, join: true });
       },
-      async unlinkThisDevice() { storage.removeItem(KEY_STORE); keys = null; rev = 0; },
+      async unlinkThisDevice() { storage.removeItem(KEY_STORE); storage.removeItem(RC_STORE); keys = null; rev = 0; },
       async unlinkAll() { const k = await ready(); if (k) await call('DELETE', `/v1/g/${k.id}`, null, k); return api_.unlinkThisDevice(); },
       async getEmail() { const k = await ready(); if (!k) return { email: null }; return call('GET', `/v1/g/${k.id}/email`, null, k); },
       async setEmail(data) { const k = await ready(); if (!k) throw new Error('Turn on sync first.'); return call('PUT', `/v1/g/${k.id}/email`, data, k); },
@@ -170,5 +252,5 @@
     return api_;
   }
 
-  root.HCSync = { create, mergeSave, normCode };
+  root.HCSync = { create, mergeSave, joinSave, normCode };
 })(typeof window !== 'undefined' ? window : globalThis);
