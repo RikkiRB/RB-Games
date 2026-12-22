@@ -1,0 +1,191 @@
+WEBVTT
+
+00:01.100 --> 00:05.020
+So, there's this solo developer.
+Spent five years on his game.
+
+00:05.200 --> 00:06.620
+Five years...
+
+00:06.700 --> 00:11.020
+And he says someone cloned it, with AI,
+in about twenty minutes.
+
+00:11.800 --> 00:13.020
+That was this month.
+
+00:13.750 --> 00:18.170
+Now, I make indie games too, and I know
+how much of yourself goes into one.
+
+00:18.590 --> 00:21.470
+So it makes you think.
+If that was my game...
+
+00:21.830 --> 00:23.870
+what would I actually have
+to show for it?
+
+00:24.550 --> 00:28.070
+Because honestly, you can't stop people
+copying what they can see.
+
+00:28.290 --> 00:29.270
+Nobody can.
+
+00:29.450 --> 00:33.320
+But you can have your records ready,
+before it ever happens.
+
+00:33.850 --> 00:36.270
+And that's what I wanted
+for my own games.
+
+00:36.450 --> 00:39.770
+Something private, that just says...
+this is what I made,
+
+00:39.950 --> 00:41.470
+and this is when I made it.
+
+00:42.450 --> 00:43.870
+So, I built it.
+
+00:44.000 --> 00:46.620
+It's called Indie Sleuth.
+
+00:47.280 --> 00:50.040
+It's a free website,
+and it does two jobs.
+
+00:50.160 --> 00:51.740
+It seals your game.
+
+00:51.760 --> 00:55.080
+And if a look-alike ever turns up...
+it helps you compare.
+
+00:55.680 --> 00:59.340
+Sealing first.
+Your files never leave your computer.
+
+00:59.360 --> 01:03.400
+Your browser just takes a fingerprint
+of each one, and encrypts your notes.
+
+01:03.480 --> 01:05.740
+Then the date gets recorded twice.
+
+01:05.760 --> 01:10.620
+Once by us, and once by OpenTimestamps,
+who've got nothing to do with us.
+
+01:10.640 --> 01:13.560
+So, you know, you don't have to
+take my word for it.
+
+01:13.770 --> 01:17.750
+Seal every build before you share it.
+Not just the final one.
+
+01:17.770 --> 01:20.790
+And keep your Git history
+and your devlogs as well.
+
+01:20.810 --> 01:24.770
+Just don't lean on Git alone,
+'cause commit dates can be edited.
+
+01:25.230 --> 01:29.750
+Right, comparing. Say a game appears
+that looks a lot like yours.
+
+01:29.790 --> 01:34.170
+First, save the page. Dated screenshots,
+before it disappears.
+
+01:34.190 --> 01:39.910
+Then paste in the public links for both games,
+and Indie Sleuth reads the dates for you.
+
+01:39.950 --> 01:43.670
+Steam store pages and news posts.
+itch.io pages.
+
+01:43.790 --> 01:46.230
+GitHub releases. YouTube videos.
+
+01:46.510 --> 01:48.990
+Even when a website's domain
+was registered.
+
+01:49.070 --> 01:53.590
+Add your own dated files, and you get
+both games... on one timeline.
+
+01:54.190 --> 01:58.090
+And there's a bit more. Paste the other
+game's store page into your vault,
+
+01:58.110 --> 02:01.890
+and your browser checks its pictures
+against the art you sealed.
+
+02:01.910 --> 02:06.150
+It's a rough match, mind. Something
+for you to look at, not a verdict.
+
+02:06.190 --> 02:09.770
+Then, when you're ready to report it,
+you get an evidence pack.
+
+02:09.790 --> 02:13.390
+Your seals, your dates,
+and a template for the store.
+
+02:14.130 --> 02:17.530
+So, what's free? Sealing. Always.
+
+02:17.570 --> 02:21.390
+Plus three comparisons a month,
+with two links per game.
+
+02:21.410 --> 02:24.230
+If you need more than that,
+there's the Sealing Pass.
+
+02:24.250 --> 02:28.510
+Twelve euros, once, for three years.
+No subscription.
+
+02:28.530 --> 02:32.790
+That gets you fifteen links per game,
+thirty comparisons a day,
+
+02:32.810 --> 02:37.610
+other web pages read for you, and
+every Git release sealed automatically.
+
+02:38.490 --> 02:42.630
+Now, to be fair, Indie Sleuth
+won't stop anyone copying you.
+
+02:42.650 --> 02:44.550
+It doesn't go hunting for copies.
+
+02:44.570 --> 02:47.230
+And it won't decide who copied who, either.
+
+02:47.250 --> 02:50.830
+What you get is a dated record
+that anyone can check.
+
+02:50.850 --> 02:53.850
+And personally?
+I'd rather have that than not.
+
+02:54.210 --> 02:57.470
+So, yeah. Seal your game, keep the date.
+
+02:57.490 --> 03:00.370
+It's free, at indiesleuth.com.
