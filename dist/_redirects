@@ -57,3 +57,7 @@
 /courses /software/storydev/interactive-training/#planner 301
 /courses/ /software/storydev/interactive-training/#planner 301
 /studio-media.html /about.html 301
+
+# Short address for the Patreon page (the root domain serves the website, so it cannot be the Patreon custom domain)
+/patreon https://www.patreon.com/c/Rbgames 302
+/patreon/ https://www.patreon.com/c/Rbgames 302
