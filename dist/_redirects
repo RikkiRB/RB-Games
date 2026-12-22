@@ -1,3 +1,20 @@
+# Pages merged 22 Dec 2026: old addresses lead to their new home
+/author/rikki-robertson-brown /about#articles 301
+/author/rikki-robertson-brown.html /about#articles 301
+/studio /about#films 301
+/studio/ /about#films 301
+/guides /learn/#perigee-panic 301
+/guides/ /learn/#perigee-panic 301
+/games/midnight-crossing /#storydev 301
+/games/midnight-crossing/ /#storydev 301
+/services/game-development /services/#game-development 301
+/services/game-development/ /services/#game-development 301
+/services/ai-integration /services/#ai-integration 301
+/services/ai-integration/ /services/#ai-integration 301
+/services/it-automation /services/#it-automation 301
+/services/it-automation/ /services/#it-automation 301
+/services/google-workspace /services/#google-workspace 301
+/services/google-workspace/ /services/#google-workspace 301
 /a https://rbgames.dev/play/?utm_source=heycatch&utm_campaign=a 302
 /b https://rbgames.dev/play/?utm_source=heycatch&utm_campaign=b 302
 /c https://rbgames.dev/play/?utm_source=heycatch&utm_campaign=c 302

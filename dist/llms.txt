@@ -4,10 +4,7 @@
 
 ## Services
 
-- [AI Integration Services for Business](https://rbgames.dev/services/ai-integration/): Work with Rikki Robertson-Brown to add AI to a business workflow. Explore a working StoryDev example and discuss a custom integration with RB Games.
-- [IT Automation & Business Workflow Development](https://rbgames.dev/services/it-automation/): Discuss IT automation and AI-assisted workflows with RB Games. See how the Release Desk pilot reuses store listings and artwork for app releases.
-- [Google Workspace Consultant for Onboarding & Offboarding](https://rbgames.dev/services/google-workspace/): Scope Google Workspace automation for employee onboarding, role changes and offboarding. Discuss approvals, account access and handovers with RB Games.
-- [Freelance Game Developer for Playable Prototypes](https://rbgames.dev/services/game-development/): Hire a freelance game developer to prototype a game mechanic, branching story or arcade challenge. Play RB Games projects before discussing your brief.
+- [Services](https://rbgames.dev/services/): Work with Rikki Robertson-Brown on playable game prototypes, AI integration, business and IT automation, and Google Workspace onboarding and offboarding.
 
 ## Software & Projects
 
@@ -33,4 +30,4 @@
 
 - [Studio and arcade](https://rbgames.dev/): Play the games and browse the project catalogue.
 - [About the developer](https://rbgames.dev/about.html): Rikki Robertson-Brown’s background and work.
-- [Player guides](https://rbgames.dev/guides/): Controls and guides for PERIGEE PANIC.
+- [Player guides](https://rbgames.dev/learn/#perigee-panic): Controls and guides for PERIGEE PANIC.

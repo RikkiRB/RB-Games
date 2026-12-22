@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rbgames.dev/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://rbgames.dev/services/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://rbgames.dev/play/</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://rbgames.dev/website-privacy.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rbgames.dev/perigee-panic-support-privacy.html</loc><lastmod>2026-11-04</lastmod></url>
@@ -9,31 +10,24 @@
   <url><loc>https://rbgames.dev/privacy.html</loc><lastmod>2026-11-04</lastmod></url>
   <url><loc>https://rbgames.dev/updates.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://rbgames.dev/vr/</loc><lastmod>2026-11-04</lastmod></url>
-<url><loc>https://rbgames.dev/guides/</loc><lastmod>2026-11-05</lastmod></url>
 <url><loc>https://rbgames.dev/guides/perigee-panic-beginners-guide.html</loc><lastmod>2026-11-05</lastmod></url>
 <url><loc>https://rbgames.dev/guides/play-perigee-panic-browser-android.html</loc><lastmod>2026-11-05</lastmod></url>
 <url><loc>https://rbgames.dev/guides/perigee-panic-gravity-pickups-cosmetics.html</loc><lastmod>2026-11-05</lastmod></url>
-<url><loc>https://rbgames.dev/about.html</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://rbgames.dev/author/rikki-robertson-brown.html</loc><lastmod>2026-11-05</lastmod></url>
+<url><loc>https://rbgames.dev/about.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://rbgames.dev/software/storydev/bellwick/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/blog</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://rbgames.dev/services/ai-integration/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://rbgames.dev/services/it-automation/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://rbgames.dev/services/google-workspace/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://rbgames.dev/services/game-development/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rbgames.dev/software/storydev/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/software/storydev/interactive-training/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/software/release-desk/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://rbgames.dev/games/chime/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/games/bellwick/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/skycoat/</loc></url>
-<url><loc>https://rbgames.dev/studio/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://rbgames.dev/games/perigee-panic/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://rbgames.dev/store/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://rbgames.dev/shopcheck/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://rbgames.dev/arcade/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/courses/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://rbgames.dev/learn/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://rbgames.dev/learn/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://rbgames.dev/store/packs/the-last-lamp/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/store/packs/first-week-onboarding/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://rbgames.dev/store/packs/late-delivery-customer-service/</loc><lastmod>2026-12-18</lastmod></url>
