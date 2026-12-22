@@ -17,3 +17,7 @@ https://:version.:project.pages.dev/*
 
 /flight3d/*
   Cache-Control: public, max-age=300, must-revalidate
+
+# A helper page opened from calendar reminders: not for search results
+/hype-crew/start/*
+  X-Robots-Tag: noindex
