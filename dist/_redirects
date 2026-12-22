@@ -54,3 +54,6 @@
 /8 https://rbgames.dev/play/?utm_source=heycatch&utm_campaign=8 302
 /9 https://rbgames.dev/play/?utm_source=heycatch&utm_campaign=9 302
 /blog/* /blog/index.html 200
+/courses /software/storydev/interactive-training/#planner 301
+/courses/ /software/storydev/interactive-training/#planner 301
+/studio-media.html /about.html 301
