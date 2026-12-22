@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Hype Crew: ADHD routine planner and tiny task game</title>
+<meta name="description" content="ADHD routine planner and tiny task game. Every step you finish is a tiny win.">
+<meta name="theme-color" content="#1E1631"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Hype Crew"><link rel="canonical" href="https://rbgames.dev/hype-crew/play/">
+<style>
+@font-face{font-family:'Pixelify Sans';font-weight:500;font-display:swap;src:url(fonts/pixelify-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Pixelify Sans';font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#1E1631;--panel:#2A2045;--line:#3D3063;--dim:#5A4C80;--ink:#fff;--mute:#B8AECF;--gold:#FFC93C;--goldd:#C9963A;--coral:#FF6B4A;--mint:#4ADE9A;--cream:#FFF7E6;--px:'Pixelify Sans',monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#120C1C;color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif;overflow-x:clip}
+#app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative}
+section{display:none;flex-direction:column;gap:14px;padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));min-height:100vh}
+html,body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+input{-webkit-user-select:text;user-select:text}
+section.on{display:flex}
+h1,h2,.px{font-family:var(--px);margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{image-rendering:pixelated}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:6px;padding:12px 14px}
+.big{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:6px;background:var(--gold);color:#1E1631;font-family:var(--px);font-size:26px;font-weight:700;box-shadow:0 6px 0 var(--goldd);width:100%}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--goldd)}
+.ghost{min-height:46px;border:3px solid var(--line);border-radius:6px;font-weight:800;font-size:15px;padding:0 12px}
+.lbl{font-family:var(--px);font-size:13px;color:var(--mute);letter-spacing:.5px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Tablets: the same screens, larger, so nothing is a thin strip in the middle. */
+@media (min-width:740px) and (min-height:900px){#app{zoom:1.4}#app,section{min-height:calc(100vh / 1.4)}}
+@media (min-width:1000px) and (min-height:1200px){#app{zoom:1.75}#app,section{min-height:calc(100vh / 1.75)}}
+</style>
+</head>
+<body>
+<main id="app">
+
+<!-- MAP -->
+<style>
+.top{display:flex;align-items:center;gap:10px}
+.av{width:56px;height:56px;border:3px solid var(--gold);border-radius:6px;background:var(--panel);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none}
+.av img{height:52px}
+.gear{width:48px;height:48px;border:3px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
+.xp{height:12px;background:var(--line);border:2px solid #120C1C;margin-top:6px}
+.xp i{display:block;height:100%;background:var(--mint);width:0}
+.zone{position:relative;height:140px;border-radius:6px;overflow:hidden;border:3px solid var(--coral)}
+.zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zone>div{position:absolute;left:0;right:0;bottom:0;background:#1E1631e6;padding:9px 13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats .card{padding:9px 10px}
+.stats b{display:block;font-family:var(--px);font-size:21px}
+.stage{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.stage .n{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--gold);color:#1E1631;font-family:var(--px);font-size:22px;font-weight:700}
+.ed{min-height:44px;min-width:48px;border:3px solid var(--line);border-radius:6px;font-weight:800;font-size:13px}
+.stars{color:var(--gold);letter-spacing:2px}
+.wbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:74px;margin:10px 0 6px}
+.wbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:11px;font-weight:800;color:var(--mute)}
+.wbars i{display:block;width:100%;background:var(--mint);min-height:3px}
+.wbars .t i{background:var(--gold)}.wbars .t{color:var(--gold)}
+.guide{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:11;width:min(94vw,460px);background:var(--cream);color:#1E1631;border:3px solid var(--gold);border-radius:6px;box-shadow:0 6px 0 var(--goldd);padding:10px 12px;display:flex;gap:12px;align-items:flex-start;animation:bub .4s}
+.gface{position:relative;width:60px;height:60px;flex:none;overflow:hidden;border:3px solid #1E1631;background:#2A2045;border-radius:4px}
+.gface img{position:absolute;height:160px;left:50%;top:3px;transform:translateX(-50%)}
+</style>
+<section id="map">
+  <div class="top">
+    <div class="sp">
+      <h1 style="font-size:clamp(22px,7vw,28px);color:var(--mint);white-space:nowrap">Hype Crew</h1><div style="font-size:13px;font-weight:800;color:var(--mute);margin-top:2px">Tiny wins for ADHD days</div>
+      <div class="row" style="gap:8px;margin-top:4px"><span class="px" style="color:var(--mint);font-size:16px">LV <span id="lvl">1</span></span><span class="px" style="color:var(--gold);font-size:16px">● <span id="bank">0</span></span></div>
+      <div class="xp" title="Progress to next level"><i id="xpBar"></i></div>
+    </div>
+    <button class="gear px" id="helpBtn" aria-label="Show tips" style="font-size:22px;color:#B8AECF">?</button>
+    <button class="gear" id="setBtn" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true" fill="#B8AECF"><rect x="4" y="0" width="3" height="2"/><rect x="4" y="9" width="3" height="2"/><rect x="0" y="4" width="2" height="3"/><rect x="9" y="4" width="2" height="3"/><rect x="2" y="2" width="7" height="7"/><rect x="4" y="4" width="3" height="3" fill="#1E1631"/></svg></button>
+    <button class="av" id="avBtn" aria-label="Change hero"><img id="avImg" alt=""></button>
+  </div>
+  <div class="zone"><img id="zoneImg" alt=""><div><div class="lbl" style="color:#FF8A70">THIS WEEK'S ZONE</div><div class="px" style="font-size:21px;font-weight:700" id="zoneName"></div><div style="font-size:13px;font-weight:800;color:#E6E0F2">New scenery every Monday.</div></div></div>
+  <div class="card" id="winCard" style="border-color:var(--mint)">
+    <div class="row"><div class="sp"><div class="lbl" style="color:var(--mint)">TINY WINS TODAY</div><div class="px" style="font-size:42px;font-weight:700;color:var(--mint)" id="wToday">0</div></div><div style="text-align:right"><div class="lbl">ALL TIME</div><div class="px" style="font-size:24px" id="wAll">0</div></div></div>
+    <div class="wbars" id="wBars" aria-label="Tiny wins over the last 7 days"></div>
+    <div style="font-size:13px;font-weight:800;color:var(--mute)" id="wNote"></div>
+  </div>
+  <div class="card row" id="chalCard" style="border-color:var(--gold)"><div class="sp"><div class="lbl" style="color:var(--gold)">TODAY'S CHALLENGE</div><div class="px" style="font-size:19px;font-weight:700;margin-top:3px" id="chalT"></div><div style="font-size:13px;font-weight:800;color:var(--mute)" id="chalD"></div></div><div class="px" style="font-size:20px;color:var(--gold);text-align:right" id="chalB"></div></div>
+  <div class="stats">
+    <div class="card"><span class="lbl">STREAK</span><b id="stStreak">0</b></div>
+    <div class="card"><span class="lbl">CONTINUES</span><b id="stCont" style="color:var(--mint)">2</b></div>
+    <div class="card"><span class="lbl">LOOT</span><b id="stLoot">0</b></div>
+  </div>
+  <div id="bonusNote" style="font-size:13px;font-weight:800;color:var(--mint);margin-top:-6px"></div>
+  <div id="stages" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button class="ghost" id="newBtn" style="border-style:dashed;border-color:var(--dim)">+ Build a new stage</button>
+</section>
+
+<!-- RUN -->
+<style>
+.scene{position:relative;height:170px;border-radius:6px;overflow:hidden;border:3px solid var(--line)}
+.scene>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:32px;background:#1E1631d9;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.cp{width:14px;height:14px;border:3px solid var(--dim)}
+.cp.d{background:var(--mint);border-color:var(--mint)}.cp.c{background:var(--gold);border-color:var(--gold)}
+.hero{position:absolute;bottom:20px;height:100px;transition:left .5s steps(6);transform:translateX(-50%)}
+.hero.walk{animation:bob .4s steps(2) infinite}
+.hero.own.walk{animation:none}
+.hero.jump{animation:jmp .5s steps(5)}
+.ghostR{position:absolute;bottom:20px;height:100px;opacity:.35;transform:translateX(-50%) scaleX(-1)}
+@keyframes bob{50%{translate:0 -4px}}
+@keyframes jmp{40%{translate:0 -30px}}
+.shake{animation:shk .35s}
+@keyframes shk{20%{translate:-7px 2px}40%{translate:6px -3px}60%{translate:-4px 2px}80%{translate:3px 0}}
+.step{background:var(--cream);color:#1E1631;border-radius:6px;padding:14px 16px;box-shadow:0 6px 0 var(--goldd);display:flex;flex-direction:column;gap:9px}
+.bar{height:22px;background:#E8DCC0;border:3px solid #1E1631}
+.bar i{display:block;height:100%;background:var(--coral);width:100%}
+.bar.over i{background:#8B2E1E}
+.up{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--line);border-radius:6px;padding:10px 12px;font-weight:800;width:100%;text-align:left}
+.float{position:absolute;font-family:var(--px);font-size:26px;font-weight:700;color:var(--gold);text-shadow:2px 2px 0 #1E1631;transform:translateX(-50%);animation:fl 1s forwards;pointer-events:none;white-space:nowrap}
+@keyframes fl{to{translate:0 -55px;opacity:0}}
+.bubble{position:absolute;bottom:124px;background:#fff;color:#1E1631;font-weight:800;font-size:14px;padding:6px 10px;border-radius:6px;transform:translateX(-50%);white-space:nowrap;animation:bub 1.6s forwards;pointer-events:none;box-shadow:0 3px 0 #1E1631}
+@keyframes bub{0%{scale:.4;opacity:0}15%{scale:1.1;opacity:1}25%{scale:1}85%{opacity:1}100%{opacity:0}}
+.banner{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:9;text-align:center;font-family:var(--px);font-weight:700;color:var(--gold);text-shadow:3px 3px 0 #1E1631,-2px -2px 0 #1E1631;pointer-events:none;animation:bn 1.5s forwards;white-space:nowrap}
+.banner small{display:block;font-size:18px;color:#fff}
+@keyframes bn{0%{scale:.2;opacity:0}18%{scale:1.2;opacity:1}30%{scale:1}80%{opacity:1}100%{opacity:0;translate:0 -24px}}
+.acts{position:sticky;bottom:0;background:var(--bg);padding:10px 0 4px;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--mint);color:#1E1631;font-weight:800;padding:12px 16px;border-radius:6px;z-index:9;max-width:90vw;display:none}
+.loot{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:9;background:var(--cream);color:#1E1631;border:3px solid var(--gold);border-radius:6px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:800;box-shadow:0 5px 0 var(--goldd);animation:bub 2s forwards;pointer-events:none;white-space:nowrap}
+</style>
+<section id="run">
+  <div class="row">
+    <button class="ghost" id="quit" aria-label="Quit run">✕</button>
+    <div class="sp"><div class="lbl" id="rName"></div><div class="px" style="font-size:22px;font-weight:700">Step <span id="rNo"></span></div></div>
+    <div style="text-align:right"><div class="px" style="font-size:24px;color:var(--gold);font-weight:700" id="rScore">0</div><div class="px" style="font-size:14px;color:#FF8A70">COMBO x<span id="rCombo">1</span></div><div class="px" style="font-size:13px;color:var(--mint)">★ <span id="rWins">0</span> wins</div></div>
+  </div>
+  <div class="scene" id="scene"><img class="bg" id="rBg" alt=""><img class="ghostR" id="rGhost" alt="" hidden><img class="hero walk" id="rHero" alt="Your hero"><div class="floor" id="rCps"></div></div>
+  <div class="step">
+    <div class="lbl" style="color:#6B5A2E" id="rNow">NOW</div>
+    <h2 id="rStep" style="font-size:32px"></h2>
+    <div class="bar" id="rBar"><i id="rFill"></i></div>
+    <div class="row" style="font-size:14px;font-weight:800"><span id="rState">Time left</span><span class="sp"></span><span id="rLeft" class="px" style="font-size:18px"></span></div>
+    <div id="rBy" class="px" style="font-size:15px;color:#6B5A2E" hidden></div>
+  </div>
+  <div id="rPerk" style="font-size:13px;font-weight:800;color:var(--mint)"></div>
+  <form id="dumpBox" class="row" hidden><label for="dumpIn" class="lbl" style="display:none">Brain dump</label><input id="dumpIn" placeholder="Stray thought? Park it here" maxlength="80" autocomplete="off" style="flex:1;height:46px;border:3px solid var(--line);border-radius:6px;background:var(--panel);color:#fff;padding:0 10px;font:800 16px 'Nunito',sans-serif"><button class="ghost" id="dumpSave">Park it</button></form>
+  <div><div class="lbl" style="margin-bottom:8px">COMING UP</div><div id="rUp" style="display:flex;flex-direction:column;gap:8px"></div></div>
+  <div class="acts">
+    <button class="big" id="doneBtn" style="min-height:72px;font-size:34px">DONE!</button>
+    <div class="row">
+      <button class="ghost sp" id="skipBtn">Skip</button>
+      <button class="ghost sp" id="plusBtn">+1 min</button>
+      <button class="ghost sp" id="extraBtn" hidden></button>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-RUN -->
+<style>
+.en{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;min-height:72px}
+.en[aria-pressed=true]{border-color:var(--gold);background:var(--line)}
+.en b{display:block;font-family:var(--px);font-size:19px}
+.en small{display:block;font-size:13px;color:var(--mute);font-weight:800}
+.cap{position:fixed;left:50%;top:26%;transform:translateX(-50%);z-index:10;background:var(--cream);color:#1E1631;border:3px solid var(--gold);border-radius:6px;box-shadow:0 6px 0 var(--goldd);width:min(90vw,380px);padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px}
+</style>
+<section id="pre">
+  <div class="row"><button class="ghost" id="preBack">‹ Map</button><span class="sp"></span><span class="lbl">CHECK-IN</span></div>
+  <div class="row" style="gap:14px"><img id="preHero" alt="" style="height:96px"><div><div class="lbl">NEXT STAGE</div><h1 id="preName" style="font-size:26px"></h1><div id="preInfo" style="font-size:13px;font-weight:800;color:var(--mute);margin-top:4px"></div></div></div>
+  <h2 style="font-size:22px;margin-top:4px">How's your energy right now?</h2>
+  <div id="enList" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div style="font-size:13px;color:var(--mute);font-weight:800">Starting at all is a tiny win. There's no wrong answer: low days still count, and they score more for showing up.</div>
+  <div class="sp"></div>
+  <button class="big" id="preGo">Start</button>
+  <button class="ghost" id="pre5" style="min-height:56px">Just 5 minutes <span style="color:var(--mute);font-weight:800">· stop after, it still counts</span></button>
+</section>
+
+<!-- RESULTS -->
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2 b{display:block;font-family:var(--px);font-size:26px;margin:2px 0}
+.grid2 small{font-size:13px;font-weight:800;color:var(--mute)}
+.bigstars{display:flex;gap:10px;justify-content:center;height:46px}
+.bigstars span{font-size:44px;line-height:1;color:var(--line)}
+.bigstars span.on{color:var(--gold);animation:bub .5s}
+</style>
+<section id="done">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+    <img id="dHero" alt="" style="height:120px">
+    <h1 style="font-size:40px;color:var(--gold)">STAGE CLEAR!</h1>
+    <div class="px" style="font-size:18px" id="dName"></div>
+    <div class="bigstars" id="dStars" aria-label="Star rating"><span>★</span><span>★</span><span>★</span></div>
+    <div style="font-size:13px;font-weight:800;color:var(--mute)" id="dStarWhy"></div>
+  </div>
+  <div class="card row" id="dWins" style="border-color:var(--mint);gap:14px"></div>
+  <div class="grid2">
+    <div class="card"><span class="lbl">YOUR TIME</span><b id="dTime"></b><small id="dPar"></small></div>
+    <div class="card"><span class="lbl">SCORE</span><b id="dScore" style="color:var(--gold)"></b><small id="dMult"></small></div>
+    <div class="card"><span class="lbl">STEPS DONE</span><b id="dSteps"></b><small id="dSkip"></small></div>
+    <div class="card"><span class="lbl">STREAK</span><b id="dStreak"></b><small id="dStreakNote"></small></div>
+  </div>
+  <div id="dDump"></div>
+  <div id="dLoot"></div>
+  <div id="dUnlock"></div>
+  <div class="sp"></div>
+  <button class="big" id="dBack">Back to map</button>
+</section>
+
+<!-- EDITOR -->
+<style>
+.er{display:grid;grid-template-columns:minmax(0,1fr) 58px 40px 40px 40px 40px;gap:6px;align-items:center}
+.er input,#eName{height:46px;border:3px solid var(--line);border-radius:6px;background:var(--panel);color:#fff;padding:0 10px;font:800 16px 'Nunito',sans-serif;width:100%}
+.er button{height:46px;border:3px solid var(--line);border-radius:6px;font-weight:800}
+</style>
+<section id="edit">
+  <div class="row"><button class="ghost" id="eBack">‹ Map</button><span class="sp"></span><span class="lbl">STAGE BUILDER</span></div>
+  <label class="lbl" for="eName">STAGE NAME</label>
+  <input id="eName" maxlength="40">
+  <div class="lbl">STEPS · MINUTES · ★ = essential, kept on low-energy days</div>
+  <div id="eRows" style="display:flex;flex-direction:column;gap:8px"></div>
+  <button class="ghost" id="eAdd" style="border-style:dashed;border-color:var(--dim)">+ Add step</button>
+  <div class="card row"><span style="font-weight:800">Par time</span><span class="sp"></span><span class="px" style="font-size:18px" id="ePar"></span></div>
+  <div class="sp"></div>
+  <button class="big" id="eSave">Save &amp; play</button>
+  <button class="ghost" id="eDel" style="color:#FF8A70">Delete this stage</button>
+</section>
+
+<!-- HERO PICKER -->
+<style>
+.prev{display:flex;align-items:flex-end;gap:14px;height:210px;border:3px solid var(--gold)}
+.prev img{height:176px;width:100px;object-fit:contain;object-position:bottom;flex:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{height:38px;padding:0 14px;border:3px solid var(--line);border-radius:19px;font-weight:800;font-size:14px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1E1631}
+.fits{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.fits .hc{flex:0 0 78px;height:104px}
+.fits .hc img{height:68px}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hc{position:relative;height:112px;border:3px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 2px;gap:3px}
+.hc img{height:74px;max-width:100%;object-fit:contain}
+.hc span{font-size:11px;font-weight:800}
+.hc[aria-pressed=true]{border-color:var(--gold);background:var(--line)}
+.hc.lk img{opacity:.4}
+.hc.lk::after{content:'';position:absolute;top:6px;right:6px;width:12px;height:10px;background:var(--gold);box-shadow:0 -6px 0 -2px var(--gold)}
+</style>
+<section id="pick">
+  <div class="row"><button class="ghost" id="pBack">‹ Map</button><span class="sp"></span><h1 style="font-size:24px">Choose your hero</h1></div>
+  <div class="card prev"><img id="pImg" alt=""><div style="display:flex;flex-direction:column;gap:6px;align-self:center">
+    <div class="px" style="font-size:24px;font-weight:700;color:var(--gold)" id="pName"></div>
+    <div style="font-size:13px;font-style:italic;color:#E6E0F2" id="pVibe"></div>
+    <div class="px" style="font-size:14px;color:var(--mint)" id="pPerk"></div>
+    <div style="font-size:14px;font-weight:800" id="pDoes"></div>
+    <div style="font-size:12px;font-weight:800;color:var(--mute)" id="pFoot"></div></div></div>
+  <div id="pWear"><div class="row" style="margin-bottom:6px"><span class="lbl sp">COSTUME</span><span id="pWearN" style="font-size:12px;font-weight:800;color:var(--mute)"></span></div><div class="fits" id="pFits" role="group" aria-label="Costumes"></div></div>
+  <div class="tabs" role="tablist" aria-label="Hero groups" id="pTabs"></div>
+  <div class="hg" id="pGrid"></div>
+  <div class="sp"></div>
+  <button class="big" id="pGo" style="position:sticky;bottom:10px;z-index:5"></button>
+</section>
+
+<!-- SETTINGS -->
+<style>
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;font-size:13px;color:var(--mute);font-weight:800}
+.opt input{width:26px;height:26px;accent-color:var(--gold);flex:none}
+</style>
+<section id="set">
+  <div class="row"><button class="ghost" id="sBack">‹ Map</button><span class="sp"></span><h1 style="font-size:24px">Settings</h1></div>
+  <div class="lbl">CELEBRATIONS · turn off anything that's too much</div>
+  <div id="optList" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="lbl" style="margin-top:6px">PLAY</div>
+  <div id="optTest" style="display:flex;flex-direction:column;gap:8px"></div>
+  <button class="ghost" id="allOff">Turn all celebrations off</button>
+  <button class="ghost" id="tipsReset">Show all hero tips again</button>
+  <div style="font-size:12px;color:var(--mute);font-weight:800;line-height:1.5;margin-top:10px">Hype Crew 1.0.0 by RB Games. No account, no ads, no tracking. Progress stays on this device unless you link devices (encrypted) or turn on the calendar or morning email.<br>Hype Crew is a planner and game. It is not a medical device and does not diagnose, treat, cure or prevent ADHD or any medical condition. For medical advice, ask a doctor or other health professional.<br><a href="https://rbgames.dev/hype-crew/privacy/" target="_blank" rel="noopener" style="color:inherit;display:inline-block;padding:8px 0">Privacy policy: rbgames.dev/hype-crew/privacy</a></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="guide" id="guide" hidden role="status"><div class="gface"><img id="gImg" alt=""></div><div class="sp"><div class="px" id="gName" style="font-size:14px;color:#6B5A2E"></div><div id="gText" style="font-weight:800;font-size:15px;line-height:1.35"></div></div><button class="ghost" id="gOk" style="min-height:40px;border-color:#1E1631;align-self:center">Got it</button></div>
+<div class="cap" id="capBox" hidden role="dialog" aria-labelledby="capT"><div class="px" id="capT" style="font-size:26px;font-weight:700">5 minutes done!</div><div style="font-weight:800">You started, and that's the hard part. Stop here and it counts as a win, or keep the run going.</div><button class="big" id="capGo" style="min-height:56px;font-size:22px">Keep going</button><button class="ghost" id="capStop" style="border-color:#1E1631">Stop here, it counts</button></div>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=n=>'img/hero_'+n+'.webp';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const HEROES=[
+ /* GET STARTED: task initiation */
+ {k:'sparks',g:'start',img:'sparks',name:'Sparks',short:'Sparks',vibe:'All gas, no brakes. Hates waiting rooms.',helps:'Getting started',perk:'Launch pad',does:'Your first step scores triple, so starting is the best part.',says:['Lift-off!','Zero to hero!','We are GO!','Too fast!']},
+ {k:'shadow',g:'start',img:'shadow',own:1,name:"Shadow Step",short:"Shadow",vibe:"Nobody saw them start. It was already done.",helps:"Getting started",perk:"Smoke bomb",does:"Once per run, shrink a step to just 2 minutes. Two minutes is easy to start.",says:["Vanished!", "Silent and done.", "Poof!", "They never saw it coming."]},
+ {k:'rookie',g:'start',img:'starter',name:'The Rookie',short:'Rookie',vibe:'First week energy, every week.',helps:'Getting started',perk:'Warm-up',does:'The first step of every run gets double time. No rush to get going.',says:['Easy does it!','Warming up!','Look at that!','Rookie no more!']},
+ {k:'zorp',g:'start',img:'greenalien',name:'Zorp',short:'Zorp',vibe:'Visiting from a planet with no order of operations.',helps:'Getting started',perk:'Gravity flip',does:'Tap any coming-up step to do it now. Start with the easy one.',says:['Zorp approves!','Why not!','Earth task: done.','Bleep bloop!'],goal:'Clear 10 stages',need:s=>[s.cleared,10]},
+ {k:'loot',g:'start',img:'loot',own:1,name:"Captain Loot",short:"Loot",vibe:"Follows the map. Keeps the gold. Shares the snacks.",helps:"Finding a reason to start",perk:"Treasure map",does:"One hidden step in every run is worth +300. Dig in to find it.",says:["Yo ho, done!", "Shiver me to-dos!", "X marks it off!", "Land ahoy!"]},
+ /* TIME: time blindness */
+ {k:'oracle',g:'time',img:'oracle',name:'The Oracle',short:'Oracle',vibe:'Has seen the future. You are late in it, unless...',helps:'Time blindness',perk:'Second sight',does:'Shows the real clock time each step and the whole run will finish.',says:['As foretold.','Right on time.','The clock obeys.','Wise move.']},
+ {k:'keeper',g:'time',img:'receptionist',name:'The Timekeeper',short:'Keeper',vibe:'Runs the front desk. Knows where every minute went.',helps:'Time blindness',perk:'Time callouts',does:'+1 free minute per step, and calls out halfway and 1 minute left.',says:['Right on schedule.','Clocked it!','Punctual!','Time well spent.']},
+ {k:'wizard',g:'time',img:'manager',name:'Spreadsheet Wizard',short:'Wizard',vibe:'Turns chaos into columns. Secretly loves a deadline.',helps:'Time blindness',perk:'Under par',does:'Finish under par time and your whole score doubles.',says:['Calculated.','Efficient!','Cell by cell!','Optimised!']},
+ {k:'witch',g:'time',img:'witch',name:'The Witch',short:'Witch',vibe:'Bends time, mostly by accident.',helps:'Interruptions',perk:'Hex the clock',does:'Once per run, reset the current step timer back to full.',says:['Bewitched!','Spell cast.','Hex-cellent!','Abracada-done!']},
+ {k:'turbo',g:'time',img:'turbo',own:1,name:"Turbo",short:"Turbo",vibe:"Lives for the chequered flag. Brakes for coffee.",helps:"Losing track of time",perk:"Lap bonus",does:"+60 every time you beat the step clock. A small race each step.",says:["Fastest lap!", "Pole position!", "Box, box, done!", "Chequered flag!"]},
+ {k:'robot',g:'time',img:'robot',name:'Robo-Routine',short:'Robot',vibe:'Built for repeat. Learns your best moves.',helps:'Time blindness',perk:'Ghost race',does:'Race a ghost of your best run, so you can see your pace.',says:['Beep. Done.','Efficiency up.','Task executed.','Upgrade!'],goal:'Clear 30 stages',need:s=>[s.cleared,30]},
+ /* FOCUS: distraction and memory */
+ {k:'ninja',g:'focus',img:'ninja',name:'Ninja',short:'Ninja',vibe:'Silent, swift, phone face-down.',helps:'Distraction',perk:'Focus lock',does:'+50 for every step you finish without leaving the app.',says:['Unseen. Done.','Swift!','No distractions.','Clean strike!']},
+ {k:'helpdesk',g:'focus',img:'support',name:'Helpdesk Hero',short:'Helpdesk',vibe:'Has your back, always on the line.',helps:'Drifting off',perk:'Check-in',does:'A friendly nudge if you go quiet for 2 minutes mid-step.',says:['Ticket closed!','Solved!','Happy to help!','Resolved!']},
+ {k:'chatter',g:'focus',img:'caller',name:'Chatterbox',short:'Chatter',vibe:'Talks you through everything. Literally everything.',helps:'Zoning out',perk:'Hype call',does:'Reads each step out loud, +10% points.',says:['Let\'s gooo!','You heard me!','Big talk, big done!','Amazing!']},
+ {k:'nova',g:'focus',img:'nova',own:1,name:"Nova",short:"Nova",vibe:"Cape optional. Showing up is the superpower.",helps:"Forgetting steps",perk:"Second chance",does:"Skip a step and it comes back at the end once, combo safe. Nothing gets lost.",says:["To the rescue!", "Up, up and done!", "Day saved!", "Super!"],goal:'Bank 40 tiny wins',need:s=>[s.wins||0,40]},
+ {k:'organiser',g:'focus',img:'opsmanager',name:'The Organiser',short:'Organiser',vibe:'Label maker in one hand, plan B in the other.',helps:'Racing thoughts',perk:'Brain dump',does:'Park stray thoughts mid-run without stopping. +20 each, waiting at the finish.',says:['Filed!','Sorted!','Neat!','On the list!']},
+ {k:'blip',g:'focus',img:'purplealien',name:'Overlord Blip',short:'Blip',vibe:'Rules the galaxy. Still gets interrupted.',helps:'Interruptions',perk:'Mind control',does:'Pause the clock mid-run whenever life barges in.',says:['Obey!','Conquered!','Minion approved.','Excellent...'],goal:'5 perfect runs',need:s=>[s.perfect,5]},
+ /* BOUNCE BACK: low energy, setbacks */
+ {k:'slacker',g:'bounce',img:'buddy',name:'Office Slacker',short:'Slacker',vibe:'Maximum chill. Gets there eventually.',helps:'Low-energy days',perk:'Chill mode',does:'Your first skip each run keeps your combo going.',says:['Eh, nice.','Chill win!','No sweat.','Cruising!']},
+ {k:'oldtimer',g:'bounce',img:'supervisor',name:'The Old Timer',short:'Old Timer',vibe:'Seen it all. Still turns up.',helps:'Missed days',perk:'Streak shield',does:'3 continues a week instead of 2.',says:['Back in my day...','Steady!','Good lad.','Still got it!']},
+ {k:'orbit',g:'bounce',img:'orbit',own:1,name:"Orbit",short:"Orbit",vibe:"Far from the noise. Great view from up here.",helps:"Feeling overwhelmed",perk:"Tunnel vision",does:"Hides everything except the step you are on. One small step at a time.",says:["One small step!", "Houston, it's done.", "Smooth landing.", "We have lift-off!"]},
+ {k:'fixer',g:'bounce',img:'techlead',name:'The Fixer',short:'Fixer',vibe:'Breaks things on purpose to fix them better.',helps:'Mistakes',perk:'Hotfix',does:'Undo your last skip once per run and win it back.',says:['Patched!','Fixed!','Deployed!','Bug squashed!']},
+ {k:'grumpy',g:'bounce',img:'courier',name:'Grumpy Courier',short:'Grumpy',vibe:'Hates mornings. Delivers anyway.',helps:'Running out of steam',perk:'Rage finish',does:'The last step of every run scores triple.',says:['Fine. Done.','Hmph. Good.','Delivered.','Whatever. Nice.']},
+ {k:'cosmo',g:'bounce',img:'cosmo',own:1,name:"Cosmo",short:"Cosmo",vibe:"Went to work in a onesie. No regrets.",helps:"Timer stress",perk:"Soft clock",does:"Hides the countdown, and running over never breaks your combo.",says:["Comfy win!", "Beam me up!", "No rush, still done.", "Out of this world!"]},
+ {k:'cat',g:'bounce',img:'cat',name:'Office Cat',short:'Cat',vibe:'Knocks things off desks. Lands on its feet.',helps:'Chaotic weeks',perk:'Nine lives',does:'9 continues a week, but combos cap at x3.',says:['Mrow.','Purrfect.','*knocks it off desk*','Meow!']},
+ /* FUN: boredom, novelty, rewards */
+ {k:'glitch',g:'fun',img:'glitch',name:'Glitch',short:'Glitch',vibe:'Found a bug in reality. Kept it.',helps:'Boredom',perk:'Lucky bug',does:'Any step has a 15% chance to score double.',says:['Glitched it!','Error: too good.','Lucky!','Rebooting... done!']},
+ {k:'jinx',g:'fun',img:'jinx',own:1,name:"Jinx",short:"Jinx",vibe:"Never had a boring Tuesday in their life.",helps:"Boring jobs",perk:"Silly dares",does:"Every step comes with a silly dare, so dull jobs stop being dull.",says:["Honk honk!", "Ta-daaa!", "Nailed the dare!", "What a show!"]},
+ {k:'pixie',g:'fun',img:'pixie',name:'Pixie',short:'Pixie',vibe:'Third coffee, maximum sparkle.',helps:'Long routines',perk:'Pixie dust',does:'Every third step sprinkles +100 and a shower of sparkles.',says:['Sparkly!','Magic!','Ta-da!','Fairy fast!']},
+ {k:'hacker',g:'fun',img:'hoodie',name:'The Hacker',short:'Hacker',vibe:'Speedruns everything. Even laundry.',helps:'Chasing a high',perk:'Combo glitch',does:'Your combo survives the first time a timer runs out.',says:['Hacked!','Exploit found.','GG.','Speedrun!']},
+ {k:'rexy',g:'fun',img:'rexy',own:1,name:"Rexy",short:"Rexy",vibe:"A cat who is definitely a dinosaur. Do not argue.",helps:"Restless energy",perk:"Roar break",does:"Three times a run, tap ROAR, shake it out and grab +25.",says:["RAAAR!", "Stomp stomp done!", "Tiny arms, big win!", "Dino-mite!"],goal:'Clear 5 stages',need:s=>[s.cleared,5]},
+ {k:'dog',g:'fun',img:'dog',name:'Good Boy',short:'Dog',vibe:'Thinks every task is the best task ever.',helps:'Needing a reward',perk:'Fetch',does:'Every step fetches +50, and loot drops twice as often.',says:['Woof!','Best task ever!','Good job! Good job!','*tail wag*'],goal:'7-day streak',need:s=>[s.streak,7]}
+];
+const GROUPS=[['start','Get started'],['time','Time'],['focus','Focus'],['bounce','Bounce back'],['fun','Fun']];
+const H=k=>HEROES.find(h=>h.k===k)||HEROES[0];
+/* ---------- WARDROBE: every costume was fitted to every hero; new ones open up as tiny wins add up ---------- */
+const FITS=[['','Own clothes',0],['chef','Chef',0],['racer','Racer',0],['alien','Alien suit',15],['detective','Detective',30],['dino','Dino',50],['pirate','Pirate',75],['cowboy','Cowboy',100],['astro','Astronaut',140],['clown','Clown',180],['ninja','Ninja',240]];
+const fitOpen=f=>(S.wins||0)>=f[2];
+const wearing=h=>{const o=!h.own&&S.wear&&S.wear[h.k];return o&&FITS.some(f=>f[0]===o&&fitOpen(f))?o:''};
+const look=(h,o)=>o?'img/wear/'+h.img+'_'+o+'.webp':I(h.img);
+const P=h=>look(h,wearing(h));
+/* own height of each hero picture, so a tall hat never shrinks the hero in the run scene */
+const HP={buddy:284,caller:277,cat:263,courier:284,dog:262,glitch:351,greenalien:286,hoodie:273,manager:283,ninja:367,opsmanager:286,oracle:351,pixie:352,purplealien:275,receptionist:294,robot:285,sparks:355,starter:279,supervisor:283,support:279,techlead:288,witch:351,shadow:330,jinx:330,turbo:330,cosmo:330,loot:330,orbit:330,rexy:330,nova:330};
+let anim=null;
+const setRun=(el,h,src)=>{el.onload=()=>{el.style.height=Math.round(100*el.naturalHeight/HP[h.img])+'px'};el.src=src};
+const frame=(h,n)=>'img/run_'+h.img+'_'+n+'.webp';
+function heroStand(h){clearInterval(anim);const el=$('rHero');setRun(el,h,P(h));el.classList.toggle('own',!!h.own);if(h.own)for(let i=0;i<5;i++)new Image().src=frame(h,i)}
+/* costumed characters have real cheer and walk frames: cheer, walk to the next spot, stand */
+function heroAct(h){const el=$('rHero');clearInterval(anim);setRun(el,h,frame(h,0));if(RM){anim=setTimeout(()=>setRun(el,h,P(h)),900);return}let n=0;anim=setTimeout(()=>{anim=setInterval(()=>{if(n>=8){clearInterval(anim);setRun(el,h,P(h));return}setRun(el,h,frame(h,1+n%4));n++},130)},620)}
+const DARES=['hum a victory tune while you do it','move like a robot','narrate it like a sports commentator','pretend a crowd is watching','give it a dramatic movie title','do it like a secret agent','count it down like a rocket launch','do it with your most serious face','take a bow when it is done','whisper it a compliment'];
+const ZONES=['The Break Room','Open Plan','The Meeting Room','The Lobby'];
+const LOOT=[{n:'Fresh coffee',c:'#8B5A2B',p:50},{n:'Rubber duck',c:'#FFC93C',p:75},{n:'Lucky coin',c:'#F2B705',p:100},{n:'Golden stapler',c:'#E8B923',p:150},{n:'Office plant',c:'#4ADE9A',p:120},{n:'Shiny gem',c:'#5BC0EB',p:250}];
+const PRAISE=['Nice!','Great!','Awesome!','On fire!','Unstoppable!','LEGENDARY!'];
+const HERO_SAYS=['Nailed it!','Smashed it!','Easy!','Boom!','Look at you go!','Another one!','Too easy!','Yes!'];
+
+const CH=[
+ {t:'Just start',d:'Do any run today, even 5 minutes',b:200,ok:x=>true},
+ {t:'No skips',d:'Finish a whole run without skipping',b:300,ok:x=>!x.partial&&x.skips===0},
+ {t:'Beat the clock',d:'Finish any stage under par',b:300,ok:x=>x.underPar},
+ {t:'Combo builder',d:'Reach a combo of x4 or more',b:250,ok:x=>x.maxCombo>=4},
+ {t:'Double header',d:'Clear 2 stages today',b:400,ok:x=>x.runsToday>=2},
+ {t:'Early bird',d:'Start a run before 9:00',b:250,ok:x=>x.hour<9},
+ {t:'Speed demon',d:'Get 2 SPEEDY bonuses in one run',b:250,ok:x=>x.speedy>=2},
+ {t:'New face',d:'Play as a hero you haven\'t used this week',b:250,ok:x=>x.newHero}
+];
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const weekKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)};
+const weekNo=()=>Math.floor(new Date(weekKey()+'T12:00').getTime()/(7*864e5));
+const todayChal=()=>CH[Math.floor(new Date(today()+'T12:00').getTime()/864e5)%CH.length];
+const level=b=>Math.floor(Math.sqrt(b/400))+1;
+const lvlStart=l=>400*(l-1)**2;
+
+const DEF={hero:'rookie',first:today(),bank:0,streak:0,lastDay:null,contWeek:'',contUsed:0,cleared:0,perfect:0,best:{},stars:{},loot:{},demo:false,mute:false,unlockAll:false,askEnergy:true,tips:true,tipsSeen:{},wins:0,winLog:{},chalDay:'',runsDay:'',runsN:0,heroWeek:'',heroesUsed:[],
+ fx:{confetti:!RM,shake:!RM,praise:true,loot:true,buzz:true,banners:true},
+ routines:[
+  {id:'r1',name:'Morning Run',steps:[['Wake up & drink water',2,1],['Shower',8,0],['Get dressed',5,1],['Brush teeth',2,1],['Pack your bag',4,0],['Out the door',1,1]]},
+  {id:'r2',name:'Leave the House',steps:[['Keys, wallet, phone',1,1],['Shoes & jacket',2,1],['Check the stove',1,1],['Lock the door',1,1]]},
+  {id:'r3',name:'Evening Shutdown',steps:[['Tidy the desk',3,0],['Plan tomorrow',5,0],['Phone on charge',1,1],['Lights out',1,1]]}
+ ]};
+let S,fresh=false;
+try{const raw=localStorage.getItem('rr-save');fresh=!raw;S=Object.assign(structuredClone(DEF),JSON.parse(raw||'{}'));S.fx=Object.assign(structuredClone(DEF.fx),S.fx||{});S.stars=S.stars||{};S.loot=S.loot||{};S.winLog=S.winLog||{};S.tipsSeen=S.tipsSeen||{};if(S.tips===undefined)S.tips=true;if(!S.wins)S.wins=0}catch(e){S=structuredClone(DEF);fresh=true}
+/* give old saves the default essential flags */
+try{const dm={};DEF.routines.forEach(r=>r.steps.forEach(x=>dm[x[0]]=x[2]));S.routines.forEach(r=>{if(!r.steps.some(x=>x.length>2))r.steps.forEach(x=>{if(x[0] in dm)x[2]=dm[x[0]]})})}catch(e){}
+const save=(quiet)=>{if(!quiet)S.savedAt=Date.now();try{localStorage.setItem('rr-save',JSON.stringify(S))}catch(e){}if(!quiet)try{dispatchEvent(new Event('hc:save'))}catch(e){}};
+
+function addWin(n=1){S.wins=(S.wins||0)+n;const d=today();S.winLog[d]=(S.winLog[d]||0)+n;const ks=Object.keys(S.winLog).sort();while(ks.length>40)delete S.winLog[ks.shift()];save()}
+const winsToday=()=>S.winLog[today()]||0;
+const unlocked=h=>!h.need||(()=>{const[a,b]=h.need(S);return a>=b})();
+const contMax=()=>S.hero==='cat'?9:S.hero==='oldtimer'?3:2;
+const contLeft=()=>Math.max(0,contMax()-(S.contWeek===weekKey()?S.contUsed:0));
+const unit=()=>S.demo?5000:60000;
+const lootCount=()=>Object.values(S.loot).reduce((a,b)=>a+b,0);
+
+/* ---------- feedback toolkit ---------- */
+let ac=null;
+const beep=(f,d=.09,t='square',v=.06)=>{if(S.mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const tune=(notes,gap=90,t='square')=>notes.forEach((f,k)=>setTimeout(()=>beep(f,.13,t),k*gap));
+const say=t=>{try{if(S.mute)return;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}};
+const buzz=p=>{if(S.fx.buzz)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let tT;const toast=t=>{const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(tT);tT=setTimeout(()=>el.style.display='none',3000)};
+const tmp=(el,ms)=>{document.body.appendChild(el);setTimeout(()=>el.remove(),ms)};
+let bAt=0,bGen=0;function banner(big,small,color){if(!S.fx.banners)return;const wait=Math.max(0,bAt-Date.now()),g=bGen;bAt=Date.now()+wait+1250;setTimeout(()=>g===bGen&&bannerNow(big,small,color),wait)}
+function clearBanners(){bGen++;bAt=0;document.querySelectorAll('.banner').forEach(b=>b.remove())}
+function bannerNow(big,small,color){const b=document.createElement('div');b.className='banner';b.style.fontSize=(big.length>12?34:46)+'px';if(color)b.style.color=color;b.innerHTML=esc(big)+(small?'<small>'+esc(small)+'</small>':'');tmp(b,1600)}
+function shake(){if(!S.fx.shake)return;const a=$('app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');setTimeout(()=>a.classList.remove('shake'),400)}
+function floatIn(parent,text,xPct,yPx,color){const f=document.createElement('div');f.className='float';f.textContent=text;f.style.left=xPct+'%';f.style.bottom=yPx+'px';if(color)f.style.color=color;parent.appendChild(f);setTimeout(()=>f.remove(),1050)}
+function bubble(text){if(!S.fx.praise)return;const b=document.createElement('div');b.className='bubble';b.textContent=text;b.style.left=Math.min(78,Math.max(22,parseFloat($('rHero').style.left)||22))+'%';$('scene').appendChild(b);setTimeout(()=>b.remove(),1650)}
+function lootCard(it){const d=document.createElement('div');d.className='loot';d.innerHTML=`<span style="width:26px;height:26px;background:${it.c};border:3px solid #1E1631;display:inline-block"></span><span><span class="px" style="display:block;font-size:13px;color:#6B5A2E">LOOT DROP!</span>${esc(it.n)} +${it.p}</span>`;tmp(d,2050)}
+
+/* particles */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const COLS=['#FFC93C','#FF6B4A','#4ADE9A','#5BC0EB','#FFFFFF','#C77DFF'];
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight}sizeCv();addEventListener('resize',sizeCv);
+function burst(x,y,n=24,spread=1){if(!S.fx.confetti)return;for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=(2+Math.random()*5)*spread;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,g:.25,s:4+Math.random()*5|0,c:COLS[k%COLS.length],life:60+Math.random()*30})}go()}
+function rain(n=90){if(!S.fx.confetti)return;for(let k=0;k<n;k++)parts.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*1.5,vy:2+Math.random()*2,g:.04,s:5+Math.random()*4|0,c:COLS[k%COLS.length],life:200});go()}
+function burstAt(el,n,sp){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n,sp)}
+function go(){if(!raf)raf=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0&&p.y<cv.height+20);for(const p of parts){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;cx.fillStyle=p.c;cx.fillRect(p.x|0,p.y|0,p.s,p.s)}raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+const TIPS={
+ pick:h=>`I'm ${h.name}. Pick whoever suits you today. Each hero helps with a different struggle, and you can swap any time.`,
+ map:h=>'This is home base. Every step you finish is a tiny win, and they stack up here. Tap PLAY on a stage to start, or Edit to change its steps.',
+ pre:h=>'Be honest about your energy. On a low day you only do the starred essentials, and it still counts. Even 5 minutes is a win.',
+ run:h=>`Do the step, then smash DONE. Can't do it? Skip is fine, no shame. My perk: ${h.does}`,
+ done:h=>"Look at that. Every step you did is banked as a tiny win. Small steps, most days. That's the whole trick.",
+ edit:h=>"Keep steps tiny, like 'shoes on', not 'get ready'. Star the ones you'd still do on a bad day.",
+ set:h=>'Too much sparkle? Switch anything off here. Your game, your rules.'
+};
+let curScreen='',gT=0;
+function guide(id,force){const el=$('guide');if(!TIPS[id]||(!force&&(!S.tips||S.tipsSeen[id])))return;const h=H(S.hero);$('gImg').src=P(h);$('gName').textContent=h.name.toUpperCase();$('gText').textContent=h.says[Math.random()*h.says.length|0]+' '+TIPS[id](h);el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';el.dataset.id=id}
+function hideGuide(){const el=$('guide');if(!el.hidden&&el.dataset.id){S.tipsSeen[el.dataset.id]=true;save()}el.hidden=true}
+const show=id=>{clearBanners();$('guide').hidden=true;curScreen=id;clearTimeout(gT);gT=setTimeout(()=>{if(curScreen===id)guide(id)},450);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* ---------- MAP ---------- */
+function drawMap(){
+  const wt=winsToday();$('wToday').textContent=wt;$('wAll').textContent=(S.wins||0).toLocaleString('en');
+  const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));return dstr(d)});
+  const mx=Math.max(3,...days.map(d=>S.winLog[d]||0));
+  $('wBars').innerHTML=days.map((d,k)=>{const v=S.winLog[d]||0;return `<div class="${k===6?'t':''}"><span>${v||''}</span><i style="height:${Math.round(v/mx*100)}%"></i><span>${k===6?'Today':'MTWTFSS'[(new Date(d+'T12:00').getDay()+6)%7]}</span></div>`}).join('');
+  const wk=days.slice(0,6).reduce((a,d)=>a+(S.winLog[d]||0),0);
+  $('wNote').textContent=wt?wt+' tiny win'+(wt>1?'s':'')+' today. They add up.':wk?'Your wins from this week are still here. Start anything, even 5 minutes.':'Every step you finish is a tiny win. Start anything, even 5 minutes.';
+  const h=H(S.hero),lv=level(S.bank);
+  $('avImg').src=P(h);$('bank').textContent=S.bank.toLocaleString('en');$('lvl').textContent=lv;
+  $('xpBar').style.width=Math.min(100,(S.bank-lvlStart(lv))/(lvlStart(lv+1)-lvlStart(lv))*100)+'%';
+  const z=weekNo()%4;$('zoneImg').src='img/zone'+z+'.jpg';$('zoneName').textContent=ZONES[z];
+  $('stStreak').textContent=S.streak+(S.streak===1?' day':' days');$('stCont').textContent=contLeft()+' left';$('stLoot').textContent=lootCount();
+  const away=S.lastDay?dayDiff(S.lastDay,today())-1:0;
+  $('bonusNote').textContent=away>0?'Welcome back! A +300 comeback bonus is waiting. Restarting is the real skill.':S.lastDay!==today()?'First run today earns +200 bonus.':'Missed a day? A continue keeps your streak. No game over.';
+  const ch=todayChal(),cd=S.chalDay===today();$('chalT').textContent=(cd?'✓ ':'')+ch.t;$('chalD').textContent=cd?'Done! New challenge tomorrow.':ch.d;$('chalB').textContent=cd?'DONE':'+'+ch.b;$('chalCard').style.opacity=cd?.6:1;
+  $('stages').innerHTML=S.routines.map((r,i)=>{const par=r.steps.reduce((a,s)=>a+s[1],0),b=S.best[r.id],st=S.stars[r.id]||0;
+    return `<div class="card row"><button class="stage sp" data-play="${i}"><span class="n">${i+1}</span><span class="sp"><span class="px" style="display:block;font-size:19px;font-weight:700">${esc(r.name)}</span><span style="font-size:13px;color:var(--mute);font-weight:800">${r.steps.length} steps · par ${par} min${b?' · best '+fmt(b):''}</span><span class="stars" style="display:block;font-size:15px">${starStr(st)}</span></span><span class="px" style="color:var(--gold)">PLAY ▸</span></button><button class="ed" data-edit="${i}" aria-label="Edit ${esc(r.name)}">Edit</button></div>`}).join('');
+}
+
+/* ---------- PRE-RUN ---------- */
+const ENERGY={low:['Running on empty','Essentials only, 50% more time, +50% points','#FF6B4A',1],ok:['Doing OK','The normal run','#FFC93C',2],high:['Fired up','Tighter timers, +25% points','#4ADE9A',3]};
+let PRE={i:0,en:'ok'};
+const batt=(n,c)=>`<svg width="34" height="20" viewBox="0 0 17 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="15" height="10" fill="#120C1C"/><rect x="15" y="3" width="2" height="4" fill="#120C1C"/><rect x="1" y="1" width="13" height="8" fill="#3D3063"/>${[0,1,2].slice(0,n).map(k=>`<rect x="${2+k*4}" y="2" width="3" height="6" fill="${c}"/>`).join('')}</svg>`;
+function openPre(i){PRE={i,en:'ok'};if(!S.askEnergy){startRun(i,{en:'ok'});return}const r=S.routines[i];$('preHero').src=P(H(S.hero));$('preName').textContent=r.name;const ess=r.steps.filter(x=>x[2]).length;$('preInfo').textContent=r.steps.length+' steps · '+(ess&&ess<r.steps.length?ess+' essential':'all essential');drawPre();show('pre')}
+function drawPre(){$('enList').innerHTML=Object.entries(ENERGY).map(([k,[t,d,c,n]])=>`<button class="card en" data-en="${k}" aria-pressed="${PRE.en===k}">${batt(n,c)}<span><b>${t}</b><small>${d}</small></span></button>`).join('')}
+
+/* ---------- RUN ---------- */
+let R=null,timer=null;
+function startRun(i,opt={}){
+  const r=S.routines[i];if(!r.steps.length){toast('Add some steps first.');return}
+  const en=opt.en||'ok';let steps=r.steps.map(s=>s.slice());
+  if(en==='low'&&steps.some(x=>x[2]))steps=steps.filter(x=>x[2]);
+  if(S.heroWeek!==weekKey()){S.heroWeek=weekKey();S.heroesUsed=[]}
+  const newHero=!S.heroesUsed.includes(S.hero);if(newHero){S.heroesUsed.push(S.hero);save()}
+  R={en,just5:!!opt.just5,newHero,timeMul:en==='low'?1.5:en==='high'?.8:1,ptsMul:en==='low'?1.5:en==='high'?1.25:1,doneN:0,speedy:0,partial:false,ri:i,r,steps,i:-1,combo:1,maxCombo:1,score:0,skips:0,over:0,t0:Date.now(),paused:0,pauseAt:0,slack:false,hack:false,undo:null,undoUsed:false,overNow:false,nudged:false,loot:[],dump:[],firstToday:S.lastDay!==today(),warned:false};
+  const h=H(S.hero);$('rName').textContent=r.name.toUpperCase();heroStand(h);
+  $('rBg').src='img/zone'+(weekNo()%4)+'.jpg';
+  const g=$('rGhost');g.hidden=!(S.hero==='robot'&&S.best[r.id]);setRun(g,h,P(h));
+  $('extraBtn').hidden=true;$('rPerk').textContent=h.perk+': '+h.does;
+  $('dumpBox').hidden=S.hero!=='organiser';$('rBy').hidden=S.hero!=='oracle'&&S.hero!=='jinx';$('dumpIn').value='';
+  if(R.just5){R.capAt=R.t0+5*unit();R.capAsked=false}
+  R.winsWas=S.wins||0;R.treasureAt=S.hero==='loot'?steps[Math.random()*steps.length|0][0]:null;R.roars=0;R.wins=1;addWin(1);$('rWins').textContent=1;
+  $('capBox').hidden=true;
+  show('run');tune([392,523,659]);banner(R.just5?'JUST 5 MIN':'GO!',en==='low'?'Low battery mode. Easy does it.':en==='high'?'Turbo mode!':r.name);next();
+  clearInterval(timer);timer=setInterval(tick,200);
+}
+function next(){
+  R.i++;if(R.i>=R.steps.length){finish();return}
+  const[label,min]=R.steps[R.i];
+  R.ss=Date.now();R.paused=0;R.dur=min*unit()*R.timeMul*(S.hero==='rookie'&&R.i===0?2:1)+(S.hero==='keeper'?unit():0);R.overNow=false;R.nudged=false;R.warned=false;R.away=false;R.call=0;
+  if(S.hero==='chatter')say(label);
+  if(S.hero==='jinx'){R.dare=DARES[(R.dareAt=R.dareAt==null?Math.random()*DARES.length|0:R.dareAt+1)%DARES.length];$('rBy').textContent='Dare: '+R.dare+'.'}
+  drawRun();tick();
+}
+const now=()=>R.pauseAt||Date.now();
+function tick(){
+  if(!R||R.i>=R.steps.length)return;
+  const el=now()-R.ss-R.paused,left=R.dur-el;
+  $('rFill').style.width=Math.max(0,Math.min(100,left/R.dur*100))+'%';
+  $('rBar').classList.toggle('over',left<0);
+  $('rLeft').textContent=(left<0?'+':'')+fmt(Math.abs(left));
+  $('rState').textContent=R.pauseAt?'Paused':left<0?'Overtime. Still counts, just finish it.':left<R.dur*.2?'Hurry for a clutch bonus!':left>R.dur*.5?'Speedy bonus if you finish now':'Time left';
+  const soft=S.hero==='cosmo';
+  if(soft&&!R.pauseAt){$('rFill').style.width='100%';$('rBar').classList.remove('over');$('rLeft').textContent='no rush';$('rState').textContent='Take your time. Finish when it is finished.';R.warned=true}
+  if(left<R.dur*.2&&left>0&&!R.warned){R.warned=true;beep(880,.05);setTimeout(()=>beep(880,.05),150)}
+  if(left<0&&!R.overNow&&!soft){R.overNow=true;R.over++;
+    if(S.hero==='hacker'&&!R.hack){R.hack=true;toast('Combo glitch! Your combo survives this one.')}
+    else if(R.combo>1){R.combo=1;$('rCombo').textContent=1;toast('Timer ran out, combo reset. Keep going!')}
+    beep(140,.25,'sawtooth')}
+  if(S.hero==='helpdesk'&&!R.nudged&&el>2*unit()&&!R.pauseAt){R.nudged=true;toast('Helpdesk here. Still on "'+R.steps[R.i][0]+'"? You\'ve got this.')}
+  if(S.hero==='oracle'){const clk=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};const stepEnd=now()+Math.max(0,left),runEnd=stepEnd+R.steps.slice(R.i+1).reduce((a,s)=>a+s[1],0)*unit();$('rBy').textContent='This step done by '+clk(stepEnd)+' · whole run by '+clk(runEnd)}
+  if(S.hero==='keeper'&&!R.pauseAt){const lab=R.steps[R.i][0];if(R.call===0&&el>=R.dur/2&&left>0){R.call=1;say('Halfway through '+lab);toast('Halfway through '+lab)}if(R.call<2&&left>0&&left<=unit()&&R.dur>=unit()*2){R.call=2;say('One minute left');toast('One minute left on '+lab)}}
+  if(R.just5&&!R.capAsked&&Date.now()>=R.capAt){R.capAsked=true;$('capBox').hidden=false;tune([659,784,1047],90);buzz([30,50,30]);burstAt($('capBox'),30,1)}
+  const g=$('rGhost');if(!g.hidden){const p=Math.min(1,(now()-R.t0)/S.best[R.r.id]);g.style.left=(8+p*84)+'%'}
+}
+function drawRun(){
+  const n=R.steps.length;
+  const tun=S.hero==='orbit';$('rNo').textContent=tun?'by step':(R.i+1)+' / '+n;$('rStep').textContent=R.steps[R.i][0];$('rNow').textContent=tun?'ONLY THIS ONE':'NOW · STEP '+(R.i+1);
+  $('rScore').textContent=Math.round(R.score).toLocaleString('en');$('rCombo').textContent=R.combo;
+  $('rCps').innerHTML=R.steps.map((s,k)=>`<span class="cp ${k<R.i?'d':k===R.i?'c':''}"></span>`).join('');
+  $('rHero').style.left=(8+(n>1?R.i/(n-1):0)*84)+'%';
+  const z=S.hero==='zorp';
+  $('rUp').innerHTML=tun?'<div style="font-weight:800;color:var(--mute)">'+(R.i===n-1?'Last one! Finish line ahead.':'The rest can wait. It is all still here.')+'</div>':R.steps.slice(R.i+1,R.i+3).map((s,k)=>`<${z?'button data-swap="'+(R.i+1+k)+'"':'div'} class="up"><span>${esc(s[0])}</span><span class="px" style="color:var(--mute)">${z?'DO NOW ▸':s[1]+' min'}</span></${z?'button':'div'}>`).join('')||'<div style="font-weight:800;color:var(--mint)">Last one! Finish line ahead.</div>';
+  $('plusBtn').textContent=S.demo?'+5 sec':'+1 min';
+  const x=$('extraBtn');
+  if(S.hero==='blip'){x.hidden=false;x.textContent=R.pauseAt?'Resume':'Pause'}
+  else if(S.hero==='fixer'&&R.undo&&!R.undoUsed){x.hidden=false;x.textContent='Undo skip'}
+  else if(S.hero==='witch'&&!R.hexUsed){x.hidden=false;x.textContent='Hex clock'}
+  else if(S.hero==='shadow'&&!R.smoke&&R.dur>2*unit()){x.hidden=false;x.textContent='Just 2 min'}
+  else if(S.hero==='rexy'&&R.roars<3){x.hidden=false;x.textContent='ROAR! '+(3-R.roars)}
+  else x.hidden=true;
+}
+function heroJump(){const me=H(S.hero);if(me.own)heroAct(me);const h=$('rHero');h.classList.remove('walk');h.classList.add('jump');setTimeout(()=>{h.classList.remove('jump');h.classList.add('walk')},520)}
+function done(){
+  if(R.pauseAt||R.ending)return;
+  const left=R.dur-(Date.now()-R.ss-R.paused),frac=left/R.dur,n=R.steps.length,last=R.i===n-1,heroX=parseFloat($('rHero').style.left)||8;
+  let pts=100*R.combo,tag='',tagCol='',special='';
+  if(frac>.5){const b=75;pts+=b;R.speedy++;tag='SPEEDY +'+b;tagCol='#5BC0EB'}
+  else if(frac>0&&frac<.2){pts+=50;tag='CLUTCH +50';tagCol='#FF8A70'}
+  else if(frac<=0){tag='DONE IS DONE';tagCol='#B8AECF'}
+  if(R.firstToday&&R.i===0){pts+=200;banner('FIRST RUN TODAY','+200 bonus','#4ADE9A')}
+  if(S.hero==='grumpy'&&last)pts*=3;
+  if(S.hero==='sparks'&&R.i===0){pts*=3;special='LAUNCH PAD x3'}
+  if(S.hero==='dog')pts+=50;
+  if(S.hero==='ninja'&&!R.away){pts+=50;special='FOCUS +50'}
+  if(S.hero==='glitch'&&Math.random()<.15){pts*=2;special='GLITCH x2!'}
+  if(S.hero==='pixie'&&(R.i+1)%3===0){pts+=100;special='PIXIE DUST +100';setTimeout(()=>{rain(40)},100)}
+  if(S.hero==='turbo'&&left>0){pts+=60;special='LAP BONUS +60'}
+  if(S.hero==='loot'&&R.steps[R.i][0]===R.treasureAt){pts+=300;special='TREASURE! +300';R.treasureAt=null;setTimeout(()=>{rain(50);tune([784,988,1319],80,'triangle')},100)}
+  if(S.hero==='chatter')pts*=1.1;
+  pts*=R.ptsMul;R.doneN++;R.wins++;addWin(1);$('rWins').textContent=R.wins;hideGuide();
+  /* loot */
+  let it=null;if(S.fx.loot&&Math.random()<(S.hero==='dog'?.5:.25)){it=LOOT[Math.random()*LOOT.length|0];pts+=it.p;R.loot.push(it.n);S.loot[it.n]=(S.loot[it.n]||0)+1}
+  R.score+=pts;
+  const c=R.combo;
+  floatIn($('scene'),'+'+Math.round(pts),heroX,110);
+  setTimeout(()=>floatIn($('scene'),'+1 TINY WIN',Math.min(75,Math.max(25,heroX)),60,'#4ADE9A'),420);
+  if(special)setTimeout(()=>floatIn($('scene'),special,50,140,'#C77DFF'),300);
+  if(tag&&!last)setTimeout(()=>floatIn($('scene'),tag,Math.min(80,Math.max(20,heroX)),80,tagCol),160);
+  heroJump();{const v=H(S.hero).says;bubble(c>=4&&Math.random()<.5?PRAISE[Math.min(PRAISE.length-1,Math.floor(c/2))]:v[Math.random()*v.length|0])}
+  burstAt($('doneBtn'),14+c*4,1+c*.08);
+  beep(440+c*60);setTimeout(()=>beep(660+c*60),70);buzz(25);
+  if(it&&!last)setTimeout(()=>{lootCard(it);tune([988,1319],80,'triangle');buzz([20,40,20])},250);
+  R.combo=Math.min(S.hero==='cat'?3:99,R.combo+(S.hero==='organiser'?2:1));R.maxCombo=Math.max(R.maxCombo,R.combo);
+  if(last){}
+  else if([3,5,8,12,20].includes(R.combo)){setTimeout(()=>{banner('COMBO x'+R.combo+'!',PRAISE[Math.min(PRAISE.length-1,Math.floor(R.combo/2))]);shake();burst(innerWidth/2,innerHeight*.35,40,1.4);tune([523,659,784,1047],70)},300)}
+  else if(!last&&R.i+1===Math.floor(n/2)&&n>=4){setTimeout(()=>banner('HALFWAY!','Keep it rolling'),300)}
+  else if(R.i+2===n){setTimeout(()=>banner('LAST ONE!','',"#FF8A70"),300)}
+  R.undo=null;
+  if(last){R.ending=true;setTimeout(next,650)}else next();
+}
+function skip(){
+  if(R.pauseAt||R.ending)return;
+  if(S.hero==='nova'&&R.i<R.steps.length-1&&!R.steps[R.i].back){const s=R.steps.splice(R.i,1)[0];s.back=true;R.steps.push(s);R.i--;beep(330,.1);bubble('Saved for later!');toast('"'+s[0]+'" moved to the end. Combo kept.');next();return}
+  R.undo={i:R.i,combo:R.combo,skips:R.skips};
+  if(S.hero==='slacker'&&!R.slack){R.slack=true;toast('Chill mode: skip taken, combo kept.')}else R.combo=1;
+  R.skips++;beep(220,.12);
+  bubble('No worries.');
+  next();
+}
+function extra(){
+  if(R.ending)return;
+  if(S.hero==='blip'){if(R.pauseAt){R.paused+=Date.now()-R.pauseAt;R.pauseAt=0}else R.pauseAt=Date.now();drawRun();tick();return}
+  if(S.hero==='witch'&&!R.hexUsed){R.hexUsed=true;R.ss=Date.now();R.paused=0;R.overNow=false;R.warned=false;tune([784,622,523,415],70,'triangle');bubble('Hexed!');burstAt($('rBar'),30,1);drawRun();tick();return}
+  if(S.hero==='shadow'&&!R.smoke){R.smoke=true;R.ss=Date.now();R.paused=0;R.dur=2*unit();R.overNow=false;R.warned=false;tune([392,330,523],70,'triangle');bubble('Poof! Two minutes.');burstAt($('rBar'),30,1);drawRun();tick();return}
+  if(S.hero==='rexy'&&R.roars<3){R.roars++;R.score+=25;$('rScore').textContent=Math.round(R.score).toLocaleString('en');heroJump();shake();buzz([60,30,90]);beep(110,.35,'sawtooth');bubble('RAAAR!');floatIn($('scene'),'+25 SHAKE IT OUT',50,120,'#4ADE9A');drawRun();return}
+  if(S.hero==='fixer'&&R.undo){const u=R.undo;R.i=u.i-1;R.combo=u.combo;R.skips=u.skips;R.undo=null;R.undoUsed=true;toast('Hotfix applied. Step restored.');next()}
+}
+function countUp(el,to){if(RM||!S.fx.banners){el.textContent=to.toLocaleString('en');return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString('en');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function finish(){
+  if(!R)return;clearInterval(timer);
+  const before=HEROES.filter(h=>h.need).map(h=>[h,unlocked(h)]),lvBefore=level(S.bank);
+  $('capBox').hidden=true;
+  const total=Date.now()-R.t0,par=R.steps.reduce((a,s)=>a+s[1],0)*unit()*R.timeMul,underPar=!R.partial&&total<par;
+  let mult=1,notes=[];
+  if(R.en==='low')notes.push('Low-battery x1.5');if(R.en==='high')notes.push('Turbo x1.25');
+  if(S.hero==='wizard'&&underPar){mult*=2;notes.push('Under par x2')}
+  let score=Math.round(R.score*mult);
+  const perfect=!R.partial&&R.skips===0&&R.over===0;if(perfect)S.perfect++;
+  const stars=1+(perfect?1:0)+(underPar?1:0);
+  /* restart-friendly bonuses */
+  const extras=[];
+  const awayDays=S.lastDay&&S.lastDay!==today()?dayDiff(S.lastDay,today())-1:0;
+  if(awayDays>0){score+=300;extras.push(['COMEBACK! +300','Restarting is the real skill. Welcome back.','#4ADE9A'])}
+  if(S.runsDay!==today()){S.runsDay=today();S.runsN=0}S.runsN++;
+  const ch=todayChal();
+  if(S.chalDay!==today()&&ch.ok({partial:R.partial,skips:R.skips,underPar,maxCombo:R.maxCombo,runsToday:S.runsN,hour:new Date(R.t0).getHours(),speedy:R.speedy,newHero:R.newHero})){S.chalDay=today();score+=ch.b;extras.push(['CHALLENGE DONE! +'+ch.b,ch.t+': '+ch.d,'#FFC93C'])}
+  S.bank+=score;S.cleared++;
+  const prevStars=S.stars[R.r.id]||0;if(stars>prevStars)S.stars[R.r.id]=stars;
+  /* streak */
+  const d=today();let note='';
+  if(S.lastDay!==d){
+    if(!S.lastDay){S.streak=1;note='Day one!'}
+    else{const gap=dayDiff(S.lastDay,d)-1;
+      if(gap<=0){S.streak++;note='Keep it going!'}
+      else{if(S.contWeek!==weekKey()){S.contWeek=weekKey();S.contUsed=0}
+        if(gap<=contLeft()){S.contUsed+=gap;S.streak++;note=gap+' continue'+(gap>1?'s':'')+' used. Streak saved!'}
+        else{S.streak=1;note='Fresh start. No game over.'}}}
+    S.lastDay=d;
+  }else note='Already counted today.';
+  const full=!R.partial&&R.steps.length===R.r.steps.length&&R.en!=='high';const prev=S.best[R.r.id];const newBest=full&&(!prev||total<prev);if(newBest)S.best[R.r.id]=total;
+  save();
+  const freshU=before.filter(([h,was])=>!was&&unlocked(h)).map(([h])=>h),lvAfter=level(S.bank);
+  const freshF=FITS.filter(f=>f[2]>R.winsWas&&f[2]<=S.wins);
+  const h=H(S.hero);
+  $('dHero').src=h.own?frame(h,0):P(h);$('dName').textContent=R.r.name;
+  $('dTime').textContent=fmt(total);$('dPar').textContent=R.partial?'Small start: it counts!':underPar?fmt(par-total)+' under par'+(newBest&&prev?' · new best!':''):'Par '+fmt(par);
+  $('dPar').style.color=underPar||R.partial?'var(--mint)':'';
+  countUp($('dScore'),score);$('dMult').textContent=(notes.join(' · ')||'Best combo x'+R.maxCombo);
+  $('dSteps').textContent=R.doneN+' / '+R.steps.length;$('dSkip').textContent=R.partial?'Stopped after 5 minutes. A win.':perfect?'Perfect run!':R.skips?R.skips+' skipped. Still counts.':'Some overtime. Still counts.';
+  $('dStreak').textContent=S.streak+(S.streak===1?' day':' days');$('dStreakNote').textContent=note;
+  const nxt=[!perfect?'no skips or overtime':'',!underPar?'beat par':''].filter(Boolean);
+  $('dStarWhy').textContent=stars===3?'Perfect and under par. Full marks!':'For more stars: '+nxt.join(' and ');
+  const sp=[...$('dStars').children];sp.forEach(s=>s.classList.remove('on'));
+  sp.forEach((s,k)=>{if(k<stars)setTimeout(()=>{s.classList.add('on');beep(660+k*220,.15,'triangle');const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,12,.7)},450+k*380)});
+  const lootCounts={};R.loot.forEach(n=>lootCounts[n]=(lootCounts[n]||0)+1);
+  $('dLoot').innerHTML=R.loot.length?`<div class="card"><span class="lbl">LOOT FOUND</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${Object.entries(lootCounts).map(([n,c])=>{const it=LOOT.find(l=>l.n===n);return `<span class="row" style="gap:6px;font-weight:800;font-size:14px"><span style="width:16px;height:16px;background:${it.c};border:2px solid #120C1C;display:inline-block"></span>${esc(n)}${c>1?' x'+c:''}</span>`}).join('')}</div></div>`:'';
+  $('dUnlock').innerHTML=extras.map(([a,b,c])=>`<div class="card" style="border-color:${c};margin-bottom:8px"><div class="px" style="font-size:20px;color:${c}">${esc(a)}</div><div style="font-weight:800;font-size:14px">${esc(b)}</div></div>`).join('')+(lvAfter>lvBefore?`<div class="card row" style="border-color:var(--mint)"><span class="px" style="font-size:30px;color:var(--mint)">LV ${lvAfter}</span><span style="font-weight:800">Level up! Keep stacking points.</span></div>`:'')+freshU.map(u=>`<div class="card row" style="background:var(--cream);color:#1E1631;border-color:var(--gold);margin-top:8px"><img src="${I(u.img)}" alt="" style="height:64px"><div><div class="px" style="font-size:18px;font-weight:700">New hero unlocked!</div><div style="font-weight:800">${esc(u.name)}: ${esc(u.perk)}</div></div></div>`).join('')+freshF.map(f=>`<div class="card row" style="background:var(--cream);color:#1E1631;border-color:var(--mint);margin-top:8px"><img src="${look(h.own?H('dog'):h,f[0])}" alt="" style="height:72px"><div class="sp"><div class="px" style="font-size:18px;font-weight:700">New costume!</div><div style="font-weight:800">${esc(f[1])}, for ${f[2]} tiny wins</div></div>${h.own?'':`<button class="ghost" data-fit="${f[0]}" data-for="${h.k}" style="border-color:#1E1631;color:#1E1631">Wear it</button>`}</div>`).join('');
+  $('dWins').innerHTML=`<span class="px" style="font-size:44px;font-weight:700;color:var(--mint)">+${R.wins}</span><div><div class="px" style="font-size:19px">tiny wins banked</div><div style="font-weight:800;font-size:13px;color:var(--mute)">Starting counted as one. ${winsToday()} today · ${S.wins.toLocaleString('en')} all time</div></div>`;
+  $('dDump').innerHTML=R.dump.length?`<div class="card"><div class="row"><span class="lbl sp">PARKED THOUGHTS · deal with these later</span><button class="ghost" id="copyDump" style="min-height:40px">Copy</button></div><ul style="margin:8px 0 0;padding-left:20px;font-weight:800">${R.dump.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>`:'';
+  R=null;show('done');
+  tune([523,659,784,1047,1319],110);buzz([40,60,40,60,80]);rain(110);
+  const onDone=()=>$('done').classList.contains('on');
+  extras.forEach(([a,,c],k)=>setTimeout(()=>{if(onDone()){banner(a.split('!')[0]+'!','',c);tune([659,880,1175],80,'triangle')}},1500+k*1400));
+  const lvDelay=1700+extras.length*1400;
+  if(lvAfter>lvBefore)setTimeout(()=>{if(!onDone())return;banner('LEVEL UP!','Level '+lvAfter,'#4ADE9A');tune([784,988,1175,1568],90,'triangle')},lvDelay);
+  if(freshF.length)setTimeout(()=>onDone()&&banner('NEW COSTUME!',freshF[0][1],'#4ADE9A'),lvDelay+(lvAfter>lvBefore?1700:0)+(freshU.length?1700:0));
+  if(freshU.length)setTimeout(()=>onDone()&&banner('NEW HERO!',freshU[0].name),lvDelay+(lvAfter>lvBefore?1700:0));
+}
+
+/* ---------- EDITOR ---------- */
+let E=null;
+function openEdit(i){
+  E=i==null?{i:null,name:'New stage',steps:[['First step',2,1],['Next step',2,0]]}:{i,name:S.routines[i].name,steps:S.routines[i].steps.map(s=>s.slice())};
+  $('eName').value=E.name;$('eDel').hidden=E.i==null;$('eDel').dataset.sure='';$('eDel').textContent='Delete this stage';drawEdit();show('edit');
+}
+function readEdit(){E.name=$('eName').value.trim()||'Untitled stage';E.steps=[...document.querySelectorAll('.er')].map(r=>[r.querySelector('.t').value.trim()||'Step',Math.max(1,Math.min(120,parseInt(r.querySelector('.m').value)||1)),r.querySelector('.es').getAttribute('aria-pressed')==='true'?1:0])}
+function drawEdit(){
+  $('eRows').innerHTML=E.steps.map((s,k)=>`<div class="er"><input class="t" id="es${k}" value="${esc(s[0])}" aria-label="Step ${k+1}"><input class="m" id="em${k}" type="number" min="1" max="120" inputmode="numeric" value="${s[1]}" aria-label="Minutes for step ${k+1}"><button class="es" data-es="${k}" aria-pressed="${!!s[2]}" aria-label="Essential step" style="font-size:20px;color:${s[2]?'var(--gold)':'var(--dim)'}">★</button><button data-mv="${k},-1" aria-label="Move up">▲</button><button data-mv="${k},1" aria-label="Move down">▼</button><button data-rm="${k}" aria-label="Remove step" style="color:#FF8A70">✕</button></div>`).join('');
+  $('ePar').textContent=E.steps.reduce((a,s)=>a+s[1],0)+' min';
+}
+
+/* ---------- PICKER ---------- */
+let tab='start',sel=S.hero;
+function drawPick(){
+  const h=H(sel),ok=unlocked(h);
+  $('pImg').src=P(h);$('pImg').style.opacity=ok?1:.4;$('pName').textContent=h.name;$('pVibe').textContent=h.vibe;$('pPerk').textContent='PERK · '+h.perk;$('pDoes').textContent=h.does;
+  if(ok){$('pFoot').textContent='Helps with: '+h.helps;$('pFoot').style.color=''}else{const[a,b]=h.need(S);$('pFoot').textContent='Unlock: '+h.goal+' ('+Math.min(a,b)+'/'+b+')';$('pFoot').style.color='var(--gold)'}
+  $('pWear').hidden=!ok;$('pFits').hidden=!!h.own;
+  $('pWearN').textContent=h.own?'Already dressed for the job':(S.wins||0)+' tiny wins so far';
+  {const box=$('pFits'),at=box.dataset.k===h.k?box.scrollLeft:0,cur=wearing(h);box.dataset.k=h.k;if(!h.own)box.innerHTML=FITS.map(f=>{const o=fitOpen(f);return `<button class="hc${o?'':' lk'}" data-fit="${f[0]}" data-for="${h.k}" aria-pressed="${f[0]===cur}" aria-label="${f[1]}${o?'':', opens at '+f[2]+' tiny wins'}"><img src="${look(h,f[0])}" alt=""><span>${o?f[1]:f[2]+' wins'}</span></button>`}).join('');box.scrollLeft=at}
+  $('pTabs').innerHTML=GROUPS.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('');
+  $('pGrid').innerHTML=HEROES.filter(x=>x.g===tab).map(x=>`<button class="hc${unlocked(x)?'':' lk'}" data-h="${x.k}" aria-pressed="${x.k===sel}" aria-label="${esc(x.name)}${unlocked(x)?'':', locked'}"><img src="${P(x)}" alt=""><span>${esc(x.short)}</span></button>`).join('');
+  const g=$('pGo');g.textContent=ok?'Play as '+h.short:'Locked';g.disabled=!ok;g.style.opacity=ok?1:.5;
+}
+
+/* ---------- SETTINGS ---------- */
+const OPTS=[['confetti','Confetti & sparkles','Pixel bursts on every DONE and at the finish'],['banners','Big banners','COMBO, HALFWAY, LEVEL UP, counting scores'],['praise','Hero praise','Your hero cheers in a speech bubble'],['shake','Screen shake','A little rumble on big combos'],['loot','Loot drops','Random bonus items for points and your collection'],['buzz','Vibration','Phone buzzes on DONE (if your phone allows it)']];
+const TESTS=[['tips','Hero tips','Your hero explains each screen the first time'],['askEnergy','Energy check-in','Ask how you feel before each run'],['mute','Sound off','Beeps, jingles and spoken steps'],['demo','Quick try mode','1 minute becomes 5 seconds, to see how a run works']];
+const optRow=(k,t,d,on,grp)=>`<label class="card opt"><input type="checkbox" data-opt="${grp}:${k}" ${on?'checked':''}><span class="sp"><b>${t}</b><small>${d}</small></span></label>`;
+function drawSet(){
+  $('optList').innerHTML=OPTS.map(([k,t,d])=>optRow(k,t,d,S.fx[k],'fx')).join('');
+  $('optTest').innerHTML=TESTS.map(([k,t,d])=>optRow(k,t,d,S[k],'s')).join('');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.play!=null)openPre(+t.dataset.play);
+  else if(t.dataset.en){PRE.en=t.dataset.en;drawPre();beep(500+['low','ok','high'].indexOf(PRE.en)*150,.06)}
+  else if(t.dataset.es!=null){readEdit();const k=+t.dataset.es;E.steps[k][2]=E.steps[k][2]?0:1;drawEdit()}
+  else if(t.dataset.edit!=null)openEdit(+t.dataset.edit);
+  else if(t.dataset.swap!=null&&R){const j=+t.dataset.swap,a=R.steps;[a[R.i],a[j]]=[a[j],a[R.i]];R.ss=Date.now();R.paused=0;R.dur=a[R.i][1]*unit()+(S.hero==='keeper'?unit():0);R.overNow=false;drawRun();tick();beep(880,.06);bubble('Zorp says: why not!')}
+  else if(t.dataset.mv){readEdit();const[k,d]=t.dataset.mv.split(',').map(Number),j=k+d;if(j>=0&&j<E.steps.length){[E.steps[k],E.steps[j]]=[E.steps[j],E.steps[k]]}drawEdit()}
+  else if(t.dataset.rm!=null){readEdit();E.steps.splice(+t.dataset.rm,1);drawEdit()}
+  else if(t.dataset.fit!=null){const f=FITS.find(x=>x[0]===t.dataset.fit),h=H(t.dataset.for);if(!fitOpen(f)){beep(220,.12);toast(f[1]+' opens at '+f[2]+' tiny wins. You have '+(S.wins||0)+'.');return}
+    S.wear=S.wear||{};S.wear[h.k]=f[0];save();tune([523,659,880],70,'triangle');
+    if(curScreen==='done'){$('dHero').src=P(h);t.textContent='Looking good';t.disabled=true}else{drawPick();burstAt($('pImg'),24,1)}}
+  else if(t.dataset.h){sel=t.dataset.h;beep(600,.05);drawPick()}
+  else if(t.dataset.t){tab=t.dataset.t;drawPick()}
+});
+document.addEventListener('change',e=>{const o=e.target.dataset.opt;if(!o)return;const[g,k]=o.split(':');if(g==='fx')S.fx[k]=e.target.checked;else S[k]=e.target.checked;save();if(e.target.checked&&g==='fx'&&k==='confetti')burstAt(e.target,20,1)});
+$('doneBtn').onclick=()=>R&&done();
+$('skipBtn').onclick=()=>R&&skip();
+$('plusBtn').onclick=()=>{if(R){R.dur+=unit();if(R.dur-(Date.now()-R.ss-R.paused)>0)R.overNow=false;R.warned=false;tick();bubble('Take your time.')}};
+$('extraBtn').onclick=()=>R&&extra();
+$('dumpBox').onsubmit=e=>{e.preventDefault();const t=$('dumpIn').value.trim();if(!R||!t)return;R.dump.push(t);R.score+=20;$('dumpIn').value='';$('rScore').textContent=Math.round(R.score).toLocaleString('en');floatIn($('scene'),'+20 PARKED',50,120,'#4ADE9A');beep(700,.06);bubble('Filed for later!')};
+document.addEventListener('visibilitychange',()=>{if(!R||R.i>=R.steps.length)return;if(document.hidden){R.away=true;R.awayAt=Date.now()}else if(R.awayAt){R.awayAt=0;toast('Welcome back! You were on: '+R.steps[R.i][0])}});
+document.addEventListener('click',e=>{if(e.target.id==='copyDump'){const t=[...document.querySelectorAll('#dDump li')].map(l=>'- '+l.textContent).join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Copied your parked thoughts.'),()=>toast('Could not copy here.'))}catch(x){toast('Could not copy here.')}}});
+$('quit').onclick=()=>{clearInterval(timer);R=null;$('capBox').hidden=true;drawMap();show('map')};
+$('avBtn').onclick=()=>{sel=S.hero;tab=H(sel).g;drawPick();show('pick')};
+$('setBtn').onclick=()=>{drawSet();show('set')};
+$('sBack').onclick=()=>{drawMap();show('map')};
+$('allOff').onclick=()=>{for(const k in S.fx)S.fx[k]=false;save();drawSet();toast('All celebrations off. Just the essentials now.')};
+$('pBack').onclick=()=>{drawMap();show('map')};
+$('pGo').onclick=()=>{if(!unlocked(H(sel)))return;S.hero=sel;save();tune([523,784],90);drawMap();show('map');toast(H(sel).name+' has your back!');burstAt($('avBtn'),24,1)};
+$('newBtn').onclick=()=>openEdit(null);
+$('eBack').onclick=()=>{drawMap();show('map')};
+$('eAdd').onclick=()=>{readEdit();E.steps.push(['New step',2,0]);drawEdit();const l=document.querySelectorAll('.er .t');l[l.length-1].focus()};
+$('eRows').addEventListener('input',()=>{readEdit();$('ePar').textContent=E.steps.reduce((a,s)=>a+s[1],0)+' min'});
+$('eSave').onclick=()=>{readEdit();if(!E.steps.length){toast('Add at least one step.');return}
+  let i=E.i;if(i==null){S.routines.push({id:'r'+Date.now(),name:E.name,steps:E.steps});i=S.routines.length-1}else{S.routines[i].name=E.name;S.routines[i].steps=E.steps}
+  save();openPre(i)};
+$('eDel').onclick=()=>{const b=$('eDel');if(b.dataset.sure){S.routines.splice(E.i,1);save();drawMap();show('map')}else{b.dataset.sure='1';b.textContent='Tap again to delete'}};
+$('preBack').onclick=()=>{drawMap();show('map')};
+$('preGo').onclick=()=>startRun(PRE.i,{en:PRE.en});
+$('pre5').onclick=()=>startRun(PRE.i,{en:PRE.en,just5:true});
+$('capGo').onclick=()=>{$('capBox').hidden=true;toast('Keep rolling! Stop any time with the ✕.');bubble('Let\'s keep going!')};
+$('capStop').onclick=()=>{if(R){R.partial=true;$('capBox').hidden=true;finish()}};
+$('gOk').onclick=hideGuide;
+$('helpBtn').onclick=()=>guide('map',true);
+$('tipsReset').onclick=()=>{S.tipsSeen={};S.tips=true;save();drawSet();toast('Tips are back on. Your hero will explain each screen again.')};
+$('dBack').onclick=()=>{drawMap();show('map')};
+
+drawMap();
+if(fresh){sel=S.hero;drawPick();show('pick');toast('Pick a hero to start!')}else show('map');
+// Hooks for link.js (device linking) and the browser companion.
+window.__hc={get R(){return R},get S(){return S},set S(v){S=v},winsToday:()=>winsToday(),save,drawMap,show,startRun,next,toast,drawSet,
+ get screen(){return curScreen},
+ endRunQuiet(){clearInterval(timer);R=null;$('capBox').hidden=true;drawMap();show('map')}};
+try{dispatchEvent(new Event('hc:ready'))}catch(e){}
+}
+</script>
+<script src="sync/sync.js"></script>
+<script src="sync/link.js"></script>
+<script src="nudge-web.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
